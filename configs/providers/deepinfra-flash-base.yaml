@@ -1,0 +1,32 @@
+id: deepinfra-flash-base
+provider: deepinfra
+model: deepseek-ai/DeepSeek-V4.1-Flash-1214
+adapter: openai
+base_url: https://api.deepinfra.com/v1/openai
+key_env: DEEPINFRA_API_KEY
+source: DI-P
+price:
+  input: 0.2
+  output: 0.6
+  cached_input: 0.006
+cache_policy: eligibility_unverified
+deposit_verified: false
+parameters: {}
+output_limit_parameter: max_tokens
+model_id_status: 'UNVERIFIED: confirm API slug before any call'
+owner_authorized: false
+billing_ceiling_verified: false
+usage_schema_verified: false
+research_permission_verified: false
+limits_usd:
+  run: 0
+  daily: 0
+  monthly: 0
+max_retries: 1
+personality: standard
+input_token_ceiling: 131072
+output_token_ceiling: 256
+timeout_seconds: 30
+repeats: 3
+seed: 17
+supports_seed: false

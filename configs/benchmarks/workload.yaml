@@ -1,0 +1,16 @@
+hours_per_day: 2
+days: 30
+rpm: 2
+input_tokens: 1500
+output_tokens: 100
+reasoning_tokens: 0
+cached_ratio: 0
+cache_write_ratio: 0
+retry_overhead: 0.05
+failed_input_billed_fraction: 1
+failed_output_billed_fraction: 1
+stored_cache_tokens: 0
+cache_storage_hours: 0
+gpu_idle_hours: 0
+usd_vnd: 26000
+budget_vnd: 70000

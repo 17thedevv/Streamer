@@ -1,0 +1,139 @@
+retrieved_date: '2026-12-15'
+models:
+- id: claude-haiku-5-5
+  provider: anthropic
+  model: claude-haiku-5-5
+  adapter: anthropic
+  base_url: https://api.anthropic.com/v1
+  key_env: ANTHROPIC_API_KEY
+  source: H-P
+  price:
+    input: 0.1
+    output: 0.5
+    cached_input: 0.01
+    cache_write: 0.125
+    minimum_deposit: 5
+    cache_minimum_tokens: 512
+  cache_policy: explicit_writes_5_percent
+  deposit_verified: true
+  parameters: {}
+  output_limit_parameter: max_tokens
+- id: gpt-6-luna
+  provider: openai
+  model: gpt-6-luna
+  adapter: openai
+  base_url: https://api.openai.com/v1
+  key_env: OPENAI_API_KEY
+  source: O-P
+  price:
+    input: 0.1
+    output: 0.5
+    cached_input: 0.01
+    cache_write: 0.125
+    minimum_deposit: 5
+    cache_minimum_tokens: 1024
+  cache_policy: write_all_misses
+  deposit_verified: true
+  parameters:
+    reasoning_effort: none
+  output_limit_parameter: max_completion_tokens
+- id: gemini-2.5-flash-lite
+  provider: gemini
+  model: gemini-2.5-flash-lite
+  adapter: gemini
+  base_url: https://generativelanguage.googleapis.com/v1beta
+  key_env: GEMINI_API_KEY
+  source: G-P
+  price:
+    input: 0.1
+    output: 0.4
+    cached_input: 0.01
+    cache_storage_per_million_hour: 1
+  cache_policy: eligibility_unverified
+  deposit_verified: false
+  parameters:
+    thinkingConfig:
+      thinkingBudget: 0
+  output_limit_parameter: maxOutputTokens
+- id: deepseek-flash-peak
+  provider: deepseek
+  model: deepseek-flash
+  adapter: openai
+  base_url: https://api.deepseek.com
+  key_env: DEEPSEEK_API_KEY
+  source: D-P
+  price:
+    input: 0.3
+    output: 1.2
+    cached_input: 0.006
+  cache_policy: automatic
+  deposit_verified: false
+  parameters:
+    thinking:
+      type: disabled
+  output_limit_parameter: max_tokens
+- id: deepseek-flash-offpeak
+  provider: deepseek
+  model: deepseek-flash
+  adapter: openai
+  base_url: https://api.deepseek.com
+  key_env: DEEPSEEK_API_KEY
+  source: D-P
+  price:
+    input: 0.15
+    output: 0.6
+    cached_input: 0.003
+  cache_policy: automatic
+  deposit_verified: false
+  parameters:
+    thinking:
+      type: disabled
+  output_limit_parameter: max_tokens
+  cost_only: true
+- id: groq-gpt-oss-120b
+  provider: groq
+  model: openai/gpt-oss-120b
+  adapter: openai
+  base_url: https://api.groq.com/openai/v1
+  key_env: GROQ_API_KEY
+  source: Q-P
+  price:
+    input: 0.33
+    output: 0.71
+  cache_policy: rate_unverified
+  deposit_verified: true
+  parameters:
+    reasoning_effort: low
+  output_limit_parameter: max_completion_tokens
+- id: mistral-small-4
+  provider: mistral
+  model: mistral-small-latest
+  adapter: openai
+  base_url: https://api.mistral.ai/v1
+  key_env: MISTRAL_API_KEY
+  source: M-P
+  price:
+    input: 0.15
+    output: 0.6
+  cache_policy: rate_conflict
+  deposit_verified: false
+  parameters:
+    temperature: 0.7
+  output_limit_parameter: max_tokens
+  model_id_status: 'UNVERIFIED: alias must resolve to Small 4 before any call'
+- id: deepinfra-flash-base
+  provider: deepinfra
+  model: deepseek-ai/DeepSeek-V4.1-Flash-1214
+  adapter: openai
+  base_url: https://api.deepinfra.com/v1/openai
+  key_env: DEEPINFRA_API_KEY
+  source: DI-P
+  price:
+    input: 0.2
+    output: 0.6
+    cached_input: 0.006
+  cache_policy: eligibility_unverified
+  deposit_verified: false
+  parameters: {}
+  output_limit_parameter: max_tokens
+  model_id_status: 'UNVERIFIED: confirm API slug before any call'

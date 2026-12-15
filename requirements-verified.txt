@@ -1,0 +1,6 @@
+# Direct dependencies used for offline verification on Python 3.13.3.
+# This records direct versions, not a complete transitive/hash lock.
+httpx==0.28.1
+pydantic==2.12.5
+PyYAML==6.0.3
+pytest==8.4.2

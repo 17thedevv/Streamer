@@ -1,0 +1,34 @@
+id: gemini-2.5-flash-lite
+provider: gemini
+model: gemini-2.5-flash-lite
+adapter: gemini
+base_url: https://generativelanguage.googleapis.com/v1beta
+key_env: GEMINI_API_KEY
+source: G-P
+price:
+  input: 0.1
+  output: 0.4
+  cached_input: 0.01
+  cache_storage_per_million_hour: 1
+cache_policy: eligibility_unverified
+deposit_verified: false
+parameters:
+  thinkingConfig:
+    thinkingBudget: 0
+output_limit_parameter: maxOutputTokens
+owner_authorized: false
+billing_ceiling_verified: false
+usage_schema_verified: false
+research_permission_verified: false
+limits_usd:
+  run: 0
+  daily: 0
+  monthly: 0
+max_retries: 1
+personality: standard
+input_token_ceiling: 131072
+output_token_ceiling: 256
+timeout_seconds: 30
+repeats: 3
+seed: 17
+supports_seed: false

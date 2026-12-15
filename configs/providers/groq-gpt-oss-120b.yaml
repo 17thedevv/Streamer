@@ -1,0 +1,31 @@
+id: groq-gpt-oss-120b
+provider: groq
+model: openai/gpt-oss-120b
+adapter: openai
+base_url: https://api.groq.com/openai/v1
+key_env: GROQ_API_KEY
+source: Q-P
+price:
+  input: 0.33
+  output: 0.71
+cache_policy: rate_unverified
+deposit_verified: true
+parameters:
+  reasoning_effort: low
+output_limit_parameter: max_completion_tokens
+owner_authorized: false
+billing_ceiling_verified: false
+usage_schema_verified: false
+research_permission_verified: false
+limits_usd:
+  run: 0
+  daily: 0
+  monthly: 0
+max_retries: 1
+personality: standard
+input_token_ceiling: 131072
+output_token_ceiling: 256
+timeout_seconds: 30
+repeats: 3
+seed: 17
+supports_seed: false

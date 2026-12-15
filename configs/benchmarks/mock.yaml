@@ -1,0 +1,14 @@
+provider: mock
+model: mock-reference
+personality: standard
+repeats: 1
+seed: 17
+max_retries: 1
+input_token_ceiling: 131072
+output_token_ceiling: 256
+owner_authorized: false
+billing_ceiling_verified: false
+usage_schema_verified: false
+limits_usd: {run: 0, daily: 0, monthly: 0}
+price: {input: 0.1, output: 0.5}
+parameters: {temperature: 0.7}

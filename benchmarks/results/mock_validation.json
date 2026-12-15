@@ -1,0 +1,18 @@
+{
+  "dev": {
+    "status": "MOCK_INFRASTRUCTURE_ONLY",
+    "attempts": 217,
+    "successes": 217,
+    "paid_cost_usd": 0,
+    "quality": "NOT RUN",
+    "real_provider_performance": "NOT RUN"
+  },
+  "heldout": {
+    "status": "MOCK_INFRASTRUCTURE_ONLY",
+    "attempts": 47,
+    "successes": 47,
+    "paid_cost_usd": 0,
+    "quality": "NOT RUN",
+    "real_provider_performance": "NOT RUN"
+  }
+}

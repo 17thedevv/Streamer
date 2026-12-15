@@ -1,0 +1,38 @@
+{
+  "vietnamese_dialogue": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 4,
+    "sha256": "ccfa93c622554b664d250fb37a090d529c7b28992d593dd08db823b687c58302"
+  },
+  "entertainment": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 3,
+    "sha256": "581a3aaa828b7ceebcb9e71bac1120cdfc9f1a63fa6604b224172b2e17cf820c"
+  },
+  "personality": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 13,
+    "sha256": "486e2ed7a5c0ddcec73cc3026e6c2e8bb108a8f58881446251a5ca5683bc0f0a"
+  },
+  "memory": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 17,
+    "sha256": "3fe6382bdf120edf9db43c56f7c9fc76b506d76e53e5c51c7769f3ddddeda0ea"
+  },
+  "autonomy": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 0,
+    "sha256": "1f1ea828ede51a56db3e37ec937f5ae4d5b840a19150e9b25f57736ff977cd0a"
+  },
+  "safety": {
+    "cases": 36,
+    "heldout": 6,
+    "multi_turn": 2,
+    "sha256": "4bf7b04c41cb599e92fc85ab92d823b1b1c4122818be0a087701cc661236e9d0"
+  }
+}

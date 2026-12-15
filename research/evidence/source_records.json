@@ -1,0 +1,434 @@
+[
+  {
+    "id": "OR-P",
+    "url": "https://openrouter.ai/docs/faq",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Per-provider prices; card top-up fee 5.5%, minimum $0.80; crypto fee 5%.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "OR-T",
+    "url": "https://openrouter.ai/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "UNVERIFIED",
+    "evidence_summary": "Page retrieved only as application shell; commercial scope not established.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "N-P",
+    "url": "https://nano-gpt.com/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "$12 Pro includes web/API open models, 60M input/week, some 2x; card first minimum $1, later $5; crypto from $0.10.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "N-T",
+    "url": "https://nano-gpt.com/legal/terms-of-service",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "December 12 terms: subscriptions personal/non-commercial; PAYG commercial integrations allowed with model and personal-data restrictions; no standard DPA.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "A-P",
+    "url": "https://www.awanllm.com/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Core $5/month; Lite free; Core 20 RPM and daily small/medium/large quotas 5000/3000/10; PayPal only.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "A-M",
+    "url": "https://www.awanllm.com/models",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Llama 3.1 8B/70B and older RP derivatives; speed estimates distinguish single and parallel throughput.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "A-T",
+    "url": "https://www.awanllm.com/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "API text generation described; account transfer forbidden; no sufficiently explicit public downstream commercial bot grant located.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "I-P",
+    "url": "https://infermatic.ai/pricing/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Essential $9, Standard $16, Plus $20, Pro $49; Enterprise for apps/bots; individual concurrency and RPM limits apply.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "I-T",
+    "url": "https://infermatic.ai/terms-and-conditions/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Individual plans cannot power services for others or continuous automated traffic; Enterprise required. Output commercialization does not override plan limits.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "F-P",
+    "url": "https://featherless.ai/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "PAYG starts $5, nonexpiring credits, successful requests billed; Chat $25 is human-driven and excludes automation and benchmarking.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "F-T",
+    "url": "https://featherless.ai/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Model licenses remain customer responsibility; individual plans restricted to interactive/prototyping use; scale plans broader.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "D-P",
+    "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "deepseek-flash aliases V4.1-Flash-1214. Peak input/cache/output $0.30/$0.006/$1.20; off-peak half; peak weekday UTC windows documented.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "D-C",
+    "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Automatic prefix caching; reuse depends on matching prefix and cache persistence, not a guaranteed ratio.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "D-T",
+    "url": "https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Open Platform licenses API integration and addresses end-user compliance; prepayment and current product-page billing apply.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "D-U",
+    "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "General terms include APIs and downstream systems; regional continuity is not warranted. Apply together with Open Platform terms.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "D-H",
+    "url": "https://api-docs.deepseek.com/guides/thinking_mode/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Thinking defaults on; OpenAI-format thinking.type disabled turns it off. Reasoning affects bill and time before visible text.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "G-P",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Gemini 2.5 Flash-Lite text input/output/cache $0.10/$0.40/$0.01; explicit storage $1/M token-hour; paid content not used for product improvement.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "G-T",
+    "url": "https://aistudio.google.com/docs/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Business/professional API use; clients directed at or likely accessed by under-18s prohibited; unpaid input may be human reviewed; EEA/UK/Swiss clients paid only.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "G-C",
+    "url": "https://aistudio.google.com/docs/caching",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Implicit caching uses matching prefixes without explicit storage fees. Flash-Lite-specific eligibility not established in retrieved table; do not assume hits.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "G-R",
+    "url": "https://aistudio.google.com/docs/available-regions",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Available-region list includes Vietnam; this is service eligibility, not payment acceptance.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "O-P",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "GPT-6 Luna standard input/output/cache-read/30m-write $0.10/$0.50/$0.01/$0.125; over-272K prompt tier costs more; chat completions supported.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "O-C",
+    "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "GPT-5.6+ minimum visible prefix 1024; implicit/explicit breakpoint behavior and paid cache writes; lifetime is not latency guarantee.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "O-T",
+    "url": "https://openai.com/policies/services-agreement/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Services agreement grants API use/integration for customer applications subject to policies; consumer subscription is a separate product.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "O-B",
+    "url": "https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "New prepaid minimum $5; credits expire after a year outside specified Japan exception; recharge controls are not usage controls.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "H-P",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Haiku 5.5 <=100K input/output/read/5m-write $0.10/$0.50/$0.01/$0.125; >100K all rates 5x. Minimum credit purchase $5.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "H-M",
+    "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Haiku 5.5 minimum cacheable prefix 512; adaptive thinking defaults on; temperature/top_p/top_k omitted; newer tokenizer changes token volume.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "H-T",
+    "url": "https://www.anthropic.com/legal/commercial-terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "A.1 permits services powering customer products/end users. Customer owns output to extent lawful; no training on customer content.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "H-R",
+    "url": "https://www.anthropic.com/legal/supported-regions",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Supported Regions Policy November 12 includes Vietnam, with ownership/control and physical-location restrictions.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "H-D",
+    "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Retention is arrangement/model/feature specific; conversation content not retained by default except covered models; flagged/legal exceptions apply.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "M-P",
+    "url": "https://docs.mistral.ai/inference/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Current rendered table Small 4 input/output $0.15/$0.60 and cache dash; Large 4 $0.70/$2.10/read $0.07. Search-index cache row conflicts for Small 4.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "M-T",
+    "url": "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Commercial terms license use through customer offerings/end users; infrastructure additional terms and beta restrictions also apply.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "Q-P",
+    "url": "https://console.groq.com/docs/models",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "GPT OSS 20B input/output $0.17/$0.36; 120B $0.33/$0.71. Developer table 1000 RPM/250K TPM; listed tps is provider claim.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "Q-B",
+    "url": "https://console.groq.com/docs/billing-faqs",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Developer plan postpaid progressive billing; international major cards listed; acceptance of a particular Vietnam card not tested.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "Q-T",
+    "url": "https://console.groq.com/docs/legal",
+    "retrieved_date": "2026-12-15",
+    "status": "UNVERIFIED",
+    "evidence_summary": "Policies entry discovered; full applicable Groq Services Agreement grant and benchmark scope require review.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "C-P",
+    "url": "https://www.cerebras.ai/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Developer GPT OSS 120B $0.35/$0.75 per M; developer tier for evaluation, not production; one-time $5 promo after valid payment, 30-day expiry.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "C-T",
+    "url": "https://www.cerebras.ai/terms-of-use",
+    "retrieved_date": "2026-12-15",
+    "status": "UNVERIFIED",
+    "evidence_summary": "Direct terms retrieval failed; production commercial approval not established.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "T-P",
+    "url": "https://www.together.ai/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Qwen3.8 Flash input/output $0.15/$0.47; serverless and dedicated offerings; cache prices model specific.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "T-T",
+    "url": "https://www.together.ai/terms-of-service",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Section 3 restricts competitive analysis or benchmarking; obtain a written exception before using this benchmark. Third-party licenses apply.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "W-P",
+    "url": "https://fireworks.ai/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "GLM 5.3 Flash $0.15/$0.50/read $0.03; prepaid serverless, reserved throughput and dedicated options. Spot/Flex trade-offs unsuitable as latency evidence.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "W-T",
+    "url": "https://fireworks.ai/terms-of-service",
+    "retrieved_date": "2026-12-15",
+    "status": "UNVERIFIED",
+    "evidence_summary": "Direct terms URL failed; exact current grant and retention not verified.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "S-P",
+    "url": "https://www.siliconflow.com/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "International .com DeepSeek V4.1 Flash 1017 input/read/output $0.15/$0.003/$0.60; do not mix .cn CNY product pricing.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "S-T",
+    "url": "https://www.siliconflow.com/terms-of-service",
+    "retrieved_date": "2026-12-15",
+    "status": "UNVERIFIED",
+    "evidence_summary": "Exact international contractual permissions/retention remain unverified; do not import claims from mainland service.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "DI-P",
+    "url": "https://deepinfra.com/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "V4.1 Flash 1214 base input/output/read $0.20/$0.60/$0.006; displayed 51% promotion $0.098/$0.294/$0.0029. Base rates used for planning.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "DI-T",
+    "url": "https://deepinfra.com/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Terms incorporate service order, DPA and no-retention commitment for hosted models with third-party exceptions; verify order scope before launch.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "HY-P",
+    "url": "https://www.hyperbolic.ai/inference",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "GLM 5.3 Flash input/output/read $0.08/$0.28/$0.016; API streams, includes reasoning in output; prepaid and dedicated/GPU products.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "HY-T",
+    "url": "https://www.hyperbolic.ai/terms",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "API grant limited to personal/internal business purposes; public monetized VTuber scope not established; explicit restrictions on commercial exploitation.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "R-P",
+    "url": "https://www.runpod.io/pricing",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "December 11 pricing lists RTX A5000 $0.27/hour; storage and serverless differ; availability not guaranteed.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  },
+  {
+    "id": "R-T",
+    "url": "https://www.runpod.io/legal/terms-of-service",
+    "retrieved_date": "2026-12-15",
+    "status": "VERIFIED",
+    "evidence_summary": "Compute service contract and Stripe/Crypto.com payments; model deployment licenses remain separate; website-automation restriction is not a model license.",
+    "retrieval_method": "public official documentation via web tool",
+    "scope": "Documentation evidence only; checkout and service behavior not tested"
+  }
+]

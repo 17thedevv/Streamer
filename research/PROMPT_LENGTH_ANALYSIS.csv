@@ -1,0 +1,4 @@
+variant,unicode_characters,utf8_bytes,tokens_assuming_4_chars_per_token,tokens_assuming_2_chars_per_token,monthly_prompt_vnd_at_2_chars_per_token_and_0_10_usd_per_million,sha256,status
+compact,2272,2908,568,1136,21265.9200000,96ad7f53c98e6f4b09d10ce7c4a3e76a4cf69286322c3708775cd2eb9109d3c7,ESTIMATED proxies; exact model tokenizer NOT RUN
+standard,2763,3580,690.75,1381.5,25861.68000000,e1e2855438f3e7238a4d5066d61da1e8adbdf2daed76cd92085aa41e5812a03a,ESTIMATED proxies; exact model tokenizer NOT RUN
+extended,3537,4587,884.25,1768.5,33106.32000000,b5df60ab2bfefcc60c7570ed9e8d64d43b2c40ca5bc53199e5bb94fc8941efd9,ESTIMATED proxies; exact model tokenizer NOT RUN

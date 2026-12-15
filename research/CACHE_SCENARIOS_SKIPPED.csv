@@ -1,0 +1,29 @@
+model,workload,cached_ratio,status,reason
+claude-haiku-5-5,light,.5,UNVERIFIED,Requested cached prefix is below provider minimum
+gpt-6-luna,light,.5,UNVERIFIED,Requested cached prefix is below provider minimum
+gpt-6-luna,light,.9,UNVERIFIED,Requested cached prefix is below provider minimum
+gpt-6-luna,normal,.5,UNVERIFIED,Requested cached prefix is below provider minimum
+gemini-2.5-flash-lite,light,.5,UNVERIFIED,eligibility_unverified
+gemini-2.5-flash-lite,light,.9,UNVERIFIED,eligibility_unverified
+gemini-2.5-flash-lite,normal,.5,UNVERIFIED,eligibility_unverified
+gemini-2.5-flash-lite,normal,.9,UNVERIFIED,eligibility_unverified
+gemini-2.5-flash-lite,heavy,.5,UNVERIFIED,eligibility_unverified
+gemini-2.5-flash-lite,heavy,.9,UNVERIFIED,eligibility_unverified
+groq-gpt-oss-120b,light,.5,UNVERIFIED,rate_unverified
+groq-gpt-oss-120b,light,.9,UNVERIFIED,rate_unverified
+groq-gpt-oss-120b,normal,.5,UNVERIFIED,rate_unverified
+groq-gpt-oss-120b,normal,.9,UNVERIFIED,rate_unverified
+groq-gpt-oss-120b,heavy,.5,UNVERIFIED,rate_unverified
+groq-gpt-oss-120b,heavy,.9,UNVERIFIED,rate_unverified
+mistral-small-4,light,.5,UNVERIFIED,rate_conflict
+mistral-small-4,light,.9,UNVERIFIED,rate_conflict
+mistral-small-4,normal,.5,UNVERIFIED,rate_conflict
+mistral-small-4,normal,.9,UNVERIFIED,rate_conflict
+mistral-small-4,heavy,.5,UNVERIFIED,rate_conflict
+mistral-small-4,heavy,.9,UNVERIFIED,rate_conflict
+deepinfra-flash-base,light,.5,UNVERIFIED,eligibility_unverified
+deepinfra-flash-base,light,.9,UNVERIFIED,eligibility_unverified
+deepinfra-flash-base,normal,.5,UNVERIFIED,eligibility_unverified
+deepinfra-flash-base,normal,.9,UNVERIFIED,eligibility_unverified
+deepinfra-flash-base,heavy,.5,UNVERIFIED,eligibility_unverified
+deepinfra-flash-base,heavy,.9,UNVERIFIED,eligibility_unverified
