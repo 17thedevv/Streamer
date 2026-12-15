@@ -94,7 +94,8 @@ memory/safety rules. Prompt size proxies are measured; quality impact is NOT RUN
 
 ## 7. Test and simulation results
 
-Offline pytest checks and full-dataset mock executions passed; exact final counts,
+All **52 tests passed**, and 216 scenarios completed **264 successful mock turns**.
+Exact final counts,
 commands, versions and implementation revision are in [verification.json](verification.json).
 Coverage includes hand-calculated prices, cold cache writes, exact fee breakpoints,
 reasoning partitions, concurrent reservations, month/day transitions, crash

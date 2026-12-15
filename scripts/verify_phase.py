@@ -38,6 +38,8 @@ def main():
     dry=json.loads(run(['scripts/run_suite.py','--configs',*configs,'--suite-id','five-models-dry-verified','--limit','2']))
     assert dry['status']=='NOT RUN' and dry['budget']['requests']==0
     run(['-m','compileall','-q','src','scripts'])
+    revision=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True)
+    implementation_commit=revision.stdout.strip() if revision.returncode==0 else 'UNBORN: no commit yet'
     report={
         'date':'2026-12-15','timezone':'Asia/Bangkok','status':'VERIFIED_OFFLINE',
         'framework_gate':'VERIFIED_OFFLINE_WITH_DOCUMENTED_RESEARCH_UNKNOWNS',
@@ -47,7 +49,7 @@ def main():
         'five_model_suite_dry_run':{'models':len(dry['models']),'status':'NOT RUN','paid_requests':0},
         'accelerated_simulation':[{k:v for k,v in r.items() if k not in ('trace',)} for r in simulation],
         'real_models_benchmarked':0,'human_ratings':0,'paid_inference_usd':0,'purchases':0,
-        'real_time_two_hour_test':'NOT RUN','implementation_commit':'TO_BE_RECORDED_AFTER_LOCAL_VERSIONING',
+        'real_time_two_hour_test':'NOT RUN','implementation_commit':implementation_commit,
         'commands':['python -m pytest -q','python scripts/validate_workspace.py','python -m src.cli benchmark --execute --split dev --run-id offline-dev-verified','python -m src.cli benchmark --execute --split heldout --run-id offline-heldout-verified','python -m src.cli simulate','python scripts/run_suite.py --configs <five candidate configs> --suite-id five-models-dry-verified --limit 2','python -m compileall -q src scripts']}
     (docs/'verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8', newline='\n')
     print(json.dumps({'pytest':test_output.strip(),'validation':validation,'mock_runs':runs,'dry_suite_models':len(dry['models'])},indent=2))

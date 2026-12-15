@@ -48,8 +48,8 @@ Recorded mock durations depend on host scheduling and have no provider meaning.
 
 ## Git evidence
 
-Initial repository: empty/unborn, no starting commit. Implementation and final
-audit hashes are recorded in `verification.json` after local versioning; use
+Initial repository: empty/unborn, no starting commit. The reviewed implementation
+is `5f96aec` (full hash in `verification.json`); use
 `git log -2 --oneline` for the final audit commit. A commit cannot contain its own
 hash, so evidence records the reviewed implementation parent revision. No remote
 push was performed.

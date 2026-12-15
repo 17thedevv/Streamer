@@ -11,7 +11,7 @@
     "PyYAML": "6.0.3",
     "pytest": "8.4.2"
   },
-  "pytest": "....................................................                     [100%]\n52 passed in 2.79s",
+  "pytest": "....................................................                     [100%]\n52 passed in 2.80s",
   "validation": {
     "status": "VERIFIED_OFFLINE",
     "cases": 216,
@@ -139,7 +139,7 @@
   "paid_inference_usd": 0,
   "purchases": 0,
   "real_time_two_hour_test": "NOT RUN",
-  "implementation_commit": "TO_BE_RECORDED_AFTER_LOCAL_VERSIONING",
+  "implementation_commit": "5f96aec302ba7a43197cb5a31123d676e1acf8b1",
   "commands": [
     "python -m pytest -q",
     "python scripts/validate_workspace.py",
@@ -148,5 +148,10 @@
     "python -m src.cli simulate",
     "python scripts/run_suite.py --configs <five candidate configs> --suite-id five-models-dry-verified --limit 2",
     "python -m compileall -q src scripts"
-  ]
+  ],
+  "implementation_source_sha256": "c039dc1f9989583c3f0d98785de97fbea0a2ee0e1a05f2dcac832235bd5ac4d3",
+  "packaging": "VERIFIED: python -m pip install -e . --no-deps --no-build-isolation succeeded",
+  "markdown_links": "VERIFIED: no broken local Markdown links",
+  "git_dataset_hashes": "VERIFIED: staged canonical Git blobs matched dataset manifest SHA-256",
+  "git_whitespace": "VERIFIED: git diff --cached --check passed"
 }
