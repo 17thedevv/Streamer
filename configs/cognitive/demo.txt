@@ -1,0 +1,14 @@
+Chào bạn, hôm nay cái ô của mình muốn làm diều.
+/remember semantic private Mình thích trồng bạc hà.
+Bạn nhớ mình thích trồng gì không?
+/say synthetic-02 Mình mới vào, chào nhé.
+/state
+/memory
+/context
+/trace
+/cost
+/pause
+/resume
+/forget local
+/reset
+/exit

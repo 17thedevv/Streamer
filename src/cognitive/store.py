@@ -51,6 +51,8 @@ class Store:
             inserted=self.db.execute('INSERT OR IGNORE INTO events VALUES(?,?,?)',(safe.id,safe.viewer,safe.model_dump_json())).rowcount
             if inserted:
                 self.db.execute("INSERT INTO viewers VALUES(?,?,'No closeness inferred') ON CONFLICT(id) DO UPDATE SET name=excluded.name",(safe.viewer,safe.display_name))
+                self.db.execute('DELETE FROM utterances WHERE rowid NOT IN (SELECT rowid FROM utterances ORDER BY rowid DESC LIMIT 200)')
+                self.db.execute("DELETE FROM events WHERE rowid NOT IN (SELECT rowid FROM events ORDER BY rowid DESC LIMIT 200) AND id NOT IN (SELECT json_extract(value,'$.evidence') FROM memories) AND id NOT IN (SELECT event FROM utterances)")
         return bool(inserted),safe
 
     def history(self,viewer,thread,public=False):
@@ -64,6 +66,14 @@ class Store:
     def memories(self,viewer=None):
         rows=self.db.execute('SELECT value FROM memories'+(' WHERE viewer=?' if viewer is not None else ''),() if viewer is None else (viewer,))
         return [Memory.model_validate_json(r[0]) for r in rows]
+
+    def social(self,viewer):
+        row=self.db.execute('SELECT name,summary FROM viewers WHERE id=?',(viewer,)).fetchone()
+        return {'viewer_id':viewer,'display_name':row[0] if row else viewer,'relationship':row[1] if row else 'Unknown viewer'}
+
+    def relationship(self,viewer,summary):
+        if redact(summary)!=summary or len(summary)>500:raise ValueError('Invalid relationship summary')
+        if not self.db.execute('UPDATE viewers SET summary=? WHERE id=?',(summary,viewer)).rowcount:raise ValueError('Unknown viewer')
 
     def admit(self,memory,authority='viewer'):
         row=self.db.execute('SELECT value FROM events WHERE id=?',(memory.evidence,)).fetchone()

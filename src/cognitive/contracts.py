@@ -44,7 +44,7 @@ class Proposal(Strict):
     revision: int
     evidence: str
     emotion: Literal['bình thản','tò mò','vui','trầm lắng']|None=None
-    intention: str|None=Field(default=None,max_length=160)
+    intention: Literal['respond','listen','wait','continue_story','offer_topic']|None=None
 
 class Decision(Strict):
     action: Literal['speak','listen','wait']

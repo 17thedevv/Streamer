@@ -14,6 +14,7 @@ dev = ["pytest>=8,<10"]
 
 [project.scripts]
 lunar-research = "src.cli:main"
+lunar-lab = "src.cognitive.lab:main"
 
 [tool.setuptools.packages.find]
 include = ["src*"]
