@@ -8,6 +8,8 @@ partial event admission. Attention initially uses FIFO; joins, donation notices
 and interruption markers do not automatically call a model. Pause or heartbeat
 usually ends locally. Opt-in idle events explicitly invite topic continuation or
 silence. Complex salience scoring is deferred until queue evidence justifies it.
+Internal idle origin preserves the active viewer, thread and visibility; eligible
+history, lexical memory and intention remain available.
 
 One worker reads the queue. It snapshots revision, builds purpose-based Context IR,
 requests a decision through the exclusive gateway and validates the full buffered
@@ -15,6 +17,9 @@ JSON. It rejects invalid schema, protected fields, stale revision, wrong evidenc
 non-speech decisions containing speech, obvious sensitive output and metadata-shaped
 speech. Exact consecutive repetition is suppressed. Semantic safety still relies
 on model behavior and human evaluation; this validator is not a full safety classifier.
+Validated state, memory admission and speech intent commit in one revision-checked
+SQLite transaction. Failure rolls them back together. A later sink interruption
+can still leave committed state and partial expression.
 
 Presentation emits validated speech in small acknowledged chunks, with a 10-second
 timeout per sink operation. The presented prefix is stored only after acknowledgment.
@@ -23,7 +28,10 @@ that displays content before raising can have an uncertain last chunk; do not tr
 the persisted prefix as proof that no other bytes were seen.
 
 Learn journals presented speech as presented speech, not an independently verified
-experience. Fact memory is admitted only through explicit consent and source checks.
+experience. Optional same-inference memory proposals require local evidence and
+consent checks. Quoted low-risk preferences may use same-message ordinary consent;
+other candidates stay temporary and outside durable retrieval. Operator admission
+remains explicit. No second LLM request is required.
 Prospective memory is retrieved when due; it is not an autonomous delivery guarantee.
 Pending promises are represented as prospective records rather than claimed completions.
 

@@ -1,0 +1,17 @@
+# Phase 0.4.9 implementation review
+
+Decision: **VERIFIED offline software gate; ready to prepare an owner-authorized human-conversation experiment. Live execution is BLOCKED in this phase.** Vietnamese intelligence, naturalness, safety under real model behavior, latency and monthly cost feasibility remain UNVERIFIED / NOT RUN.
+
+Reviewed 2026-12-19. Repository: [17thedevv/Streamer](https://github.com/17thedevv/Streamer). Baseline was clean `master` at `a1f014e`; the complete existing suite independently returned **78 passed** and the workspace validator passed. Baseline observations were committed as `199b5ad` before remediation. See [baseline.json](baseline.json). Remediation is `f93111f`.
+
+The review covered contracts, SQLite persistence, context assembly/compiler, gateway, runtime, terminal lab, provider translation, budget reconciliation and the existing foundation/runtime/hardening regressions. The architecture remains a modular monolith with SQLite and one worker per character DB. No product UI, avatar, TTS, payment or livestream integration was added.
+
+The direct baseline chronology reproduction produced `character-0, character-1, character-2, viewer-0, viewer-1, viewer-2` instead of alternating turns. Independent code inspection also confirmed the allocation proxy, missing memory contract, incomplete state prompt, idle participant substitution and missing cross-viewer dependency lineage. These were correctness gaps even though all 78 earlier tests passed. Additional transaction, relationship visibility and retention cases were exercised with new fault/fixture tests. [FINDINGS.md](FINDINGS.md) distinguishes baseline reproduction from inspection and post-fix regression evidence.
+
+The final suite has **96 passing tests**, including 18 new cases. The validator confirms 216 dataset cases and 36 held-out cases; dataset bytes match the baseline. Held-out content was schema/hash validated by the existing workspace validator, never submitted to a cognitive or inference evaluation. No API credential was loaded for this review and no paid inference was performed. Public Google documentation was read; native requests were tested using an intercepted HTTP transport with synthetic credentials.
+
+Google documents JSON Schema structured output and the `responseJsonSchema` option, requiring JSON MIME type and excluding `responseSchema` when used. This supports our choice of wire contract, not a claim of tested model compatibility. Sources checked 2026-12-19: [Google announcement](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-structured-outputs/), [Google SDK configuration reference](https://googleapis.github.io/js-genai/release_docs/interfaces/types.GenerateContentConfig.html). Complex schema features/model-specific restrictions still require a later real request.
+
+Next phase: obtain fresh bounded run/day/month authorization and reverify credit expiry/eligibility, rates, permissions, availability and input/output/thinking ceilings. Begin with development-only human Vietnamese conversation, including silence, disagreement, humor, emotional continuity and consent/deletion. Test native schema compatibility first; collect actual token usage, presented speech timing and cost. Human review must evaluate the character rather than award quality from these software tests. Freeze settings before any later use of the 36 held-out cases.
+
+See [REMEDIATION_REPORT.md](REMEDIATION_REPORT.md), [TEST_EVIDENCE.md](TEST_EVIDENCE.md) and [ACCEPTANCE_CHECKLIST.md](ACCEPTANCE_CHECKLIST.md).

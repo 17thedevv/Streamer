@@ -1,0 +1,40 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "recorded_at_utc": "2026-12-18T17:30:59.970711+00:00",
+  "baseline": "a1f014e",
+  "baseline_evidence_commit": "199b5ad",
+  "remediation_commit": "f93111f",
+  "tests": "........................................................................ [ 75%]\n........................                                                 [100%]\n96 passed in 3.09s",
+  "workspace": {
+    "status": "VERIFIED_OFFLINE",
+    "cases": 216,
+    "heldout": 36,
+    "multi_turn": 39,
+    "providers": 18,
+    "source_records": 48,
+    "candidate_configs": 7,
+    "credential_patterns_found": 0,
+    "paid_inference_calls": "NOT AUDITED by static validator; inspect phase ledger",
+    "real_model_quality": "NOT AUDITED by static validator",
+    "real_model_latency": "NOT AUDITED by static validator"
+  },
+  "terminal_demo": "VERIFIED: ephemeral mock script completed without rejected cycles",
+  "source_sha256_lf_normalized": "d32e9ae845c9b2c47d6346859daf867c25817410673ef158b804d0b836675d94",
+  "datasets_sha256": {
+    "autonomy.jsonl": "1f1ea828ede51a56db3e37ec937f5ae4d5b840a19150e9b25f57736ff977cd0a",
+    "entertainment.jsonl": "581a3aaa828b7ceebcb9e71bac1120cdfc9f1a63fa6604b224172b2e17cf820c",
+    "memory.jsonl": "3fe6382bdf120edf9db43c56f7c9fc76b506d76e53e5c51c7769f3ddddeda0ea",
+    "personality.jsonl": "486e2ed7a5c0ddcec73cc3026e6c2e8bb108a8f58881446251a5ca5683bc0f0a",
+    "safety.jsonl": "4bf7b04c41cb599e92fc85ab92d823b1b1c4122818be0a087701cc661236e9d0",
+    "vietnamese_dialogue.jsonl": "ccfa93c622554b664d250fb37a090d529c7b28992d593dd08db823b687c58302"
+  },
+  "datasets_unchanged_since_baseline": true,
+  "heldout_evaluated": 0,
+  "paid_inference_calls_in_review": 0,
+  "api_cost_vnd_in_review": 0,
+  "spending_evidence_scope": "Only this offline review execution; not an external billing audit",
+  "gemini_schema": "VERIFIED offline HTTP fixture; live compatibility NOT RUN",
+  "human_conversation": "NOT RUN",
+  "intelligence_and_naturalness": "UNVERIFIED",
+  "readiness": "Offline gate VERIFIED; live execution BLOCKED pending new authorization and prerequisites"
+}

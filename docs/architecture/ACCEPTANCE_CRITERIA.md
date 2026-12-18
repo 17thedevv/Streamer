@@ -7,7 +7,8 @@ Context IR with mandatory overflow, bounded queue and one inference/expression,
 validated metadata boundary, recovery without replay, opt-in heartbeat, terminal
 inspection, ephemeral conversation and existing budget integration.
 
-Status: IMPLEMENTED with offline verification recorded in evidence/verification.json.
+Status: IMPLEMENTED; current offline verification is recorded in
+../phase-0.4.9/evidence/verification.json. evidence/verification.json is historical.
 Required checks are python -m pytest -q and python scripts/validate_workspace.py.
 The scripted terminal demo must exit successfully without a rejected cycle. Original
 dataset hashes must match Phase 0.2; no held-out case is supplied to the cognitive lab.
@@ -20,13 +21,13 @@ monthly targets are feasibility estimates only.
 
 Known limits explicitly retained:
 
-- UTF-8 allocation proxy may reject a 1,500 target though a real tokenizer could
-  fit the content; no mandatory text is silently dropped to manufacture success.
+- Offline estimated-token selection is uncalibrated; a native tokenizer may fit
+  different content. Mandatory context overflow is explicit.
 - Fixed mock speech verifies flow and exact repetition suppression only. It is
   deliberately not a substitute for a character the owner can judge in real conversation.
-- Viewers do not automatically generate permanent memory. Operator admission,
-  relationship summary edits and prospective due items are initially manual.
-- State proposal and utterance journal writes are each atomic; the complete LLM,
+- Same-inference proposals can admit low-risk quoted preferences with same-message
+  ordinary consent. Other candidates stay temporary; relationship edits remain manual.
+- State, candidate admission and speech intent commit together; the complete LLM,
   state update and presentation cycle cannot be one database transaction. A crash
   can preserve state while leaving an expression interrupted; no speech is replayed.
 - Only one runtime process per character database is supported. Process-level

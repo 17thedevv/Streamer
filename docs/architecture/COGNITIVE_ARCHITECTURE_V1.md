@@ -6,6 +6,11 @@ Ordinary terminal text becomes a private viewer event; `/help` lists operator
 inspection, memory, pause/resume, reset and simulation controls. The default
 provider is a deterministic mock. Its output is infrastructure evidence only.
 
+Phase 0.4.9 reviewed this implementation and corrected conversation order, memory
+consent, schema, idle participant continuity and derived-content privacy. Current
+evidence and readiness are in [the review](../phase-0.4.9/IMPLEMENTATION_REVIEW.md);
+the older architecture evidence directory records historical checkpoints.
+
 ```mermaid
 flowchart LR
   Lab[Terminal / synthetic viewers] --> Journal[Observe and journal]
@@ -13,7 +18,8 @@ flowchart LR
   Queue --> Context[Context IR / purpose / privacy / allocation]
   Context --> Gateway[Inference gateway and budget guard]
   Gateway --> Validate[Strict decision and revision validator]
-  Validate --> Expression[Acknowledged terminal expression]
+  Validate --> Commit[Atomic state / candidate / speech intent]
+  Commit --> Expression[Acknowledged terminal expression]
   Expression --> Learn[Presented speech journal]
   Learn --> SQLite[SQLite authoritative state and eligible memory]
   SQLite --> Context

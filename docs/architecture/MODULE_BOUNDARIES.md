@@ -3,11 +3,11 @@
 | Logical responsibility | Owner | Allowed mutations |
 |---|---|---|
 | Self Model | contracts.Profile / State | Operator config; validated enum/narrow state proposals only |
-| Memory System | Store.admit/retrieve/memories | Explicit viewer consent or operator admission with evidence |
+| Memory System | Store.propose_memory/admit/retrieve | Same-inference candidates; local ordinary consent or operator admission with evidence |
 | Social Model | Store.viewers / relationship | Stable ID and redacted display name; explicit operator summary |
-| Conversation Model | Events, utterances, thread and pending queue | Observed viewer claim; acknowledged presented output |
+| Conversation Model | Events, timeline, utterances, dependencies and queue | Stable speakers and chronological acknowledged text; transitive owner lineage |
 | Autonomy Engine | Runtime.heartbeat / cycle | Enqueue opt-in idle intention, cooldown and repetition choice |
-| Dynamic Context | context.py | Read-only collection, projection, selection and compiler |
+| Dynamic Context | context.py + estimation.py | Semantic projection, injectable estimate, recent selection and chronological compiler |
 | Cognitive Runtime | runtime.py | Single worker; mutation coordination and cancellation |
 | Inference Gateway | gateway.py | Exclusive dispatch, ceiling reservation and settlement |
 | Decision/State Validator | contracts + Runtime.validate | Schema, authority, evidence, domain and revision checks |

@@ -10,17 +10,32 @@
    retrieval limitation yet justifies embeddings or a vector service.
 5. Buffer structured JSON before expression. Existing SSE transports plus strict
    decision schemas provide the simplest safe metadata boundary. Native Gemini
-   responseMimeType can request JSON, but live structured-stream behavior has not
+   responseMimeType + responseJsonSchema request the full Decision contract;
+   native HTTP fixtures verify serialization, but live structured-stream behavior has not
    been retested in Phase 0.4. Incremental validated speech is deferred.
-6. Use UTF-8 byte allocation as a conservative experimental proxy without a new
-   tokenizer dependency. It is not an actual token count; mandatory context overflow
-   is explicit. Native countTokens can be evaluated later after access authorization.
+6. Use an injectable provider-aware estimator with a shared offline character
+   heuristic. Separate estimated tokens, selection target, conservative financial
+   dispatch ceiling (including schema bytes), and actual provider usage. It is not
+   a calibrated tokenizer; mandatory overflow is explicit. No paid countTokens calls.
 7. Use FIFO attention and opt-in idle policy. Repetition suppression is exact-match;
    richer topic scoring must be justified with conversational evidence.
-8. Require explicit admission for durable facts. Generated interpretations and
+8. Allow optional same-inference memory proposals with local consent/evidence
+   checks. Automatic admission is limited to low-risk preferences with same-message
+   ordinary consent; other candidates stay temporary. Operator admission remains.
+   Generated interpretations and
    claims are not converted into verified experiences; presented speech has its own
    journal. No donation-derived relationship score exists.
 9. Keep phase-specific inference authorization and persistent accounting separate
    from reset/ephemeral conversation. Unknown requests retain full liability.
 10. No additional model is called for context assembly, memory admission, scheduling
     or state validation. Human quality evaluation remains required.
+11. Unify conversation in a presentation timeline; select recent/relevant turns
+    then compile chronologically. Unpresented tails are not completed conversation.
+    Internal event origin is independent of the active participant.
+12. Commit narrow state, validated candidates and speech intent together.
+    Acknowledged presentation remains outside SQLite and cannot be transactional.
+13. Carry source/owner lineage across derived turns and retention. Forget deletes
+    the conservative dependency closure and invalidates caches and summaries.
+    Public context excludes private summaries. Logical deletion is not secure erase.
+
+Current review evidence: ../phase-0.4.9/TEST_EVIDENCE.md. Earlier evidence is historical.
