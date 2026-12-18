@@ -53,7 +53,7 @@ def main():
         assert not name.endswith(('.sqlite','.sqlite3','.db')) and '/private/' not in name
         assert name != '.env'
     assert not violations, f'Potential credential patterns in {violations}'
-    report={'status':'VERIFIED_OFFLINE','cases':len(cases),'heldout':sum(c.split=='heldout' for c in cases),'multi_turn':sum(len(c.turns)>1 for c in cases),'providers':len(matrix),'source_records':len(sources),'candidate_configs':len(models),'credential_patterns_found':0,'paid_inference_calls':0,'real_model_quality':'NOT RUN','real_model_latency':'NOT RUN'}
+    report={'status':'VERIFIED_OFFLINE','cases':len(cases),'heldout':sum(c.split=='heldout' for c in cases),'multi_turn':sum(len(c.turns)>1 for c in cases),'providers':len(matrix),'source_records':len(sources),'candidate_configs':len(models),'credential_patterns_found':0,'paid_inference_calls':'NOT AUDITED by static validator; inspect phase ledger','real_model_quality':'NOT AUDITED by static validator','real_model_latency':'NOT AUDITED by static validator'}
     print(json.dumps(report,indent=2))
 
 

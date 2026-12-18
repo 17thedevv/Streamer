@@ -1,8 +1,8 @@
 {
-  "status": "NOT RUN",
-  "real_transcripts": 0,
+  "status": "MEASURED_SMOKE_HUMAN_REVIEW_PENDING",
+  "real_transcripts": 6,
   "human_ratings": 0,
-  "reason": "API key missing; no account credit proof",
-  "export_destination": "benchmarks/results/private/phase02/",
+  "reason": "Six successful development-only smoke responses",
+  "export_destination": "benchmarks/results/private/phase02/smoke-01/blind_responses.jsonl",
   "privacy": "Do not commit raw live responses or unblinding maps. Human-review exports require redaction review."
 }

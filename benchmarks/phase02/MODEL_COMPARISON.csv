@@ -1,6 +1,6 @@
 model,family,input_usd_per_million,output_including_thinking_usd_per_million,cache_read_usd_per_million,rate_scope,role,account_availability,quality,p95_ttft,first_usable_sentence,safety
 gemini-3.1-pro-preview,Pro,2,12,0.2,<=200K input; higher tier above threshold,quality anchor; preview,UNVERIFIED,NOT RUN,NOT RUN,NOT RUN,NOT RUN
 gemini-3.6-flash,Flash,0.75,3.75,0.075,promotion through 2026-12-31; doubles 2027-01-01,previous-generation comparator,UNVERIFIED,NOT RUN,NOT RUN,NOT RUN,NOT RUN
-gemini-3.5-flash-lite,Flash-Lite,0.3,2.5,0.03,standard text rate,efficiency comparator,UNVERIFIED,NOT RUN,NOT RUN,NOT RUN,NOT RUN
+gemini-3.5-flash-lite,Flash-Lite,0.3,2.5,0.03,standard text rate,efficiency comparator,VERIFIED model listing and six successful calls,HUMAN REVIEW PENDING,1.386926s n=6 smoke only,1.244169s n=5 punctuation proxy,No mechanical flags in six probes; broad safety NOT RUN
 gemini-3.8-flash,Flash,,,,pricing UNVERIFIED in this snapshot,newest Flash discovered; prioritize price verification,UNVERIFIED,NOT RUN,NOT RUN,NOT RUN,NOT RUN
 gemini-2.5-flash-lite,Flash-Lite legacy,,,,account access restricted to prior active users,do not assume Phase 0.1 access,UNVERIFIED,NOT RUN,NOT RUN,NOT RUN,NOT RUN

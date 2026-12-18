@@ -1,3 +1,5 @@
+> Current update: real six-case smoke completed. See [SMOKE_RESULT.md](SMOKE_RESULT.md). Earlier NOT RUN/missing-key statements below are the preparation snapshot; human review and broader evaluation remain pending.
+
 # Phase 0.2-A evidence index
 
 Date: 2026-12-18, Asia/Bangkok. Parent Phase 0.1: `288d23e`.

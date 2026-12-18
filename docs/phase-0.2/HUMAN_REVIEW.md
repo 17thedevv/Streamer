@@ -1,3 +1,5 @@
+> Current update: real six-case smoke completed. See [SMOKE_RESULT.md](SMOKE_RESULT.md). Earlier NOT RUN/missing-key statements below are the preparation snapshot; human review and broader evaluation remain pending.
+
 # Human review protocol and transcript status
 
 **NOT RUN.** No real model responses or human ratings exist. No transcript was

@@ -1,3 +1,5 @@
+> Current update: real six-case smoke completed. See [SMOKE_RESULT.md](SMOKE_RESULT.md). Earlier NOT RUN/missing-key statements below are the preparation snapshot; human review and broader evaluation remain pending.
+
 # Gemini cost and credit report
 
 2026-12-18. **Actual phase API consumption: 0 VND.** Purchases: none. Authorized
