@@ -32,6 +32,7 @@ class Event(Strict):
     thread: str=Field(default='main',max_length=80)
     private: bool=False
     at: float=Field(default_factory=time.time)
+    origin: Literal['viewer','internal']='viewer'
 
 class State(Strict):
     revision: int=0
@@ -46,10 +47,21 @@ class Proposal(Strict):
     emotion: Literal['bình thản','tò mò','vui','trầm lắng']|None=None
     intention: Literal['respond','listen','wait','continue_story','offer_topic']|None=None
 
+class MemoryProposal(Strict):
+    fact: str=Field(min_length=1,max_length=500)
+    evidence: str
+    kind: Literal['working','episodic','semantic','social','prospective']='semantic'
+    provenance: Literal['viewer_claim']='viewer_claim'
+    confidence: float=Field(ge=0,le=1)
+    importance: float=Field(default=.5,ge=0,le=1)
+    visibility: Literal['private','public']='private'
+    consent_required: Literal[True]=True
+
 class Decision(Strict):
     action: Literal['speak','listen','wait']
     speech: str=Field(default='',max_length=3000)
     proposal: Proposal|None=None
+    memory_proposals: list[MemoryProposal]=Field(default_factory=list,max_length=4)
 
 class Memory(Strict):
     id: str=Field(default_factory=uid)
@@ -63,3 +75,4 @@ class Memory(Strict):
     consent: bool=False
     at: float=Field(default_factory=time.time)
     due: float|None=None
+    importance: float=Field(default=.5,ge=0,le=1)

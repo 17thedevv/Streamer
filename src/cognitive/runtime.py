@@ -12,6 +12,7 @@ class Runtime:
         self.last_context=None;self.last_text='';self.active_event=None
         self.variant=variant
         self.on_error=on_error
+        self.participant=None
         self.mutation=asyncio.Lock()
         self.ready=asyncio.Event()
         if not store.state().paused:self.ready.set()
@@ -24,6 +25,7 @@ class Runtime:
             inserted,safe=self.store.observe(event)
             if not inserted:return False
             self.queue.put_nowait(safe)
+            if safe.origin=='viewer' and safe.kind=='message':self.participant=safe
             self.last_activity=time.monotonic()
         if event.kind=='interrupt' and self.inference:self.inference.cancel()
         return True
@@ -32,9 +34,11 @@ class Runtime:
         # Heartbeat only schedules a stimulus under explicit policy. Usually no inference.
         if self.store.state().paused or not self.profile.autonomy or self.inference or not self.queue.empty(): return False
         if time.monotonic()-self.last_activity<self.profile.idle_seconds:return False
-        return await self.submit(Event(viewer='lab-autonomy',text='Chat vắng; tiếp chủ đề còn dang dở hoặc chọn im lặng.',kind='idle'))
+        active=self.participant
+        return await self.submit(Event(viewer=active.viewer if active else 'lab-autonomy',thread=active.thread if active else 'main',private=active.private if active else True,origin='internal',text='Chat vắng; tiếp chủ đề còn dang dở hoặc chọn im lặng.',kind='idle'))
 
     def validate(self,decision,event,revision):
+        decision=Decision.model_validate(decision.model_dump())
         if decision.action!='speak' and decision.speech: raise ValueError('Non-speech decision contains speech')
         if decision.action=='speak' and (not decision.speech.strip() or redact(decision.speech)!=decision.speech):raise ValueError('Empty/sensitive speech')
         if decision.speech.lstrip().startswith(('{','```')):raise ValueError('Metadata cannot be expression')
@@ -48,19 +52,18 @@ class Runtime:
         state=self.store.state()
         if state.paused:return
         if event.kind=='idle' and time.monotonic()-self.last_spoke<self.profile.cooldown:return
-        ir=build(self.profile,self.store,event,variant=self.variant);self.last_context=ir
+        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator);self.last_context=ir
         decision=await self.gateway.reason(compile_messages(ir))
-        self.validate(decision,event,state.revision)
+        decision=self.validate(decision,event,state.revision)
         async with self.mutation:
             if self.store.state().revision!=state.revision:raise Conflict('State changed during inference')
-            if decision.proposal:
-                changes={k:v for k,v in decision.proposal.model_dump().items() if k in ('emotion','intention') and v is not None}
-                if changes:self.store.mutate(state.revision,**changes)
+            sources={source for item in ir['included'] for source in item.get('sources',[])}
+            repeated=decision.speech==self.last_text
+            utterance=self.store.commit_decision(event,decision,state.revision,sources,suppress=repeated)
             if decision.action!='speak':
                 self.store.trace(event.viewer,{'event':event.id,'outcome':decision.action});return
-            if decision.speech==self.last_text:
+            if repeated:
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'repeat_suppressed'});return
-            utterance=self.store.utterance(event,decision.speech)
         presented='';first_presented=None
         try:
             for offset in range(0,len(decision.speech),32):
@@ -69,11 +72,11 @@ class Runtime:
                 await asyncio.wait_for(self.sink(chunk),timeout=10)
                 presented+=chunk
                 if first_presented is None:first_presented=time.monotonic()-started
-                self.store.db.execute("UPDATE utterances SET presented=?,status='presenting' WHERE id=?",(presented,utterance))
-            self.store.db.execute("UPDATE utterances SET status='presented' WHERE id=?",(utterance,))
+                self.store.acknowledge(utterance,presented,'presenting')
+            self.store.acknowledge(utterance,presented,'presented')
             self.last_text=decision.speech;self.last_spoke=time.monotonic()
         except BaseException:
-            self.store.db.execute("UPDATE utterances SET status='interrupted' WHERE id=?",(utterance,));raise
+            self.store.acknowledge(utterance,presented,'interrupted');raise
         finally:
             self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
 
@@ -110,8 +113,10 @@ class Runtime:
             while not self.queue.empty():
                 event=self.queue.get_nowait();self.queue.task_done()
                 if event.viewer!=viewer:retained.append(event)
-            for event in retained:self.queue.put_nowait(event)
-            self.store.forget(viewer);self.last_context=None;self.last_text=''
+            tainted=self.store.forget(viewer);self.last_context=None;self.last_text=''
+            for event in retained:
+                if event.id not in tainted:self.queue.put_nowait(event)
+            self.participant=None
             state=self.store.state();self.store.mutate(state.revision,paused=was_paused)
             if not was_paused:self.ready.set()
 

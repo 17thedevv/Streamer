@@ -6,6 +6,7 @@ from src.budget import BudgetExceeded
 from src.cost_model import D, token_cost
 from src.providers import Event
 from .contracts import Decision
+from .estimation import OfflineEstimator
 
 class MockCognitiveProvider:
     is_mock=True
@@ -19,6 +20,7 @@ class Gateway:
         self.active=asyncio.Lock()
         self.last_usage={}
         self.last_metrics={}
+        self.estimator=OfflineEstimator(getattr(provider,'kind','generic'))
 
     async def reason(self,messages):
         async with self.active:
@@ -33,10 +35,11 @@ class Gateway:
                 inp=max(p for p in (self.price.input,self.price.cached_input,self.price.cache_write) if p is not None)
                 out=max(p for p in (self.price.output,self.price.reasoning) if p is not None)
                 amount=(D(auth['input_ceiling'])*inp+D(auth['output_ceiling'])*out)/D(1000000)
-                if sum(len(m['content'].encode())+64 for m in messages)+512>auth['input_ceiling']: raise BudgetExceeded('Input bound exceeded')
+                schema_bytes=len(json.dumps(Decision.model_json_schema()).encode()) if getattr(self.provider,'kind',None)=='gemini' else 0
+                if sum(len(m['content'].encode())+64 for m in messages)+schema_bytes+512>auth['input_ceiling']: raise BudgetExceeded('Input bound exceeded')
                 reservation=self.budget.reserve('cognitive-phase04-total',amount)
             text='';usage={};start=time.monotonic();first=None
-            params={'maxOutputTokens':auth.get('output_ceiling',1024),'responseMimeType':'application/json'} if not self.provider.is_mock else {}
+            params={'maxOutputTokens':auth.get('output_ceiling',1024),'responseMimeType':'application/json','responseJsonSchema':Decision.model_json_schema()} if not self.provider.is_mock else {}
             try:
                 async with asyncio.timeout(auth.get('timeout_seconds',30)):
                     async for event in self.provider.stream(messages,self.model,params):

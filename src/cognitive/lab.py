@@ -24,7 +24,8 @@ HELP='''Type Vietnamese normally to converse. Operator commands:
 /remember KIND private|public FACT  /due SECONDS FACT
 /pause  /resume  /autonomy on|off  /tick  /cost  /reset  /exit
 Use --ephemeral for no stored conversation; mock has no intelligence guarantee.
-Memory admission is explicit viewer consent. /forget removes all viewer records.
+Memory proposals may use same-message consent for low-risk preferences.
+/remember is explicit operator admission. /forget also invalidates derived records.
 Live mode needs a NEW Phase 0.4 authorization file; Phase 0.2 allowance does not apply.'''
 
 async def run(args):
@@ -56,7 +57,7 @@ async def run(args):
     heartbeat=asyncio.create_task(heartbeats())
     viewer,name,thread,public='local','local','main',False
     print(HELP)
-    print('Mode:',args.provider,'; context target:',profile.context_target,'proxy tokens; store:', 'ephemeral' if args.ephemeral else str(directory))
+    print('Mode:',args.provider,'; context target:',profile.context_target,'estimated input tokens; store:', 'ephemeral' if args.ephemeral else str(directory))
     lines=iter(Path(args.script).read_text(encoding='utf-8').splitlines()) if args.script else None
     try:
         while True:
@@ -123,7 +124,7 @@ def main():
     parser.add_argument('--model',default='mock')
     parser.add_argument('--authorization')
     parser.add_argument('--variant',choices=list('ABCD'),default='D')
-    parser.add_argument('--context-target',type=int,help='Experimental allocation proxy target, e.g. 1500, 2500, 4000')
+    parser.add_argument('--context-target',type=int,help='Offline estimated-token selection target, e.g. 1500, 2500, 4000')
     parser.add_argument('--script')
     args=parser.parse_args()
     try:asyncio.run(run(args))
