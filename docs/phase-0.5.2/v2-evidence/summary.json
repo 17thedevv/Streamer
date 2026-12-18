@@ -1,0 +1,770 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "baseline": "2fac2a9",
+  "paid_calls": 0,
+  "heldout_evaluated": 0,
+  "profile_sha256": {
+    "original": "88d6738116a05b718526772ed693f97810065fd28f5c638cca5957cfd816979c",
+    "v2": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee"
+  },
+  "original_profile_unchanged": true,
+  "generation_configuration_unchanged": {
+    "model": "gemini-3.5-flash-lite",
+    "output_ceiling": 768,
+    "thinking_config": {
+      "thinkingLevel": "minimal"
+    },
+    "temperature": "OMITTED: provider default not verified offline",
+    "top_p": "OMITTED: provider default not verified offline",
+    "safety_settings": "OMITTED: provider default not verified offline",
+    "stop_sequences": "OMITTED: no application stop strings",
+    "input_ceiling": 32768,
+    "timeout_seconds": 30
+  },
+  "historical_pressure": {
+    "minimum_required_tokens": null,
+    "estimated_input_tokens": 2498,
+    "target": 2500,
+    "layers": {
+      "runtime_contract": 1,
+      "core_identity": 1,
+      "current_stimulus": 1,
+      "conversation_context": 8
+    },
+    "omitted": [
+      {
+        "id": "turn:synthetic-utterance-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-0",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-0",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "self",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "intention",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "social",
+        "reason": "selection_budget"
+      }
+    ]
+  },
+  "remediated_original_pressure": {
+    "minimum_required_tokens": 906,
+    "estimated_input_tokens": 2380,
+    "target": 2500,
+    "layers": {
+      "runtime_contract": 1,
+      "core_identity": 1,
+      "current_stimulus": 1,
+      "current_self": 1,
+      "active_intention": 1,
+      "social_context": 1,
+      "conversation_context": 7
+    },
+    "omitted": [
+      {
+        "id": "turn:event:synthetic-event-20",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-0",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-0",
+        "reason": "selection_budget"
+      }
+    ]
+  },
+  "pressure_comparison": {
+    "original": {
+      "minimum_required_tokens": 906,
+      "estimated_input_tokens": 2380,
+      "target": 2500,
+      "layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 7
+      },
+      "omitted": [
+        {
+          "id": "turn:event:synthetic-event-20",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-19",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-19",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-18",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-18",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-17",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-17",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-16",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-16",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-15",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-15",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-14",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-14",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-13",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-13",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-12",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-12",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-11",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-11",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-10",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-10",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-9",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-9",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-8",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-8",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-7",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-7",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-6",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-6",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-5",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-5",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-4",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-4",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-3",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-3",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-2",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-2",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-1",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-1",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-0",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-0",
+          "reason": "selection_budget"
+        }
+      ]
+    },
+    "v2": {
+      "minimum_required_tokens": 1668,
+      "estimated_input_tokens": 2301,
+      "target": 2500,
+      "layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 3
+      },
+      "omitted": [
+        {
+          "id": "turn:event:synthetic-event-22",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-21",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-21",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-20",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-20",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-19",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-19",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-18",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-18",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-17",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-17",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-16",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-16",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-15",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-15",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-14",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-14",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-13",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-13",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-12",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-12",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-11",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-11",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-10",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-10",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-9",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-9",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-8",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-8",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-7",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-7",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-6",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-6",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-5",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-5",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-4",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-4",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-3",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-3",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-2",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-2",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-1",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-1",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:synthetic-utterance-0",
+          "reason": "selection_budget"
+        },
+        {
+          "id": "turn:event:synthetic-event-0",
+          "reason": "selection_budget"
+        }
+      ]
+    }
+  },
+  "development_scenarios_compared": 100,
+  "behavioral_quality": "UNVERIFIED; no generated replies or human comparative evaluation",
+  "regression_gate": "See pytest-output.txt and workspace.json"
+}

@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "cases": 216,
+  "heldout": 36,
+  "multi_turn": 39,
+  "providers": 18,
+  "source_records": 48,
+  "candidate_configs": 7,
+  "credential_patterns_found": 0,
+  "paid_inference_calls": "NOT AUDITED by static validator; inspect phase ledger",
+  "real_model_quality": "NOT AUDITED by static validator",
+  "real_model_latency": "NOT AUDITED by static validator"
+}

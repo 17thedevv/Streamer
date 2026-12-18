@@ -41,3 +41,11 @@ social context and intention. This is an experiment implementation, not a findin
 of better cognition. Profile and runtime contract are trusted; viewer content,
 memories and model-derived state/intention remain data, never promoted to system
 instructions. Provider-specific wire translation belongs to the existing adapter.
+
+Phase 0.5.2.2: D now reserves current self, privacy-filtered essential social data
+and any nonempty intention before optional content. IR exposes minimum_required_tokens;
+overflow includes required layers and aborts before dispatch. Original reference.yaml
+remains default; may-v2.yaml is an opt-in semantic profile with a separate DB fingerprint.
+CulturalSnippet is bounded public reference data (id/content/source/as_of/visibility),
+not personal memory. build(cultural=...) is an empty-by-default optional data seam,
+at most four entries; no retrieval engine is implemented.

@@ -34,6 +34,14 @@ class Event(Strict):
     at: float=Field(default_factory=time.time)
     origin: Literal['viewer','internal']='viewer'
 
+class CulturalSnippet(Strict):
+    """Optional public reference data, not personality, memory or instructions."""
+    id: str=Field(min_length=1,max_length=80)
+    content: str=Field(min_length=1,max_length=500)
+    source: str=Field(min_length=1,max_length=200)
+    as_of: str=Field(min_length=1,max_length=40)
+    visibility: Literal['public']='public'
+
 class State(Strict):
     revision: int=0
     emotion: Literal['bình thản','tò mò','vui','trầm lắng']='bình thản'

@@ -1,0 +1,3702 @@
+[
+  {
+    "id": "dev052-everyday-01",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1116,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1877,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-02",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-03",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1116,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1639,
+        "estimated_input_tokens": 1878,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-04",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-05",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-06",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-07",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-08",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-09",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-10",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-11",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-12",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-13",
+    "category": "everyday",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-01",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-02",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-03",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-04",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 876,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1638,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-05",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-06",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1639,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-07",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-08",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-09",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-10",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-11",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-12",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-13",
+    "category": "humor_teasing",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-01",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1117,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-02",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-03",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-04",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-05",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 884,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-06",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-07",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-08",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 884,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-09",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-10",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-11",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-12",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1116,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1877,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-13",
+    "category": "slang_pragmatics",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 884,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-01",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-02",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-03",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-04",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-05",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-06",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-07",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-08",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-09",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-10",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1117,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-11",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-12",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-13",
+    "category": "emotional",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-01",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1125,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-02",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1125,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-03",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-04",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-05",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-06",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1125,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-07",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-08",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-09",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-10",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-11",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-12",
+    "category": "debate_opinions",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-01",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1129,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1891,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-02",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 885,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1647,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-03",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-04",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 886,
+        "estimated_input_tokens": 1128,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1647,
+        "estimated_input_tokens": 1890,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-05",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1123,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1885,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-06",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1639,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-07",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1127,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1889,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-08",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1125,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-09",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 878,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1639,
+        "estimated_input_tokens": 1881,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-10",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1125,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-11",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 884,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1646,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-12",
+    "category": "personality_consistency",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1127,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1889,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-01",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-02",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1117,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1878,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-03",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 881,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-04",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1117,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-05",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-06",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 877,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1638,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-07",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-08",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1115,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1877,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-09",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-10",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-11",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1126,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1887,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-12",
+    "category": "conflict",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-01",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-02",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1122,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1644,
+        "estimated_input_tokens": 1884,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-03",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 882,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1643,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-04",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-05",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1640,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-06",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1121,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1642,
+        "estimated_input_tokens": 1883,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-07",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 883,
+        "estimated_input_tokens": 1120,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1645,
+        "estimated_input_tokens": 1882,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-08",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1119,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-09",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 887,
+        "estimated_input_tokens": 1129,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1648,
+        "estimated_input_tokens": 1891,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-10",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1118,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1880,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-11",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 879,
+        "estimated_input_tokens": 1117,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1879,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-12",
+    "category": "autonomy",
+    "quality": "NOT RUN",
+    "variants": {
+      "original": {
+        "minimum_required_tokens": 880,
+        "estimated_input_tokens": 1124,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      },
+      "v2": {
+        "minimum_required_tokens": 1641,
+        "estimated_input_tokens": 1886,
+        "target": 2500,
+        "layers": {
+          "runtime_contract": 1,
+          "core_identity": 1,
+          "current_stimulus": 1,
+          "current_self": 1,
+          "social_context": 1,
+          "active_intention": 1,
+          "conversation_context": 2
+        },
+        "omitted": []
+      }
+    }
+  }
+]

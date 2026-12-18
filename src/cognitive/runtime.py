@@ -55,6 +55,10 @@ class Runtime:
 
     async def cycle(self,event):
         started=time.monotonic()
+        # A pre-dispatch context failure belongs to this event, never to the
+        # preceding request's durable audit or usage metrics.
+        self.gateway.request_id=None
+        self.gateway.last_usage={};self.gateway.last_metrics={};self.gateway.last_decision=None
         if event.kind in ('join','donation','interrupt'):return
         state=self.store.state()
         if state.paused:return

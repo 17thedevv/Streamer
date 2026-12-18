@@ -39,3 +39,12 @@
     Public context excludes private summaries. Logical deletion is not secure erase.
 
 Current review evidence: ../phase-0.4.9/TEST_EVIDENCE.md. Earlier evidence is historical.
+
+14. Phase 0.5.2.2: reserve a purpose-aware semantic minimum for complete D contexts
+    (contract, identity, stimulus, self, social and active intention); fail explicitly
+    before dispatch rather than dropping continuity. Remaining history/memory/reference
+    data compete within the existing estimate and financial guard boundaries.
+15. Keep original and V2 character profiles separately configurable using the same
+    Profile schema, model and generation settings. Profile changes never rebind an
+    existing character database. Cultural knowledge is a distinct optional untrusted
+    reference layer, with an empty default and no retrieval implementation yet.
