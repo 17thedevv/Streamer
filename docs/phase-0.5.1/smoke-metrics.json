@@ -1,0 +1,142 @@
+{
+  "status": "MEASURED integration; quality UNVERIFIED",
+  "model": "gemini-3.5-flash-lite",
+  "variant": "D",
+  "requests": 9,
+  "paid_calls": 9,
+  "heldout_used": 0,
+  "preflight_displayed_prepaid_vnd": 210275,
+  "credit_expiry": "2027-09-01",
+  "auto_reload_disabled": true,
+  "authenticated_model_listing_http": 200,
+  "metrics": [
+    {
+      "turn": 1,
+      "transport_ttft_s": 1.1999798000006194,
+      "first_presented_s": 1.6291989000001195,
+      "complete_response_s": 1.6352514000000156,
+      "usage": {
+        "input": 654,
+        "output": 121
+      },
+      "context_selected_items": 6,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 2,
+      "transport_ttft_s": 1.0593793999996706,
+      "first_presented_s": 1.4532615999996779,
+      "complete_response_s": 1.4604927999998836,
+      "usage": {
+        "input": 975,
+        "output": 126
+      },
+      "context_selected_items": 8,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 3,
+      "transport_ttft_s": 1.045040599999993,
+      "first_presented_s": 1.39220000000023,
+      "complete_response_s": 1.3991808999999193,
+      "usage": {
+        "input": 1303,
+        "output": 85
+      },
+      "context_selected_items": 10,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 4,
+      "transport_ttft_s": 1.027672899999743,
+      "first_presented_s": 1.5005654999995386,
+      "complete_response_s": 1.5088623999999982,
+      "usage": {
+        "input": 1633,
+        "output": 231
+      },
+      "context_selected_items": 12,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 5,
+      "transport_ttft_s": 0.9119135000000824,
+      "first_presented_s": 1.162290700000085,
+      "complete_response_s": 1.1683380000004036,
+      "usage": {
+        "input": 1939,
+        "output": 125
+      },
+      "context_selected_items": 14,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 6,
+      "transport_ttft_s": 1.0478598999998212,
+      "first_presented_s": 1.58880390000013,
+      "complete_response_s": 1.5955450999999812,
+      "usage": {
+        "input": 2268,
+        "output": 233
+      },
+      "context_selected_items": 16,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 7,
+      "transport_ttft_s": 1.0257840000003853,
+      "first_presented_s": 1.6750841000002765,
+      "complete_response_s": 1.6832892000002175,
+      "usage": {
+        "input": 2509,
+        "output": 240
+      },
+      "context_selected_items": 17,
+      "context_omitted_items": 0
+    },
+    {
+      "turn": 8,
+      "transport_ttft_s": 1.0654601000005641,
+      "first_presented_s": 1.4662380999998277,
+      "complete_response_s": 1.4740978999998333,
+      "usage": {
+        "input": 2820,
+        "output": 125
+      },
+      "context_selected_items": 19,
+      "context_omitted_items": 1
+    },
+    {
+      "turn": 9,
+      "transport_ttft_s": 1.1805638999994699,
+      "first_presented_s": 1.5702174999996714,
+      "complete_response_s": 1.5785739999992074,
+      "usage": {
+        "input": 2833,
+        "output": 132
+      },
+      "context_selected_items": 17,
+      "context_omitted_items": 5
+    }
+  ],
+  "input_tokens": 16934,
+  "output_tokens": 1418,
+  "reasoning_tokens": "No separate thinking count reported; minimal configuration; not fabricated as a measured zero",
+  "memory_candidate_rejections": 2,
+  "durable_memory_count": 1,
+  "final_recall_retrieval_in_context": true,
+  "final_recall_mentions_synthetic_preference": true,
+  "ledger": {
+    "reserved_usd": "0",
+    "charged_or_ceiling_usd": "0.0086252",
+    "requests": 9,
+    "overrun": false
+  },
+  "list_price_usd_estimate": "0.0086252",
+  "conservative_vnd_liability": "517.5120000",
+  "remaining_authorized_vnd": "4482.4880000",
+  "configured_total_vnd_cap": 4800,
+  "exact_posted_vnd_debit": "UNVERIFIED: provider billing lag",
+  "invalid_output_and_cancellation": "VERIFIED OFFLINE fixtures; intentional paid failure NOT RUN",
+  "human_quality": "NOT RUN"
+}

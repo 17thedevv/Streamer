@@ -1,0 +1,17 @@
+# Phase 0.5.1 live cognitive integration
+
+**MEASURED: Gemini works through the complete Cognitive Runtime, variant D.** Nine real development requests completed with valid structured decisions and acknowledged expression. State proposals changed revision/emotion/intention; one consented private memory persisted and was retrieved in the final recall. This establishes integration readiness for owner conversation, not intelligence, naturalness, safety qualification or commercial feasibility.
+
+Baseline: clean master `7b487a3`, independently verified 96 tests and workspace validation. Final: **100 tests passed**, validator passed, original dataset bytes unchanged, 36 held-out cases unevaluated. No architecture expansion or production integrations were introduced.
+
+Preflight: authenticated model-list GET returned 200 and listed `gemini-3.5-flash-lite`. Authenticated AI Studio showed a 210,275 VND Gemini prepaid balance, expiry September 1, 2027, paid Tier 1, auto-reload disabled. Local key suffix matched the paid project's masked key. No purchase, subscription, reload or billing-setting change occurred. Current posted debit remains unverified because the UI warns reporting can lag over 24 hours.
+
+Initial candidate: configurable `gemini-3.5-flash-lite`, native SSE generateContent, minimal thinking, 768 combined output-token cap, 32,768 conservative input ceiling, no tools/caches/retries. [Official model capabilities and pricing](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) document structured output and Standard text rates $0.30/M input, $2.50/M output including thinking, $0.03/M cached input (checked December 19, 2026).
+
+Developer API usage was reviewed against [Gemini terms](https://aistudio.google.com/docs/terms) and [billing documentation](https://aistudio.google.com/docs/billing). This is a private developer integration experiment; commercial/developer API access is subject to the terms, available regions, adult-user restrictions and prohibited-use policy. It is not consumer subscription automation or clinical advice. No production permission or broader legal compliance certification is implied.
+
+Changes: phase-specific authorization/expiry checks; positive verified prices; hard cap below the 5,000 VND authorization; a fixed ignored durable ledger shared across launches and ephemeral sessions; local .env loading only after prerequisites pass; simple chat launcher; interruption command; quiet greeting; separate transport/presentation/complete latency; failure/cancellation usage/liability traces. Invalid structured output cannot become dialogue. Raw decisions, conversations, billing evidence and ledgers remain ignored/private.
+
+Two integration defects surfaced: strict quote admission rejected an initial memory proposal, so the contract now spells out exact source substrings and speaker form; long history then crowded out retrieved memory, so eligible memory now precedes optional conversation during selection. A new long-history regression and a final real recall confirmed memory was included. Candidate rejection remains fail-closed. See [SMOKE_EVIDENCE.md](SMOKE_EVIDENCE.md).
+
+Readiness: **GO for bounded owner conversation**, using [USER_TEST_GUIDE.md](USER_TEST_GUIDE.md). Stop automated smoke work here. Remaining authorization is approximately 4,482.488 VND using the conservative cost allowance, subject to subsequent usage and posted billing. The local evidence expires and must be refreshed before later sessions. Human character-quality evaluation is NOT RUN.
