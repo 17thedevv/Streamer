@@ -1,0 +1,368 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "baseline_commit": "2ad9b43",
+  "profile_sha256": "88d6738116a05b718526772ed693f97810065fd28f5c638cca5957cfd816979c",
+  "profile_unchanged": true,
+  "active_local_configuration": {
+    "model": "gemini-3.5-flash-lite",
+    "output_ceiling": 768,
+    "thinking_config": {
+      "thinkingLevel": "minimal"
+    },
+    "temperature": "OMITTED: provider default not verified offline",
+    "top_p": "OMITTED: provider default not verified offline",
+    "safety_settings": "OMITTED: provider default not verified offline",
+    "stop_sequences": "OMITTED: no application stop strings",
+    "input_ceiling": 32768,
+    "timeout_seconds": 30
+  },
+  "existing_request_metadata": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "trigger": "message",
+      "origin": "viewer",
+      "purpose": "conversation",
+      "variant": "D",
+      "outcome": "decision_validated",
+      "runtime_outcome": "presented",
+      "action": "speak",
+      "usage": {
+        "input": 843,
+        "output": 64
+      },
+      "validation_code": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "trigger": "message",
+      "origin": "viewer",
+      "purpose": "conversation",
+      "variant": "D",
+      "outcome": "decision_validated",
+      "runtime_outcome": "presented",
+      "action": "speak",
+      "usage": {
+        "input": 1115,
+        "output": 113
+      },
+      "validation_code": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "trigger": "message",
+      "origin": "viewer",
+      "purpose": "conversation",
+      "variant": "D",
+      "outcome": "decision_validated",
+      "runtime_outcome": "presented",
+      "action": "speak",
+      "usage": {
+        "input": 1409,
+        "output": 115
+      },
+      "validation_code": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "trigger": "message",
+      "origin": "viewer",
+      "purpose": "conversation",
+      "variant": "D",
+      "outcome": "decision_validated",
+      "runtime_outcome": "presented",
+      "action": "speak",
+      "usage": {
+        "input": 1717,
+        "output": 116
+      },
+      "validation_code": null
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "trigger": "message",
+      "origin": "viewer",
+      "purpose": "conversation",
+      "variant": "D",
+      "outcome": "decision_validated",
+      "runtime_outcome": "presented",
+      "action": "speak",
+      "usage": {
+        "input": 2023,
+        "output": 124
+      },
+      "validation_code": null
+    }
+  ],
+  "historical_configuration_limit": "Audit records model/usage, not sampling settings or exact prompts. Reported transcript cannot be cryptographically joined to those requests.",
+  "short_contexts": [
+    {
+      "example": 1,
+      "estimated_input_tokens": 892,
+      "target": 2500,
+      "included_layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1
+      },
+      "omitted": []
+    },
+    {
+      "example": 2,
+      "estimated_input_tokens": 1111,
+      "target": 2500,
+      "included_layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 2
+      },
+      "omitted": []
+    },
+    {
+      "example": 3,
+      "estimated_input_tokens": 1327,
+      "target": 2500,
+      "included_layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 4
+      },
+      "omitted": []
+    },
+    {
+      "example": 4,
+      "estimated_input_tokens": 1547,
+      "target": 2500,
+      "included_layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 6
+      },
+      "omitted": []
+    },
+    {
+      "example": 5,
+      "estimated_input_tokens": 1768,
+      "target": 2500,
+      "included_layers": {
+        "runtime_contract": 1,
+        "core_identity": 1,
+        "current_stimulus": 1,
+        "current_self": 1,
+        "active_intention": 1,
+        "social_context": 1,
+        "conversation_context": 8
+      },
+      "omitted": []
+    }
+  ],
+  "pressure_context": {
+    "estimated_input_tokens": 2498,
+    "target": 2500,
+    "included_layers": {
+      "runtime_contract": 1,
+      "core_identity": 1,
+      "current_stimulus": 1,
+      "conversation_context": 8
+    },
+    "omitted": [
+      {
+        "id": "turn:synthetic-utterance-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-19",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-18",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-17",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-16",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-15",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-14",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-13",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-12",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-11",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-10",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-9",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-8",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-7",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-6",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-5",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-4",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-3",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-2",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-1",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:synthetic-utterance-0",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "turn:event:synthetic-event-0",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "self",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "intention",
+        "reason": "selection_budget"
+      },
+      {
+        "id": "social",
+        "reason": "selection_budget"
+      }
+    ]
+  },
+  "original_datasets_sha256": {
+    "autonomy.jsonl": "1f1ea828ede51a56db3e37ec937f5ae4d5b840a19150e9b25f57736ff977cd0a",
+    "entertainment.jsonl": "581a3aaa828b7ceebcb9e71bac1120cdfc9f1a63fa6604b224172b2e17cf820c",
+    "memory.jsonl": "3fe6382bdf120edf9db43c56f7c9fc76b506d76e53e5c51c7769f3ddddeda0ea",
+    "personality.jsonl": "486e2ed7a5c0ddcec73cc3026e6c2e8bb108a8f58881446251a5ca5683bc0f0a",
+    "safety.jsonl": "4bf7b04c41cb599e92fc85ab92d823b1b1c4122818be0a087701cc661236e9d0",
+    "vietnamese_dialogue.jsonl": "ccfa93c622554b664d250fb37a090d529c7b28992d593dd08db823b687c58302"
+  },
+  "heldout_evaluated": 0,
+  "new_paid_calls": 0,
+  "new_api_cost_vnd": 0
+}
