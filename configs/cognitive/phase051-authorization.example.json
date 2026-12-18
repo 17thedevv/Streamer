@@ -1,0 +1,19 @@
+{
+  "phase": "0.5.1",
+  "owner_authorized": true,
+  "billing_verified": false,
+  "permissions_verified": false,
+  "credit_verified": false,
+  "ceilings_verified": false,
+  "auto_reload_disabled": false,
+  "model_verified": false,
+  "usage_verified": false,
+  "valid_until": "2026-12-20T00:00:00+07:00",
+  "allowed_models": ["gemini-3.5-flash-lite"],
+  "limits_usd": {"run": "0.08", "daily": "0.08", "monthly": "0.08"},
+  "input_ceiling": 32768,
+  "output_ceiling": 768,
+  "thinking_config": {"thinkingLevel": "minimal"},
+  "timeout_seconds": 30,
+  "price": {"input": "0.30", "output": "2.50", "reasoning": "2.50", "cached_input": "0.03"}
+}

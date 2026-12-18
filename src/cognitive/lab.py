@@ -1,4 +1,4 @@
-"""Terminal Cognitive Lab. Mock default; fresh Phase 0.4 authorization for live."""
+"""Terminal Cognitive Lab. Mock default; fresh Phase 0.5.1 authorization for live."""
 import argparse
 import asyncio
 import json
@@ -17,16 +17,17 @@ from .context import build
 from .gateway import Gateway,MockCognitiveProvider
 from .runtime import Runtime
 from .store import Store
+from .live import PRIVATE,validate_authorization,load_key
 
 HELP='''Type Vietnamese normally to converse. Operator commands:
 /viewer ID [display name]  /say ID text  /public on|off  /thread NAME
 /state  /context  /trace  /memory  /forget ID  /relationship summary
 /remember KIND private|public FACT  /due SECONDS FACT
-/pause  /resume  /autonomy on|off  /tick  /cost  /reset  /exit
+/pause  /resume  /interrupt  /autonomy on|off  /tick  /cost  /reset  /exit
 Use --ephemeral for no stored conversation; mock has no intelligence guarantee.
 Memory proposals may use same-message consent for low-risk preferences.
 /remember is explicit operator admission. /forget also invalidates derived records.
-Live mode needs a NEW Phase 0.4 authorization file; Phase 0.2 allowance does not apply.'''
+Live mode needs verified Phase 0.5.1 authorization; earlier allowances do not apply.'''
 
 async def run(args):
     profile=Profile.model_validate(yaml.safe_load(Path(args.character).read_text(encoding='utf-8')))
@@ -35,29 +36,25 @@ async def run(args):
     store=Store(':memory:' if args.ephemeral else directory/'cognitive.sqlite',profile)
     auth={};provider=MockCognitiveProvider();price=None
     if args.provider=='gemini':
+        if args.variant!='D':raise ValueError('Phase 0.5.1 requires complete context variant D')
         auth=json.loads(Path(args.authorization).read_text()) if args.authorization else {}
-        if not auth.get('phase04_authorized') or min(auth.get('limits_usd',{}).values(),default=0)<=0:
-            raise ValueError('Live disabled: new Phase 0.4 run/day/month authorization required')
-        for required in ('billing_verified','permissions_verified','credit_verified','ceilings_verified'):
-            if not auth.get(required):raise ValueError('Unverified live prerequisite: '+required)
-        if args.model not in auth.get('allowed_models',[]):raise ValueError('Model not authorized')
-        key=os.environ.get('GEMINI_API_KEY')
-        if not key:raise ValueError('Set GEMINI_API_KEY in environment; credential never logged')
+        validate_authorization(auth,args.model)
+        key=load_key()
         price=load_price(auth['price'])
         provider=HTTPProvider('gemini','https://generativelanguage.googleapis.com/v1beta',key)
     # Paid accounting always persists, even in ephemeral conversation mode.
-    budget=Budget(':memory:' if provider.is_mock else directory/'phase04-budget.sqlite',Limits(**{k:D(v) for k,v in auth.get('limits_usd',{}).items()}))
+    if not provider.is_mock:PRIVATE.mkdir(parents=True,exist_ok=True)
+    budget=Budget(':memory:' if provider.is_mock else PRIVATE/'budget.sqlite',Limits(**{k:D(v) for k,v in auth.get('limits_usd',{}).items()}))
     gateway=Gateway(provider,budget,args.model,price,auth)
     async def sink(chunk):print(chunk,end='',flush=True)
-    runtime=Runtime(profile,store,gateway,sink,variant=args.variant,on_error=lambda kind:print('\n[Lab cycle rejected: '+kind+'; inspect /trace]'))
+    runtime=Runtime(profile,store,gateway,sink,variant=args.variant,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
     worker=asyncio.create_task(runtime.worker())
     async def heartbeats():
         while not runtime.closed:
             await asyncio.sleep(1);await runtime.heartbeat()
     heartbeat=asyncio.create_task(heartbeats())
     viewer,name,thread,public='local','local','main',False
-    print(HELP)
-    print('Mode:',args.provider,'; context target:',profile.context_target,'estimated input tokens; store:', 'ephemeral' if args.ephemeral else str(directory))
+    print('Mây · '+args.provider+' · Gõ để trò chuyện; /help để xem lệnh, /exit để thoát.')
     lines=iter(Path(args.script).read_text(encoding='utf-8').splitlines()) if args.script else None
     try:
         while True:
@@ -90,6 +87,7 @@ async def run(args):
                         store.admit(Memory(viewer=viewer,kind=kind,fact=fact,evidence=source.id,provenance='viewer_claim',confidence=.95,consent=True,visibility=visibility,due=due))
                         print('Admitted claim with explicit consent, not verified experience.')
                     elif command=='/pause':await runtime.pause()
+                    elif command=='/interrupt':await runtime.stop_active()
                     elif command=='/resume':await runtime.pause(False)
                     elif command=='/autonomy':
                         runtime.profile=profile.model_copy(update={'autonomy':parts[1]=='on'})
@@ -114,21 +112,21 @@ async def run(args):
         print('\nSession accounting:',json.dumps(budget.report()))
         store.db.close();budget.db.close()
 
-def main():
+def main(live=False):
     if hasattr(sys.stdout,'reconfigure'):sys.stdout.reconfigure(encoding='utf-8')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--character',default='configs/cognitive/reference.yaml')
-    parser.add_argument('--directory',default='artifacts/private/cognitive')
+    parser.add_argument('--directory',default=str(PRIVATE/'conversation') if live else 'artifacts/private/cognitive')
     parser.add_argument('--ephemeral',action='store_true')
-    parser.add_argument('--provider',choices=['mock','gemini'],default='mock')
-    parser.add_argument('--model',default='mock')
-    parser.add_argument('--authorization')
+    parser.add_argument('--provider',choices=['mock','gemini'],default='gemini' if live else 'mock')
+    parser.add_argument('--model',default='gemini-3.5-flash-lite' if live else 'mock')
+    parser.add_argument('--authorization',default=str(PRIVATE/'authorization.json') if live else None)
     parser.add_argument('--variant',choices=list('ABCD'),default='D')
     parser.add_argument('--context-target',type=int,help='Offline estimated-token selection target, e.g. 1500, 2500, 4000')
     parser.add_argument('--script')
     args=parser.parse_args()
     try:asyncio.run(run(args))
-    except (ValueError,KeyboardInterrupt) as exc:print('Lab stopped:',type(exc).__name__);return 1
+    except (ValueError,OSError,KeyboardInterrupt) as exc:print('Lab stopped:',type(exc).__name__,'; check local authorization and /help.');return 1
     return 0
 
 if __name__=='__main__':sys.exit(main())

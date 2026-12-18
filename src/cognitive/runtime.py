@@ -61,7 +61,7 @@ class Runtime:
             repeated=decision.speech==self.last_text
             utterance=self.store.commit_decision(event,decision,state.revision,sources,suppress=repeated)
             if decision.action!='speak':
-                self.store.trace(event.viewer,{'event':event.id,'outcome':decision.action});return
+                self.store.trace(event.viewer,{'event':event.id,'outcome':decision.action,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'complete_response_s':time.monotonic()-started,'first_presented_s':None,'context_included':[i['id'] for i in ir['included']],'memory_proposals':len(decision.memory_proposals)});return
             if repeated:
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'repeat_suppressed'});return
         presented='';first_presented=None
@@ -78,7 +78,7 @@ class Runtime:
         except BaseException:
             self.store.acknowledge(utterance,presented,'interrupted');raise
         finally:
-            self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
+            self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'complete_response_s':time.monotonic()-started,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
 
     async def worker(self):
         while not self.closed:
@@ -93,9 +93,9 @@ class Runtime:
                 await self.inference
             except asyncio.CancelledError:
                 if self.closed:raise
-                self.store.trace(event.viewer,{'event':event.id,'outcome':'cancelled_no_retry'})
+                self.store.trace(event.viewer,{'event':event.id,'outcome':'cancelled_no_retry','inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
             except Exception as exc:
-                self.store.trace(event.viewer,{'event':event.id,'outcome':'failed','error_type':type(exc).__name__})
+                self.store.trace(event.viewer,{'event':event.id,'outcome':'failed','error_type':type(exc).__name__,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
                 if self.on_error:self.on_error(type(exc).__name__)
             finally:
                 self.inference=None;self.active_event=None;self.queue.task_done()
@@ -114,6 +114,7 @@ class Runtime:
                 event=self.queue.get_nowait();self.queue.task_done()
                 if event.viewer!=viewer:retained.append(event)
             tainted=self.store.forget(viewer);self.last_context=None;self.last_text=''
+            self.gateway.last_decision=None
             for event in retained:
                 if event.id not in tainted:self.queue.put_nowait(event)
             self.participant=None

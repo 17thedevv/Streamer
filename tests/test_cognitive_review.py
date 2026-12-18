@@ -189,8 +189,10 @@ def test_runtime_forget_invalidates_cached_context_and_pending_derived_turn():
         async def sink(text):pass
         r=Runtime(profile(),s,Gateway(MockCognitiveProvider(),Budget(':memory:')),sink)
         r.last_context={'private':'cached'};r.last_text='derived';r.participant=a
+        r.gateway.last_decision=Decision(action='wait')
         r.queue.put_nowait(b)
         await r.forget('alice')
         assert r.last_context is None and r.last_text=='' and r.participant is None
+        assert r.gateway.last_decision is None
         assert r.queue.empty() and not s.db.execute('SELECT 1 FROM traces').fetchone()
     asyncio.run(go())

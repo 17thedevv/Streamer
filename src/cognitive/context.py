@@ -18,6 +18,9 @@ evidence: CURRENT_EVENT,kind: working|episodic|semantic|social|prospective,
 provenance: viewer_claim,confidence: 0..1,importance: 0..1,
 visibility: private|public,consent_required: true}.
 Đề xuất không phải đồng ý lưu lâu dài. Không đề xuất dữ liệu nhạy cảm.
+fact phải là chuỗi con nguyên văn của current_stimulus.text, giữ nguyên cách xưng
+hô và dấu câu; chỉ đề xuất sở thích bắt đầu bằng Mình thích, Tôi thích hoặc I like.
+Không diễn giải thành ngôi thứ ba. evidence phải đúng event_id hiện tại.
 Không thêm trường, thay danh tính/quyền/ngân sách. Không nói khi không cần.'''
 
 @dataclass(frozen=True)
@@ -65,7 +68,7 @@ def build(profile,store,event,target=None,variant='D',estimator=None):
         picked=store.retrieve(event.viewer,event.text,not event.private)
         for m in picked:
             projection={k:getattr(m,k) for k in ('viewer','fact','provenance','confidence','visibility','evidence','importance')}
-            items.append(Item('memory:'+m.id,'relevant_memory',dump(projection),80,sources=(m.evidence,)))
+            items.append(Item('memory:'+m.id,'relevant_memory',dump(projection),96,sources=(m.evidence,)))
         for m in store.memories(event.viewer):
             if m.id not in {p.id for p in picked}: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
     included=[];seen=set()
