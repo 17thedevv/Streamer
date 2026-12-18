@@ -13,6 +13,8 @@ class Runtime:
         self.variant=variant
         self.on_error=on_error
         self.mutation=asyncio.Lock()
+        self.ready=asyncio.Event()
+        if not store.state().paused:self.ready.set()
 
     async def submit(self,event):
         # Receivable during inference; queue overflow rejects without partially journaling.
@@ -41,6 +43,7 @@ class Runtime:
         return decision
 
     async def cycle(self,event):
+        started=time.monotonic()
         if event.kind in ('join','donation','interrupt'):return
         state=self.store.state()
         if state.paused:return
@@ -58,24 +61,29 @@ class Runtime:
             if decision.speech==self.last_text:
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'repeat_suppressed'});return
             utterance=self.store.utterance(event,decision.speech)
-        presented=''
+        presented='';first_presented=None
         try:
             for offset in range(0,len(decision.speech),32):
                 chunk=decision.speech[offset:offset+32]
                 # Sink returns only after acknowledging presentation.
                 await asyncio.wait_for(self.sink(chunk),timeout=10)
                 presented+=chunk
+                if first_presented is None:first_presented=time.monotonic()-started
                 self.store.db.execute("UPDATE utterances SET presented=?,status='presenting' WHERE id=?",(presented,utterance))
             self.store.db.execute("UPDATE utterances SET status='presented' WHERE id=?",(utterance,))
             self.last_text=decision.speech;self.last_spoke=time.monotonic()
         except BaseException:
             self.store.db.execute("UPDATE utterances SET status='interrupted' WHERE id=?",(utterance,));raise
         finally:
-            self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
+            self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
 
     async def worker(self):
         while not self.closed:
+            await self.ready.wait()
             event=await self.queue.get()
+            if self.store.state().paused:
+                self.queue.task_done();self.queue.put_nowait(event)
+                continue
             self.active_event=event
             try:
                 self.inference=asyncio.create_task(self.cycle(event))
@@ -105,10 +113,13 @@ class Runtime:
             for event in retained:self.queue.put_nowait(event)
             self.store.forget(viewer);self.last_context=None;self.last_text=''
             state=self.store.state();self.store.mutate(state.revision,paused=was_paused)
+            if not was_paused:self.ready.set()
 
     async def pause(self,paused=True):
         async with self.mutation:
+            if paused:self.ready.clear()
             state=self.store.state();self.store.mutate(state.revision,paused=paused)
+            if not paused:self.ready.set()
         if paused:await self.stop_active()
 
     async def close(self):

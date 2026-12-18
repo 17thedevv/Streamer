@@ -1,6 +1,7 @@
 """All cognitive inference passes this gateway; legacy adapters/ledger are reused."""
 import asyncio
 import json
+import time
 from src.budget import BudgetExceeded
 from src.cost_model import D, token_cost
 from src.providers import Event
@@ -17,6 +18,7 @@ class Gateway:
         self.authorization=authorization or {}
         self.active=asyncio.Lock()
         self.last_usage={}
+        self.last_metrics={}
 
     async def reason(self,messages):
         async with self.active:
@@ -33,11 +35,12 @@ class Gateway:
                 amount=(D(auth['input_ceiling'])*inp+D(auth['output_ceiling'])*out)/D(1000000)
                 if sum(len(m['content'].encode())+64 for m in messages)+512>auth['input_ceiling']: raise BudgetExceeded('Input bound exceeded')
                 reservation=self.budget.reserve('cognitive-phase04-total',amount)
-            text='';usage={}
+            text='';usage={};start=time.monotonic();first=None
             params={'maxOutputTokens':auth.get('output_ceiling',1024),'responseMimeType':'application/json'} if not self.provider.is_mock else {}
             try:
                 async with asyncio.timeout(auth.get('timeout_seconds',30)):
                     async for event in self.provider.stream(messages,self.model,params):
+                        if event.text.strip() and first is None:first=time.monotonic()-start
                         text+=event.text;usage.update(event.usage)
                         if len(text)>20000: raise ValueError('Decision buffer limit')
                 if reservation:
@@ -45,6 +48,7 @@ class Gateway:
                     identity=reservation;reservation=None
                     self.budget.reconcile(identity,actual)
                 self.last_usage=usage
+                self.last_metrics={'structured_transport_ttft_s':first,'reason_seconds':time.monotonic()-start,'status':'MOCK' if self.provider.is_mock else 'MEASURED','speech_ttft':'Measured by runtime after validation; not raw JSON TTFT'}
                 return Decision.model_validate_json(text)
             finally:
                 if reservation: self.budget.reconcile(reservation)

@@ -56,12 +56,14 @@ class Store:
         return bool(inserted),safe
 
     def history(self,viewer,thread,public=False):
-        events=[Event.model_validate_json(r[0]) for r in self.db.execute('SELECT value FROM events WHERE viewer=? ORDER BY rowid DESC LIMIT 20',(viewer,)).fetchall()[::-1]]
+        query='SELECT value FROM events'+('' if public else ' WHERE viewer=?')+' ORDER BY rowid DESC LIMIT 40'
+        events=[Event.model_validate_json(r[0]) for r in self.db.execute(query,() if public else (viewer,)).fetchall()[::-1]]
         return [e for e in events if e.thread==thread and (not public or not e.private)]
 
-    def presented(self,viewer,public=False):
-        rows=self.db.execute("SELECT u.presented,e.value FROM utterances u JOIN events e ON e.id=u.event WHERE u.viewer=? AND u.presented!='' ORDER BY u.rowid DESC LIMIT 8",(viewer,)).fetchall()[::-1]
-        return [text for text,event in rows if not public or not Event.model_validate_json(event).private]
+    def presented(self,viewer,public=False,thread='main'):
+        query="SELECT u.presented,e.value FROM utterances u JOIN events e ON e.id=u.event WHERE u.presented!=''"+('' if public else ' AND u.viewer=?')+' ORDER BY u.rowid DESC LIMIT 16'
+        rows=self.db.execute(query,() if public else (viewer,)).fetchall()[::-1]
+        return [text for text,event in rows if Event.model_validate_json(event).thread==thread and (not public or not Event.model_validate_json(event).private)]
 
     def memories(self,viewer=None):
         rows=self.db.execute('SELECT value FROM memories'+(' WHERE viewer=?' if viewer is not None else ''),() if viewer is None else (viewer,))
@@ -76,6 +78,7 @@ class Store:
         if not self.db.execute('UPDATE viewers SET summary=? WHERE id=?',(summary,viewer)).rowcount:raise ValueError('Unknown viewer')
 
     def admit(self,memory,authority='viewer'):
+        memory=Memory.model_validate(memory.model_dump())
         row=self.db.execute('SELECT value FROM events WHERE id=?',(memory.evidence,)).fetchone()
         if not row: raise ValueError('Missing evidence')
         event=Event.model_validate_json(row[0])

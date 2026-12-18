@@ -38,21 +38,30 @@ def build(profile,store,event,target=None,variant='D'):
         items += [Item('self','current_self',state.model_dump_json(),90),
                   Item('social','social_context',json.dumps(store.social(event.viewer),ensure_ascii=False),70),
                   Item('intention','active_intention',state.intention or 'Respond to current event only if worthwhile',75)]
+    excluded=[]
     if variant in ('B','C','D'):
         items += [Item('history:'+e.id,'conversation_context',json.dumps({'source':'viewer_claim','text':e.text},ensure_ascii=False),60) for e in store.history(event.viewer,event.thread,not event.private) if e.id!=event.id]
-        items += [Item('said:'+str(i),'conversation_context',json.dumps({'source':'presented_speech','text':text},ensure_ascii=False),65) for i,text in enumerate(store.presented(event.viewer,not event.private))]
+        items += [Item('said:'+str(i),'conversation_context',json.dumps({'source':'presented_speech','text':text},ensure_ascii=False),65) for i,text in enumerate(store.presented(event.viewer,not event.private,event.thread))]
     if variant in ('C','D'):
-        items += [Item('memory:'+m.id,'relevant_memory',m.model_dump_json(),80) for m in store.retrieve(event.viewer,event.text,not event.private)]
-    included=[];omitted=[];seen=set();used=0
+        picked=store.retrieve(event.viewer,event.text,not event.private)
+        items += [Item('memory:'+m.id,'relevant_memory',m.model_dump_json(),80) for m in picked]
+        for m in store.memories(event.viewer):
+            if m.id not in {p.id for p in picked}:
+                reason='privacy' if not m.consent or not event.private and m.visibility=='private' else 'confidence' if m.confidence<.8 else 'relevance_or_limit'
+                excluded.append({'id':'memory:'+m.id,'reason':reason})
+    included=[];omitted=excluded;seen=set();used=0
     for item in sorted(items,key=lambda x:(not x.mandatory,-x.priority)):
         count=tokens(item.text)+64
-        if item.text in seen: omitted.append({'id':item.id,'reason':'duplicate'});continue
+        key=item.text
+        if item.layer=='relevant_memory':
+            value=json.loads(item.text);key=value['viewer']+':'+value['fact'].casefold()
+        if key in seen: omitted.append({'id':item.id,'reason':'duplicate'});continue
         # Event payloads are sanitized at admission; memory is filtered at retrieval.
         # Do not run phone regexes over serialized timestamps or evidence IDs.
         if used+count>target:
             if item.mandatory: raise ContextOverflow(f'Mandatory context exceeds {target} proxy tokens; raise target explicitly')
             omitted.append({'id':item.id,'reason':'budget'});continue
-        included.append(asdict(item));seen.add(item.text);used+=count
+        included.append(asdict(item));seen.add(key);used+=count
     return {'purpose':'conversation','variant':variant,'target':target,'allocation_proxy':'UTF-8 bytes plus 64/item; not actual tokens','used':used,'included':included,'omitted':omitted}
 
 def compile_messages(ir):

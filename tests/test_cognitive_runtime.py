@@ -55,7 +55,7 @@ def test_events_remain_receivable_and_cancel_no_replay():
         assert await runtime.submit(Event(viewer='b',text='next'))
         assert not await runtime.submit(Event(viewer='c',text='overflow'))
         await runtime.pause();assert runtime.store.state().paused
-        await runtime.queue.join();assert not s.presented('a')
+        assert not s.presented('a') and runtime.queue.qsize()==1
         await runtime.close();task.cancel();await asyncio.gather(task,return_exceptions=True)
     asyncio.run(go())
 

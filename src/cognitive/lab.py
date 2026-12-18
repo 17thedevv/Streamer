@@ -29,6 +29,7 @@ Live mode needs a NEW Phase 0.4 authorization file; Phase 0.2 allowance does not
 
 async def run(args):
     profile=Profile.model_validate(yaml.safe_load(Path(args.character).read_text(encoding='utf-8')))
+    if args.context_target is not None:profile=Profile.model_validate({**profile.model_dump(),'context_target':args.context_target})
     directory=Path(args.directory);directory.mkdir(parents=True,exist_ok=True)
     store=Store(':memory:' if args.ephemeral else directory/'cognitive.sqlite',profile)
     auth={};provider=MockCognitiveProvider();price=None
@@ -96,14 +97,15 @@ async def run(args):
                     elif command=='/reset':
                         await runtime.pause()
                         for (identity,) in store.db.execute('SELECT id FROM viewers').fetchall():await runtime.forget(identity)
-                        store.reset();runtime.last_context=None;runtime.last_text='';print('Cognitive state reset; paid budget retained.')
+                        store.reset();await runtime.pause(False)
+                        runtime.last_context=None;runtime.last_text='';print('Cognitive state reset; paid budget retained.')
                     elif command=='/say':
                         accepted=await runtime.submit(Event(viewer=parts[1],display_name=parts[1],text=' '.join(parts[2:]),thread=thread,private=not public))
                         if not accepted:print('Queue full or duplicate event.')
                     else:print('Unknown operator command; /help')
                 else:
                     if not await runtime.submit(Event(viewer=viewer,display_name=name,text=line,thread=thread,private=not public)):print('Queue full.')
-                if lines is not None:await runtime.queue.join()
+                if lines is not None and not store.state().paused:await runtime.queue.join()
             except (ValueError,IndexError) as exc:print('Rejected:',str(exc))
     finally:
         await runtime.close();worker.cancel();heartbeat.cancel()
@@ -121,6 +123,7 @@ def main():
     parser.add_argument('--model',default='mock')
     parser.add_argument('--authorization')
     parser.add_argument('--variant',choices=list('ABCD'),default='D')
+    parser.add_argument('--context-target',type=int,help='Experimental allocation proxy target, e.g. 1500, 2500, 4000')
     parser.add_argument('--script')
     args=parser.parse_args()
     try:asyncio.run(run(args))

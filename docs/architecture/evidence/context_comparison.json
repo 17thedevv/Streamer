@@ -1,0 +1,150 @@
+[
+  {
+    "variant": "A",
+    "target": 1500,
+    "status": "BLOCKED: mandatory context exceeds allocation proxy",
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "A",
+    "target": 2500,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 1729,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "A",
+    "target": 4000,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 1729,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "B",
+    "target": 1500,
+    "status": "BLOCKED: mandatory context exceeds allocation proxy",
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "B",
+    "target": 2500,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 1841,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "conversation_context"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "B",
+    "target": 4000,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 1841,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "conversation_context"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "C",
+    "target": 1500,
+    "status": "BLOCKED: mandatory context exceeds allocation proxy",
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "C",
+    "target": 2500,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 2118,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "relevant_memory",
+      "conversation_context"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "C",
+    "target": 4000,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 2118,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "relevant_memory",
+      "conversation_context"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "D",
+    "target": 1500,
+    "status": "BLOCKED: mandatory context exceeds allocation proxy",
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "D",
+    "target": 2500,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 2417,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "current_self",
+      "relevant_memory",
+      "active_intention",
+      "social_context"
+    ],
+    "omitted": [
+      {
+        "id": "history:source-event",
+        "reason": "budget"
+      }
+    ],
+    "quality": "NOT RUN"
+  },
+  {
+    "variant": "D",
+    "target": 4000,
+    "status": "VERIFIED_OFFLINE",
+    "used_proxy": 2529,
+    "layers": [
+      "runtime_contract",
+      "core_identity",
+      "current_stimulus",
+      "current_self",
+      "relevant_memory",
+      "active_intention",
+      "social_context",
+      "conversation_context"
+    ],
+    "omitted": [],
+    "quality": "NOT RUN"
+  }
+]

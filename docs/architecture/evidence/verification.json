@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "tests": "........................................................................ [ 92%]\n......                                                                   [100%]\n78 passed in 2.86s",
+  "workspace": {
+    "status": "VERIFIED_OFFLINE",
+    "cases": 216,
+    "heldout": 36,
+    "multi_turn": 39,
+    "providers": 18,
+    "source_records": 48,
+    "candidate_configs": 7,
+    "credential_patterns_found": 0,
+    "paid_inference_calls": "NOT AUDITED by static validator; inspect phase ledger",
+    "real_model_quality": "NOT AUDITED by static validator",
+    "real_model_latency": "NOT AUDITED by static validator"
+  },
+  "terminal_demo": "VERIFIED: ephemeral script exited without rejected cycles",
+  "source_sha256": "9dd394744e9aa87806f68d2ba102dc4554a6bea0ed129203e13c012f45cce0e5",
+  "heldout_used": 0,
+  "original_dataset_unchanged": true,
+  "phase04_paid_calls": 0,
+  "live_gemini": "BLOCKED: fresh Phase 0.4 authorization required",
+  "human_comparative_quality": "NOT RUN",
+  "architecture_improves_intelligence": "UNVERIFIED",
+  "milestones_041_to_045": "IMPLEMENTED / VERIFIED OFFLINE",
+  "milestone_046": "Software integrated; LIVE BLOCKED",
+  "milestone_047": "Basic policy implemented / VERIFIED OFFLINE",
+  "milestone_048": "Initial offline hardening VERIFIED; production qualification NOT RUN"
+}

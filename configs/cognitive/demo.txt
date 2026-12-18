@@ -11,4 +11,5 @@ Bạn nhớ mình thích trồng gì không?
 /resume
 /forget local
 /reset
+Mình bắt đầu cuộc trò chuyện mới nhé.
 /exit

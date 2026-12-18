@@ -1,0 +1,14 @@
+{
+  "phase04_authorized": false,
+  "billing_verified": false,
+  "permissions_verified": false,
+  "credit_verified": false,
+  "ceilings_verified": false,
+  "usage_verified": false,
+  "allowed_models": [],
+  "limits_usd": {"run": 0, "daily": 0, "monthly": 0},
+  "input_ceiling": 32768,
+  "output_ceiling": 1024,
+  "timeout_seconds": 30,
+  "price": {"input": 0, "output": 0}
+}

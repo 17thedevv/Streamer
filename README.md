@@ -1,4 +1,19 @@
-# LunarLive — Phase 0.1
+# LunarLive
+
+Phase 0.4 now provides a local Cognitive Lab (mock by default):
+
+```powershell
+python -m src.cognitive.lab
+python -m src.cognitive.lab --ephemeral --script configs/cognitive/demo.txt
+python -m src.cognitive.lab --ephemeral --variant C --context-target 4000
+```
+
+Type Vietnamese normally; `/help` lists viewer simulation, memory, context, state,
+trace, pause/resume/reset and cost controls. Default records are private and stored
+under ignored `artifacts/private/cognitive`. The deterministic mock validates
+infrastructure; it is not evidence of conversational intelligence. Fresh Phase 0.4
+spending authorization is required for live Gemini. See
+[Cognitive Architecture V1](docs/architecture/COGNITIVE_ARCHITECTURE_V1.md).
 
 Vietnamese AI VTuber intelligence research, cost modeling and offline evaluation.
 **Paid API authorization is zero. No real model quality or latency result exists.**

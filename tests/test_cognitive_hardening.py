@@ -71,3 +71,39 @@ def test_terminal_script_and_default_no_live(tmp_path):
     assert not list(tmp_path.glob('*.sqlite'))
     blocked=subprocess.run([sys.executable,'-m','src.cognitive.lab','--provider','gemini','--model','gemini-3.5-flash-lite','--directory',str(tmp_path)],capture_output=True,encoding='utf-8',timeout=15)
     assert blocked.returncode==1
+
+def test_public_thread_excludes_private_and_other_threads():
+    s=Store(':memory:',profile())
+    for viewer,text,private,thread in [('a','public mint',False,'main'),('a','secret',True,'main'),('b','elsewhere',False,'other')]:
+        s.observe(Event(viewer=viewer,text=text,private=private,thread=thread))
+    assert [e.text for e in s.history('c','main',public=True)]==['public mint']
+    assert not s.history('c','main',public=False)
+
+def test_idle_policy_and_wait_are_silent():
+    async def go():
+        class Silent(MockCognitiveProvider):
+            async def stream(self,*args):yield Chunk(text='{"action":"wait","speech":"","proposal":null}')
+        p=profile().model_copy(update={'autonomy':True,'idle_seconds':1})
+        s=Store(':memory:',p);output=[]
+        async def sink(text):output.append(text)
+        r=Runtime(p,s,Gateway(Silent(),Budget(':memory:')),sink)
+        r.last_activity=time.monotonic()-5
+        assert await r.heartbeat() and not await r.heartbeat()
+        worker=asyncio.create_task(r.worker());await r.queue.join()
+        assert output==[] and not s.presented('lab-autonomy')
+        await r.close();worker.cancel();await asyncio.gather(worker,return_exceptions=True)
+    asyncio.run(go())
+
+def test_pause_retains_pending_until_resume():
+    async def go():
+        p=profile();s=Store(':memory:',p);output=[]
+        async def sink(text):output.append(text)
+        r=Runtime(p,s,Gateway(MockCognitiveProvider(),Budget(':memory:')),sink)
+        worker=asyncio.create_task(r.worker())
+        await r.pause();assert await r.submit(Event(viewer='a',text='wait for resume'))
+        await asyncio.sleep(0)
+        assert not output and r.queue.qsize()==1
+        await r.pause(False);await asyncio.wait_for(r.queue.join(),2)
+        assert output
+        await r.close();worker.cancel();await asyncio.gather(worker,return_exceptions=True)
+    asyncio.run(go())
