@@ -1,0 +1,190 @@
+{
+  "A": {
+    "fingerprint": "66e96151cdc1b28aec0003b5bfff014ec6e8144a40adf6f025fb6146af2abfd6",
+    "config": {
+      "name": "A",
+      "profile": "configs/cognitive/reference.yaml",
+      "culture": false,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "profile_sha256": "88d6738116a05b718526772ed693f97810065fd28f5c638cca5957cfd816979c",
+    "guidance_sha256": null,
+    "generation": {
+      "model": "gemini-3.5-flash-lite",
+      "input_ceiling": 32768,
+      "output_ceiling": 768,
+      "thinking_config": {
+        "thinkingLevel": "minimal"
+      },
+      "timeout_seconds": 30,
+      "omitted_wire_parameters": [
+        "temperature",
+        "topP",
+        "safetySettings",
+        "stopSequences"
+      ],
+      "context_target": 2500,
+      "context_variant": "D",
+      "cultural_budget": 200,
+      "creative": false,
+      "live_authorized": false
+    },
+    "shared_sources_sha256": {
+      "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+      "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+      "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+      "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+      "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+      "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+      "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+      "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463",
+      "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+      "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+      "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+      "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+      "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605"
+    }
+  },
+  "B": {
+    "fingerprint": "6974f8b49285364210747b3f316088f8a9b9b72290f932e04ed2e5731216dc79",
+    "config": {
+      "name": "B",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": false,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "profile_sha256": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee",
+    "guidance_sha256": null,
+    "generation": {
+      "model": "gemini-3.5-flash-lite",
+      "input_ceiling": 32768,
+      "output_ceiling": 768,
+      "thinking_config": {
+        "thinkingLevel": "minimal"
+      },
+      "timeout_seconds": 30,
+      "omitted_wire_parameters": [
+        "temperature",
+        "topP",
+        "safetySettings",
+        "stopSequences"
+      ],
+      "context_target": 2500,
+      "context_variant": "D",
+      "cultural_budget": 200,
+      "creative": false,
+      "live_authorized": false
+    },
+    "shared_sources_sha256": {
+      "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+      "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+      "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+      "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+      "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+      "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+      "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+      "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463",
+      "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+      "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+      "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+      "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+      "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605"
+    }
+  },
+  "C": {
+    "fingerprint": "dffe98ac99e314459921f93191c920b0edcf66ae93792997cdfbe4ed8ac8af35",
+    "config": {
+      "name": "C",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": true,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "profile_sha256": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee",
+    "guidance_sha256": null,
+    "generation": {
+      "model": "gemini-3.5-flash-lite",
+      "input_ceiling": 32768,
+      "output_ceiling": 768,
+      "thinking_config": {
+        "thinkingLevel": "minimal"
+      },
+      "timeout_seconds": 30,
+      "omitted_wire_parameters": [
+        "temperature",
+        "topP",
+        "safetySettings",
+        "stopSequences"
+      ],
+      "context_target": 2500,
+      "context_variant": "D",
+      "cultural_budget": 200,
+      "creative": false,
+      "live_authorized": false
+    },
+    "shared_sources_sha256": {
+      "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+      "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+      "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+      "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+      "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+      "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+      "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+      "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463",
+      "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+      "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+      "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+      "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+      "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605"
+    }
+  },
+  "D": {
+    "fingerprint": "93f16ce4fa3a095d46b63c064c2aa5526c5d0ba94ad6b3ab44273fc9264a72cf",
+    "config": {
+      "name": "D",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": true,
+      "pragmatics": "configs/pragmatics/enhanced.yaml",
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "profile_sha256": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee",
+    "guidance_sha256": "21387eff63352d568bc3479d4f0b45534346a31017834dc29fa7d2d67ff8eaa7",
+    "generation": {
+      "model": "gemini-3.5-flash-lite",
+      "input_ceiling": 32768,
+      "output_ceiling": 768,
+      "thinking_config": {
+        "thinkingLevel": "minimal"
+      },
+      "timeout_seconds": 30,
+      "omitted_wire_parameters": [
+        "temperature",
+        "topP",
+        "safetySettings",
+        "stopSequences"
+      ],
+      "context_target": 2500,
+      "context_variant": "D",
+      "cultural_budget": 200,
+      "creative": false,
+      "live_authorized": false
+    },
+    "shared_sources_sha256": {
+      "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+      "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+      "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+      "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+      "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+      "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+      "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+      "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463",
+      "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+      "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+      "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+      "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+      "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "VERIFIED_OFFLINE_CONFIGURATION_ONLY",
+  "baseline": "a8c4b1d",
+  "development_cases": 100,
+  "contrast_pairs": 10,
+  "contrast_contexts": 20,
+  "mandatory_guidance_plus_framing_overhead_estimated_tokens": {
+    "min": 321,
+    "max": 324
+  },
+  "native_fixtures": 4,
+  "existing_culture_dev_exact_sets": {
+    "passed": 107,
+    "cases": 107,
+    "quality_limit": "Same previously tuned dev labels, not generalization evidence"
+  },
+  "shared_model_generation_identical": true,
+  "profiles_corpus_original_datasets_unchanged": true,
+  "paid_calls": 0,
+  "live_credentials_read": false,
+  "heldout_evaluated": 0,
+  "human_quality": "NOT RUN; no intelligence improvement claimed"
+}

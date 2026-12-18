@@ -1,0 +1,1468 @@
+[
+  {
+    "pair": "praise",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1131,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1893,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1893,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2215,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "praise",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "teasing",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1131,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1893,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2008,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 115,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2330,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 116,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "teasing",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1134,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1895,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2011,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 116,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2333,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 116,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "profanity",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 899,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1660,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1660,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1982,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "profanity",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 899,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1660,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1660,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1982,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "implied_frame",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1133,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2218,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "implied_frame",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1136,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1898,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1898,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2220,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "emotion",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 900,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1983,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "emotion",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 900,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1983,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "advice_listening",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1135,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1897,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1897,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2219,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "advice_listening",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1134,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2217,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "fiction_fact",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1141,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1903,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1903,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2224,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "fiction_fact",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1142,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1903,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1903,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2225,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "insufficient_evidence",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 900,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1983,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "insufficient_evidence",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1132,
+        "minimum_tokens": 900,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2215,
+        "minimum_tokens": 1983,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "affection",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1133,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2216,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "affection",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1135,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1897,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1897,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2219,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "ambiguous_abbreviation",
+    "side": 0,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 897,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1659,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2023,
+        "minimum_tokens": 1659,
+        "cultural_tokens": 135,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2344,
+        "minimum_tokens": 1981,
+        "cultural_tokens": 134,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "pair": "ambiguous_abbreviation",
+    "side": 1,
+    "quality": "NOT RUN",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1132,
+        "minimum_tokens": 897,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1659,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1659,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2216,
+        "minimum_tokens": 1981,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  }
+]

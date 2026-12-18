@@ -1,0 +1,13 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "input_ceiling": 32768,
+  "output_ceiling": 768,
+  "thinking_config": {"thinkingLevel": "minimal"},
+  "timeout_seconds": 30,
+  "omitted_wire_parameters": ["temperature", "topP", "safetySettings", "stopSequences"],
+  "context_target": 2500,
+  "context_variant": "D",
+  "cultural_budget": 200,
+  "creative": false,
+  "live_authorized": false
+}

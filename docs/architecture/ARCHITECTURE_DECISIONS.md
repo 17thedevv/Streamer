@@ -55,3 +55,9 @@ Current review evidence: ../phase-0.4.9/TEST_EVIDENCE.md. Earlier evidence is hi
     tokens (cap 300), below mandatory D and selected recent conversation. Dataset
     publication is explicitly reviewed, versioned and atomically reversible; model
     or viewer output has no ingestion path. No additional inference agent is used.
+17. Phase 0.5.2.4 keeps pragmatic interpretation inside the same conversational
+    decision request. Compact guidance and attributed situational framing are opt-in;
+    baseline guidance remains available. No intent/emotion/humor/rewrite call or
+    private reasoning trace is introduced. Only a bounded cultural cue-context gap
+    was corrected in shared collection. Next quality evidence should be a small
+    authorized human C/D comparison, not additional offline module counts.

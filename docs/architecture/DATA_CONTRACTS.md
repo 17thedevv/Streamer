@@ -57,3 +57,10 @@ to 200 estimated tokens, capped at 300, with cultural-budget/total-budget omissi
 diagnostics. The lab supplies validated reactive candidates by default; --culture-off
 and opt-in creative/scoping flags support controlled experiments. Knowledge is
 always reference data, never personality, consent, personal memory or runtime fact.
+
+Phase 0.5.2.4 adds opt-in PragmaticGuidance (version + bounded operator text) and
+SituationFrame (unspecified/simulated_livestream/fictional + bounded description).
+The latter is attributed data; sensors/broadcast verification are code-provided,
+not caller-settable world facts. No default layer is added. Enabled guidance/frame
+join the required context minimum; overflow fails before dispatch. Decision, Profile,
+memory consent and provider generation schemas remain unchanged.

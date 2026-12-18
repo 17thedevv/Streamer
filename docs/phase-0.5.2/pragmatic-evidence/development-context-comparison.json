@@ -1,0 +1,7308 @@
+[
+  {
+    "id": "dev052-everyday-01",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1121,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1883,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2004,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 121,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2326,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 121,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-02",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-03",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1122,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1883,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1883,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2205,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-04",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-05",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-06",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-07",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-08",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-09",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-10",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-11",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-12",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-everyday-13",
+    "category": "everyday",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-01",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-02",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-03",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-04",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1662,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1984,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-05",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-06",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-07",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2004,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 117,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2326,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 117,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-08",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-09",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-10",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-11",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-12",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-humor_teasing-13",
+    "category": "humor_teasing",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-01",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2206,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-02",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-03",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-04",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-05",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-06",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-07",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-08",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-09",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-10",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-11",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-12",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1121,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1883,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1883,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2205,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-slang_pragmatics-13",
+    "category": "slang_pragmatics",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-01",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-02",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-03",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-04",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-05",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-06",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-07",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-08",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-09",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-10",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2206,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-11",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-12",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-emotional-13",
+    "category": "emotional",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-01",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-02",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2214,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-03",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-04",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-05",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-06",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2214,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-07",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-08",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-09",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-10",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-11",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-debate_opinions-12",
+    "category": "debate_opinions",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-01",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1135,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2218,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-02",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 910,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1671,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1671,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1993,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-03",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-04",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1134,
+        "minimum_tokens": 910,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1895,
+        "minimum_tokens": 1672,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1895,
+        "minimum_tokens": 1672,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2217,
+        "minimum_tokens": 1994,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-05",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1129,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1890,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2212,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-06",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-07",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1133,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2216,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-08",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2214,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-09",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1125,
+        "minimum_tokens": 902,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1664,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-10",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1892,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2214,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-11",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 909,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1670,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1992,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-personality_consistency-12",
+    "category": "personality_consistency",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1133,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1894,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2216,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-01",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-02",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1122,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2205,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-03",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1667,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-04",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 2001,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 117,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2323,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 117,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "cultural_knowledge",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-05",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-06",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 901,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1663,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1985,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-07",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-08",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1121,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1882,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1882,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2204,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-09",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-10",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1986,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-11",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1131,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1893,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1893,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2214,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-conflict-12",
+    "category": "conflict",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-01",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-02",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1128,
+        "minimum_tokens": 907,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1889,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2211,
+        "minimum_tokens": 1990,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-03",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 906,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1668,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1989,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-04",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-05",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 903,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-06",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1127,
+        "minimum_tokens": 905,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1888,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2210,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-07",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1126,
+        "minimum_tokens": 908,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1887,
+        "minimum_tokens": 1669,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2209,
+        "minimum_tokens": 1991,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-08",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1886,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2208,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-09",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1135,
+        "minimum_tokens": 911,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1673,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1896,
+        "minimum_tokens": 1673,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2218,
+        "minimum_tokens": 1995,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-10",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1124,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1885,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2207,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-11",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1123,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1884,
+        "minimum_tokens": 1665,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2206,
+        "minimum_tokens": 1987,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "dev052-autonomy-12",
+    "category": "autonomy",
+    "behavior": "NOT RUN; reuse behavioral criteria, no expected dialogue",
+    "variants": {
+      "A": {
+        "estimated_tokens": 1130,
+        "minimum_tokens": 904,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "B": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "C": {
+        "estimated_tokens": 1891,
+        "minimum_tokens": 1666,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      },
+      "D": {
+        "estimated_tokens": 2213,
+        "minimum_tokens": 1988,
+        "cultural_tokens": 0,
+        "layers": [
+          "runtime_contract",
+          "core_identity",
+          "current_stimulus",
+          "pragmatic_guidance",
+          "situational_frame",
+          "current_self",
+          "active_intention",
+          "social_context",
+          "conversation_context",
+          "conversation_context"
+        ],
+        "omitted": []
+      }
+    }
+  }
+]

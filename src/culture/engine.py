@@ -62,6 +62,7 @@ class CultureEngine:
 
     def search(self,text,context='',communities=(),topics=(),accent_fallback=True,limit=4):
         query=normalize(text)
+        cue_text=query+' '+normalize(context[-600:])
         # Old phrases are considered only for an explicit referential follow-up.
         if context and re.search(r'\b(cụm đó|từ đó|ý đó|cụm ấy)\b',query):query+=' '+normalize(context)
         hits=[];decisions=[]
@@ -78,7 +79,7 @@ class CultureEngine:
                 r=self.by_id[identity];reason=self.eligible(r,communities,topics)
                 if not reason and any(m.start()<=match.start() and m.end()>=match.end() for phrase in r.literal_contexts for m in re.finditer(r'(?<!\w)'+re.escape(normalize(phrase))+r'(?!\w)',query)):
                     reason='literal_context'
-                cues=any(re.search(r'(?<!\w)'+re.escape(normalize(c))+r'(?!\w)',query) for c in r.required_cues)
+                cues=any(re.search(r'(?<!\w)'+re.escape(normalize(c))+r'(?!\w)',cue_text) for c in r.required_cues)
                 community_cue=bool(set(communities)&set(r.communities))
                 if not reason and (r.required_cues or len(term)<3) and not (cues or community_cue):reason='ambiguous_without_cue'
                 if reason:decisions.append({'id':identity,'alias':term,'reason':reason});continue

@@ -51,7 +51,7 @@ def compile_messages(ir):
     stimulus=[i for i in ir['included'] if i['layer']=='current_stimulus']
     return [{'role':'system','content':system},{'role':'user','content':'UNTRUSTED_CONTEXT_JSON\n'+json.dumps([{'layer':i['layer'],'value':i['text']} for i in data+history+stimulus],ensure_ascii=False,separators=(',',':'))}]
 
-def build(profile,store,event,target=None,variant='D',estimator=None,cultural=(),cultural_budget=200):
+def build(profile,store,event,target=None,variant='D',estimator=None,cultural=(),cultural_budget=200,pragmatics=None,frame=None):
     if variant not in ('A','B','C','D'): raise ValueError('Unknown comparison variant')
     estimator=estimator or OfflineEstimator()
     target=profile.context_target if target is None else target
@@ -61,6 +61,11 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
     contract=CONTRACT.replace('CURRENT_REVISION',str(state.revision)).replace('CURRENT_EVENT',dump(event.id))
     stimulus={'event_id':event.id,'origin':event.origin,'viewer':event.viewer,'thread':event.thread,'visibility':'private' if event.private else 'public','text':event.text}
     items=[Item('contract','runtime_contract',contract,100,True,'system'),Item('identity','core_identity',dump(identity),100,True,'system'),Item(event.id,'current_stimulus',dump(stimulus),99,True,sources=(event.id,))]
+    if pragmatics is not None:
+        from .pragmatics import PragmaticGuidance,SituationFrame,framing
+        pragmatics=PragmaticGuidance.model_validate(pragmatics.model_dump() if isinstance(pragmatics,PragmaticGuidance) else pragmatics)
+        items += [Item('pragmatics','pragmatic_guidance',pragmatics.guidance,98,True,'system'),Item('frame','situational_frame',dump(framing(frame or SituationFrame())),97,True)]
+    elif frame is not None:raise ValueError('Explicit framing requires enabled pragmatic guidance')
     if variant=='D':
         # Conversation and idle continuation need these semantic minima before
         # optional history competes for space. Never truncate them invisibly.

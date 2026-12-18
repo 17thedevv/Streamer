@@ -22,6 +22,7 @@ from .terminal import Terminal
 from prompt_toolkit.patch_stdout import patch_stdout
 from src.culture import CultureEngine
 from src.culture.engine import ROOT as CULTURE_ROOT
+from .pragmatics import PragmaticGuidance,SituationFrame
 
 HELP='''Type Vietnamese normally to converse. Operator commands:
 /viewer ID [display name]  /say ID text  /public on|off  /thread NAME
@@ -56,7 +57,10 @@ async def run(args):
         return {'session_requests':len(rows),'session_charged_or_ceiling_usd':str(sum((D(r[1]) for r in rows if r[0]=='settled'),D(0))),'session_reserved_usd':str(sum((D(r[2]) for r in rows if r[0]=='pending'),D(0))),'phase_total':total}
     terminal=Terminal(not args.script and sys.stdin.isatty() and sys.stdout.isatty())
     culture=None if args.culture_off else CultureEngine.load(args.culture_manifest)
-    runtime=Runtime(profile,store,gateway,terminal.speak,variant=args.variant,expression_chunk_size=3000,culture=culture,cultural_budget=args.cultural_budget,cultural_creative=args.cultural_creative,cultural_communities=args.cultural_community,cultural_topics=args.cultural_topic,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
+    pragmatics=PragmaticGuidance.model_validate(yaml.safe_load(Path(args.pragmatics).read_text(encoding='utf-8'))) if args.pragmatics else None
+    frame=SituationFrame(kind=args.scene,description=args.scene_description) if pragmatics else None
+    if not pragmatics and (args.scene!='unspecified' or args.scene_description):raise ValueError('Scene configuration requires --pragmatics')
+    runtime=Runtime(profile,store,gateway,terminal.speak,variant=args.variant,expression_chunk_size=3000,culture=culture,cultural_budget=args.cultural_budget,cultural_creative=args.cultural_creative,cultural_communities=args.cultural_community,cultural_topics=args.cultural_topic,pragmatics=pragmatics,frame=frame,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
     worker=asyncio.create_task(runtime.worker())
     async def heartbeats():
         while not runtime.closed:
@@ -140,6 +144,9 @@ def main(live=False):
     parser.add_argument('--cultural-creative',action='store_true',help='Opt into optional topic inspiration with cooldown')
     parser.add_argument('--cultural-community',action='append',default=[])
     parser.add_argument('--cultural-topic',action='append',default=[])
+    parser.add_argument('--pragmatics',help='Opt-in operator guidance YAML; omitted preserves baseline')
+    parser.add_argument('--scene',choices=['unspecified','simulated_livestream','fictional'],default='unspecified')
+    parser.add_argument('--scene-description',default='')
     args=parser.parse_args()
     try:
         if sys.stdin.isatty() and sys.stdout.isatty():

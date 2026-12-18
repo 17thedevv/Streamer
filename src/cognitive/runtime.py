@@ -5,7 +5,7 @@ from .context import build, compile_messages
 from .store import Conflict
 
 class Runtime:
-    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=()):
+    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
         self.queue=asyncio.Queue(maxsize=queue_capacity)
         self.inference=None;self.closed=False;self.last_spoke=0.;self.last_activity=time.monotonic()
@@ -18,6 +18,7 @@ class Runtime:
         self.viewer_epoch=0
         self.culture=culture;self.cultural_budget=cultural_budget;self.cultural_creative=cultural_creative
         self.cultural_communities=cultural_communities;self.cultural_topics=cultural_topics
+        self.pragmatics=pragmatics;self.frame=frame
         self.mutation=asyncio.Lock()
         self.ready=asyncio.Event()
         if not store.state().paused:self.ready.set()
@@ -77,7 +78,7 @@ class Runtime:
             if not cultural and self.cultural_creative:
                 result=self.culture.creative(topics=[*self.cultural_topics,state.topic,event.text],interests=self.profile.interests,intention=state.intention,communities=self.cultural_communities,serious=serious,scope=scope)
                 cultural=self.culture.snippets(result);retrieval.append(result)
-        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget);self.last_context=ir
+        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget,pragmatics=self.pragmatics,frame=self.frame);self.last_context=ir
         ir['cultural_retrieval']=[{'mode':r['mode'],'hits':[{k:h[k] for k in ('id','matched_alias','match','score')} for h in r['hits']],'decisions':r['decisions']} for r in retrieval]
         if event.kind=='idle' and (self.participant is None or event.viewer!=self.participant.viewer or not self.queue.empty()):return
         decision=await self.gateway.reason(compile_messages(ir),metadata={'trigger':event.kind,'origin':event.origin,'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':self.variant,'expected_revision':state.revision,'context_selected':len(ir['included']),'context_omitted':len(ir['omitted'])})
