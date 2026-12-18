@@ -49,3 +49,11 @@ remains default; may-v2.yaml is an opt-in semantic profile with a separate DB fi
 CulturalSnippet is bounded public reference data (id/content/source/as_of/visibility),
 not personal memory. build(cultural=...) is an empty-by-default optional data seam,
 at most four entries; no retrieval engine is implemented.
+
+Phase 0.5.2.3: src/culture now implements reviewed Record/Meaning schema 1.0,
+independent JSONL releases, manifest/reviewer/hash checks and lexical retrieval.
+CulturalSnippet adds reactive/creative mode; optional context allocation defaults
+to 200 estimated tokens, capped at 300, with cultural-budget/total-budget omission
+diagnostics. The lab supplies validated reactive candidates by default; --culture-off
+and opt-in creative/scoping flags support controlled experiments. Knowledge is
+always reference data, never personality, consent, personal memory or runtime fact.

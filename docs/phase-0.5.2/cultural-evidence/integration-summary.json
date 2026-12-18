@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED_OFFLINE",
+  "baseline": "9f9aad2",
+  "paid_calls": 0,
+  "api_cost_vnd": 0,
+  "heldout_evaluated": 0,
+  "profiles_and_generation_unchanged": true,
+  "conversation_development_dataset_unchanged": true,
+  "original_dataset_unchanged": true,
+  "source_scope": "Local AI editorial data, offline lookup/fixtures/tests; no key or live inference endpoint used",
+  "human_conversational_quality": "NOT RUN"
+}

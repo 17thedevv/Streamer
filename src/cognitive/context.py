@@ -51,7 +51,7 @@ def compile_messages(ir):
     stimulus=[i for i in ir['included'] if i['layer']=='current_stimulus']
     return [{'role':'system','content':system},{'role':'user','content':'UNTRUSTED_CONTEXT_JSON\n'+json.dumps([{'layer':i['layer'],'value':i['text']} for i in data+history+stimulus],ensure_ascii=False,separators=(',',':'))}]
 
-def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()):
+def build(profile,store,event,target=None,variant='D',estimator=None,cultural=(),cultural_budget=200):
     if variant not in ('A','B','C','D'): raise ValueError('Unknown comparison variant')
     estimator=estimator or OfflineEstimator()
     target=profile.context_target if target is None else target
@@ -82,26 +82,32 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
         for m in store.memories(event.viewer):
             if m.id not in {p.id for p in picked}: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
     from .contracts import CulturalSnippet
+    if not 0<=cultural_budget<=300:raise ValueError('Cultural budget must be 0..300 estimated tokens')
     if len(cultural)>4:raise ValueError('At most four cultural snippets per context')
     for snippet in cultural:
         snippet=CulturalSnippet.model_validate(snippet.model_dump() if isinstance(snippet,CulturalSnippet) else snippet)
-        items.append(Item('culture:'+snippet.id,'cultural_knowledge',dump(snippet.model_dump()),60))
+        items.append(Item('culture:'+snippet.id,'cultural_knowledge',dump(snippet.model_dump()),94.5 if snippet.mode=='reactive' else 60))
     mandatory=[asdict(i) for i in items if i.mandatory]
     minimum=estimate_messages(compile_messages({'included':mandatory}),estimator)
     if minimum>target:
         raise ContextOverflow(f'Mandatory context exceeds estimated-token selection target: required={minimum}, target={target}, layers='+','.join(i['layer'] for i in mandatory))
-    included=[];seen=set()
+    included=[];seen=set();cultural_used=0
     for item in sorted(items,key=lambda i:(not i.mandatory,-i.priority,-i.sequence)):
         key=item.text
         if item.layer=='relevant_memory':
             value=json.loads(item.text);key=value['viewer']+':'+value['fact'].casefold()
         if key in seen: omitted.append({'id':item.id,'reason':'duplicate'});continue
         candidate=included+[asdict(item)]
-        if estimate_messages(compile_messages({'included':candidate}),estimator)>target:
+        candidate_used=estimate_messages(compile_messages({'included':candidate}),estimator)
+        increment=candidate_used-estimate_messages(compile_messages({'included':included}),estimator)
+        if item.layer=='cultural_knowledge' and cultural_used+increment>cultural_budget:
+            omitted.append({'id':item.id,'reason':'cultural_budget'});continue
+        if candidate_used>target:
             if item.mandatory: raise ContextOverflow('Mandatory context exceeds estimated-token selection target')
             omitted.append({'id':item.id,'reason':'selection_budget'});continue
         included=candidate;seen.add(key)
+        if item.layer=='cultural_knowledge':cultural_used+=increment
     history=sorted([i for i in included if i['layer']=='conversation_context'],key=lambda i:i['sequence'])
     included=[i for i in included if i['layer']!='conversation_context']+history
     used=estimate_messages(compile_messages({'included':included}),estimator)
-    return {'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':variant,'target':target,'selection_budget_tokens':target,'minimum_required_tokens':minimum,'estimated_input_tokens':used,'estimator':estimator.name,'allocation_proxy':'offline model-token estimate; not financial ceiling','used':used,'included':included,'omitted':omitted}
+    return {'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':variant,'target':target,'selection_budget_tokens':target,'minimum_required_tokens':minimum,'estimated_input_tokens':used,'estimator':estimator.name,'allocation_proxy':'offline model-token estimate; not financial ceiling','used':used,'cultural_budget_tokens':cultural_budget,'cultural_used_tokens':cultural_used,'included':included,'omitted':omitted}

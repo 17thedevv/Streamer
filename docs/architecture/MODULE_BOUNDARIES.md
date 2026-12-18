@@ -8,6 +8,7 @@
 | Conversation Model | Events, timeline, utterances, dependencies and queue | Stable speakers and chronological acknowledged text; transitive owner lineage |
 | Autonomy Engine | Runtime.heartbeat / cycle | Enqueue opt-in idle intention, cooldown and repetition choice |
 | Dynamic Context | context.py + estimation.py | Semantic projection, injectable estimate, recent selection and chronological compiler |
+| Cultural reference | src/culture + knowledge/culture | Read-only runtime lookup of reviewed public releases; explicit maintainer-only publication, no personal-memory writes |
 | Cognitive Runtime | runtime.py | Single worker; mutation coordination and cancellation |
 | Inference Gateway | gateway.py | Exclusive dispatch, ceiling reservation and settlement |
 | Decision/State Validator | contracts + Runtime.validate | Schema, authority, evidence, domain and revision checks |

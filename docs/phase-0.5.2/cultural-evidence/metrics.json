@@ -1,0 +1,29 @@
+{
+  "status": "MEASURED_OFFLINE_SOFTWARE",
+  "cases": 107,
+  "exact_set_accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "false_positive_rate_negative_queries": 0.0,
+  "counts": {
+    "tp": 86,
+    "fp": 0,
+    "fn": 0,
+    "negative_queries": 21,
+    "false_positive_queries": 0
+  },
+  "lookup_ms": {
+    "median": 2.3966000007931143,
+    "p95": 7.233399999677204,
+    "max": 12.655399998038774
+  },
+  "load_validate_index_ms": 26.00180000081309,
+  "deterministic_index_sha256": "af6f9ce0e3d3ede8e01a519962348643e8bcb535bdc78daa87bd7c75bbd94430",
+  "index_rebuild_byte_identical": true,
+  "context_overhead_estimated_tokens": 118,
+  "cultural_used_tokens": 118,
+  "cultural_budget": 200,
+  "paid_calls": 0,
+  "heldout_used": 0,
+  "quality": "UNVERIFIED; retrieval labels are AI editorial, no model/human conversation evaluated"
+}

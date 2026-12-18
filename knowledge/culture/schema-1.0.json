@@ -1,0 +1,408 @@
+{
+  "record": {
+    "$defs": {
+      "Meaning": {
+        "additionalProperties": false,
+        "properties": {
+          "semantic": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Semantic",
+            "type": "string"
+          },
+          "pragmatic": {
+            "maxLength": 180,
+            "minLength": 1,
+            "title": "Pragmatic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "semantic",
+          "pragmatic"
+        ],
+        "title": "Meaning",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0",
+        "default": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "record_type": {
+        "enum": [
+          "slang",
+          "abbreviation",
+          "informal",
+          "meme",
+          "humor",
+          "wordplay",
+          "livestream",
+          "gaming",
+          "programming"
+        ],
+        "title": "Record Type",
+        "type": "string"
+      },
+      "sense_key": {
+        "maxLength": 60,
+        "minLength": 1,
+        "title": "Sense Key",
+        "type": "string"
+      },
+      "canonical": {
+        "maxLength": 80,
+        "minLength": 1,
+        "title": "Canonical",
+        "type": "string"
+      },
+      "aliases": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 12,
+        "title": "Aliases",
+        "type": "array"
+      },
+      "language": {
+        "default": "vi",
+        "enum": [
+          "vi",
+          "vi-en"
+        ],
+        "title": "Language",
+        "type": "string"
+      },
+      "meanings": {
+        "items": {
+          "$ref": "#/$defs/Meaning"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "title": "Meanings",
+        "type": "array"
+      },
+      "tones": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 6,
+        "minItems": 1,
+        "title": "Tones",
+        "type": "array"
+      },
+      "communities": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "title": "Communities",
+        "type": "array"
+      },
+      "topics": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "minItems": 1,
+        "title": "Topics",
+        "type": "array"
+      },
+      "appropriate": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "title": "Appropriate",
+        "type": "array"
+      },
+      "inappropriate": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 5,
+        "minItems": 1,
+        "title": "Inappropriate",
+        "type": "array"
+      },
+      "examples": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "title": "Examples",
+        "type": "array"
+      },
+      "sources": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 8,
+        "title": "Sources",
+        "type": "array"
+      },
+      "provenance": {
+        "enum": [
+          "original_editorial",
+          "reviewed_reference"
+        ],
+        "title": "Provenance",
+        "type": "string"
+      },
+      "verification": {
+        "enum": [
+          "unverified",
+          "ai_editorial",
+          "human_reviewed",
+          "source_verified"
+        ],
+        "title": "Verification",
+        "type": "string"
+      },
+      "confidence": {
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Confidence",
+        "type": "number"
+      },
+      "first_observed": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "First Observed"
+      },
+      "last_reviewed": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Last Reviewed"
+      },
+      "expires": {
+        "anyOf": [
+          {
+            "format": "date",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Expires"
+      },
+      "trend_status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "established_usage"
+        ],
+        "title": "Trend Status",
+        "type": "string"
+      },
+      "lifecycle": {
+        "default": "pending_review",
+        "enum": [
+          "pending_review",
+          "active",
+          "deprecated",
+          "archived"
+        ],
+        "title": "Lifecycle",
+        "type": "string"
+      },
+      "reviewer": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Reviewer"
+      },
+      "license": {
+        "default": "original-editorial",
+        "enum": [
+          "original-editorial",
+          "permitted-reference"
+        ],
+        "title": "License",
+        "type": "string"
+      },
+      "required_cues": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "title": "Required Cues",
+        "type": "array"
+      },
+      "literal_contexts": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "title": "Literal Contexts",
+        "type": "array"
+      },
+      "creative": {
+        "default": false,
+        "title": "Creative",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "id",
+      "record_type",
+      "sense_key",
+      "canonical",
+      "meanings",
+      "tones",
+      "communities",
+      "topics",
+      "appropriate",
+      "inappropriate",
+      "examples",
+      "provenance",
+      "verification",
+      "confidence"
+    ],
+    "title": "Record",
+    "type": "object"
+  },
+  "manifest": {
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "dataset_version": {
+        "pattern": "^\\d+\\.\\d+\\.\\d+$",
+        "title": "Dataset Version",
+        "type": "string"
+      },
+      "records": {
+        "maxLength": 120,
+        "minLength": 1,
+        "title": "Records",
+        "type": "string"
+      },
+      "records_sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Records Sha256",
+        "type": "string"
+      },
+      "count": {
+        "maximum": 10000,
+        "minimum": 0,
+        "title": "Count",
+        "type": "integer"
+      },
+      "trusted_reviewers": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 16,
+        "title": "Trusted Reviewers",
+        "type": "array"
+      },
+      "review_authority": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Review Authority"
+      },
+      "sources_limit": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Sources Limit"
+      },
+      "license": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "License"
+      }
+    },
+    "required": [
+      "schema_version",
+      "dataset_version",
+      "records",
+      "records_sha256",
+      "count",
+      "trusted_reviewers"
+    ],
+    "title": "Manifest",
+    "type": "object"
+  },
+  "pointer": {
+    "additionalProperties": false,
+    "properties": {
+      "manifest": {
+        "maxLength": 240,
+        "minLength": 1,
+        "title": "Manifest",
+        "type": "string"
+      },
+      "sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "title": "Sha256",
+        "type": "string"
+      }
+    },
+    "required": [
+      "manifest",
+      "sha256"
+    ],
+    "title": "Pointer",
+    "type": "object"
+  }
+}

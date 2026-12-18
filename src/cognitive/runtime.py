@@ -5,7 +5,7 @@ from .context import build, compile_messages
 from .store import Conflict
 
 class Runtime:
-    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32):
+    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=()):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
         self.queue=asyncio.Queue(maxsize=queue_capacity)
         self.inference=None;self.closed=False;self.last_spoke=0.;self.last_activity=time.monotonic()
@@ -16,6 +16,8 @@ class Runtime:
         self.expression_chunk_size=expression_chunk_size
         self.idle_epoch=-1
         self.viewer_epoch=0
+        self.culture=culture;self.cultural_budget=cultural_budget;self.cultural_creative=cultural_creative
+        self.cultural_communities=cultural_communities;self.cultural_topics=cultural_topics
         self.mutation=asyncio.Lock()
         self.ready=asyncio.Event()
         if not store.state().paused:self.ready.set()
@@ -63,9 +65,24 @@ class Runtime:
         state=self.store.state()
         if state.paused:return
         if event.kind=='idle' and time.monotonic()-self.last_spoke<self.profile.cooldown:return
-        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator);self.last_context=ir
+        cultural=[];retrieval=[];scope=''
+        if self.culture and self.cultural_budget:
+            import hashlib,re
+            scope=hashlib.sha256((event.viewer+'|'+event.thread+'|'+str(event.private)).encode()).hexdigest()
+            context=' '.join(t['text'] for t in self.store.conversation(event.viewer,event.thread,not event.private) if t['role']=='viewer' and t['speaker']==event.viewer and t['event']!=event.id)[-2000:]
+            result=self.culture.search(event.text,context=context,communities=self.cultural_communities,topics=self.cultural_topics)
+            cultural=self.culture.snippets(result);retrieval.append(result)
+            from src.culture.schema import normalize
+            serious=state.emotion=='trầm lắng' or bool(re.search(r'\b(buon|khoc|met|tang|dau kho)\b',normalize(event.text,True)))
+            if not cultural and self.cultural_creative:
+                result=self.culture.creative(topics=[*self.cultural_topics,state.topic,event.text],interests=self.profile.interests,intention=state.intention,communities=self.cultural_communities,serious=serious,scope=scope)
+                cultural=self.culture.snippets(result);retrieval.append(result)
+        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget);self.last_context=ir
+        ir['cultural_retrieval']=[{'mode':r['mode'],'hits':[{k:h[k] for k in ('id','matched_alias','match','score')} for h in r['hits']],'decisions':r['decisions']} for r in retrieval]
         if event.kind=='idle' and (self.participant is None or event.viewer!=self.participant.viewer or not self.queue.empty()):return
         decision=await self.gateway.reason(compile_messages(ir),metadata={'trigger':event.kind,'origin':event.origin,'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':self.variant,'expected_revision':state.revision,'context_selected':len(ir['included']),'context_omitted':len(ir['omitted'])})
+        self.gateway.annotate(cultural_items=sum(i['layer']=='cultural_knowledge' for i in ir['included']),cultural_estimated_tokens=ir['cultural_used_tokens'])
+        if self.culture:self.culture.expose([i['id'].removeprefix('culture:') for i in ir['included'] if i['layer']=='cultural_knowledge'],scope)
         try:decision=self.validate(decision,event,state.revision)
         except Conflict as exc:
             # Optional model metadata is not authority. Reject it, without rebinding
@@ -140,6 +157,7 @@ class Runtime:
                 if event.viewer!=viewer:retained.append(event)
             tainted=self.store.forget(viewer);self.last_context=None;self.last_text=''
             self.gateway.last_decision=None
+            if self.culture:self.culture.clear()
             for event in retained:
                 if event.id not in tainted:self.queue.put_nowait(event)
             self.participant=None

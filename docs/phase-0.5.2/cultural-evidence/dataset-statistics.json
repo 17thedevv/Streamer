@@ -1,0 +1,34 @@
+{
+  "release": "0.1.0",
+  "records": 104,
+  "lifecycle": {
+    "active": 100,
+    "pending_review": 2,
+    "deprecated": 1,
+    "archived": 1
+  },
+  "active_types": {
+    "slang": 12,
+    "abbreviation": 12,
+    "informal": 12,
+    "meme": 12,
+    "humor": 10,
+    "wordplay": 10,
+    "livestream": 10,
+    "gaming": 12,
+    "programming": 10
+  },
+  "multiple_meanings": [
+    "dc",
+    "bt",
+    "lol",
+    "mod",
+    "raid",
+    "gà",
+    "gg"
+  ],
+  "external_sources": 0,
+  "known_first_observed": 0,
+  "current_trend_claims": 0,
+  "review": "Owner-authorized AI editorial; no external verification"
+}

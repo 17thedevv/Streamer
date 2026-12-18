@@ -41,6 +41,7 @@ class CulturalSnippet(Strict):
     source: str=Field(min_length=1,max_length=200)
     as_of: str=Field(min_length=1,max_length=40)
     visibility: Literal['public']='public'
+    mode: Literal['reactive','creative']='reactive'
 
 class State(Strict):
     revision: int=0

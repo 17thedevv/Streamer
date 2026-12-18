@@ -1,0 +1,6 @@
+{
+  "cases": 107,
+  "sha256": "ecae9999ab5ce2a98c86b82d6d74030b9aef88d4cec0d3e8bd9b533698abe845",
+  "purpose": "Frozen before first engine evaluation; explicit labels, not search-derived",
+  "quality_limit": "Local AI editorial labels; external/human validation pending"
+}

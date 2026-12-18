@@ -48,3 +48,10 @@ Current review evidence: ../phase-0.4.9/TEST_EVIDENCE.md. Earlier evidence is hi
     Profile schema, model and generation settings. Profile changes never rebind an
     existing character database. Cultural knowledge is a distinct optional untrusted
     reference layer, with an empty default and no retrieval implementation yet.
+16. Phase 0.5.2.3 implements local manifest-validated cultural retrieval under
+    src/culture, independent of character and personal SQLite memory. Default
+    reactive lookup is optional; creative lookup is opt-in, with a serious-context
+    guard and process-local cooldown. Reference allocation defaults to 200 estimated
+    tokens (cap 300), below mandatory D and selected recent conversation. Dataset
+    publication is explicitly reviewed, versioned and atomically reversible; model
+    or viewer output has no ingestion path. No additional inference agent is used.

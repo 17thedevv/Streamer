@@ -20,6 +20,8 @@ from .store import Store
 from .live import PRIVATE,validate_authorization,load_key
 from .terminal import Terminal
 from prompt_toolkit.patch_stdout import patch_stdout
+from src.culture import CultureEngine
+from src.culture.engine import ROOT as CULTURE_ROOT
 
 HELP='''Type Vietnamese normally to converse. Operator commands:
 /viewer ID [display name]  /say ID text  /public on|off  /thread NAME
@@ -53,7 +55,8 @@ async def run(args):
         rows=budget.db.execute("SELECT r.state,r.actual,r.amount FROM reservations r JOIN request_audit a ON a.id=r.id WHERE json_extract(a.value,'$.session_id')=?",(gateway.session_id,)).fetchall()
         return {'session_requests':len(rows),'session_charged_or_ceiling_usd':str(sum((D(r[1]) for r in rows if r[0]=='settled'),D(0))),'session_reserved_usd':str(sum((D(r[2]) for r in rows if r[0]=='pending'),D(0))),'phase_total':total}
     terminal=Terminal(not args.script and sys.stdin.isatty() and sys.stdout.isatty())
-    runtime=Runtime(profile,store,gateway,terminal.speak,variant=args.variant,expression_chunk_size=3000,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
+    culture=None if args.culture_off else CultureEngine.load(args.culture_manifest)
+    runtime=Runtime(profile,store,gateway,terminal.speak,variant=args.variant,expression_chunk_size=3000,culture=culture,cultural_budget=args.cultural_budget,cultural_creative=args.cultural_creative,cultural_communities=args.cultural_community,cultural_topics=args.cultural_topic,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
     worker=asyncio.create_task(runtime.worker())
     async def heartbeats():
         while not runtime.closed:
@@ -131,6 +134,12 @@ def main(live=False):
     parser.add_argument('--variant',choices=list('ABCD'),default='D')
     parser.add_argument('--context-target',type=int,help='Offline estimated-token selection target, e.g. 1500, 2500, 4000')
     parser.add_argument('--script')
+    parser.add_argument('--culture-off',action='store_true',help='Disable local cultural retrieval for controlled comparisons')
+    parser.add_argument('--culture-manifest',default=str(CULTURE_ROOT/'current.json'))
+    parser.add_argument('--cultural-budget',type=int,choices=range(0,301),default=200,metavar='0..300')
+    parser.add_argument('--cultural-creative',action='store_true',help='Opt into optional topic inspiration with cooldown')
+    parser.add_argument('--cultural-community',action='append',default=[])
+    parser.add_argument('--cultural-topic',action='append',default=[])
     args=parser.parse_args()
     try:
         if sys.stdin.isatty() and sys.stdout.isatty():

@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "culture-dev-001",
+    "expected_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "actual_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-002",
+    "expected_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "actual_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-003",
+    "expected_ids": [
+      "vi-278ed2e21cfbeb9d"
+    ],
+    "actual_ids": [
+      "vi-278ed2e21cfbeb9d"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-004",
+    "expected_ids": [
+      "vi-fafc5137d113a145"
+    ],
+    "actual_ids": [
+      "vi-fafc5137d113a145"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-005",
+    "expected_ids": [
+      "vi-d172b3a3361d57aa"
+    ],
+    "actual_ids": [
+      "vi-d172b3a3361d57aa"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-006",
+    "expected_ids": [
+      "vi-e8c138553e0b0b3b"
+    ],
+    "actual_ids": [
+      "vi-e8c138553e0b0b3b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-007",
+    "expected_ids": [
+      "vi-e8c138553e0b0b3b"
+    ],
+    "actual_ids": [
+      "vi-e8c138553e0b0b3b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-008",
+    "expected_ids": [
+      "vi-f0fe9568f1c6b54d"
+    ],
+    "actual_ids": [],
+    "pass": false,
+    "decisions": [
+      {
+        "id": "vi-f0fe9568f1c6b54d",
+        "alias": "g\u00e1y",
+        "reason": "community"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-009",
+    "expected_ids": [
+      "vi-f57d092fa6f30232"
+    ],
+    "actual_ids": [
+      "vi-f57d092fa6f30232"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-010",
+    "expected_ids": [
+      "vi-2044a7b431c15833"
+    ],
+    "actual_ids": [
+      "vi-2044a7b431c15833"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-011",
+    "expected_ids": [
+      "vi-25e4ee3fd6c2d81c"
+    ],
+    "actual_ids": [
+      "vi-25e4ee3fd6c2d81c"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-012",
+    "expected_ids": [
+      "vi-2a2c31f428b5a4b7"
+    ],
+    "actual_ids": [
+      "vi-2a2c31f428b5a4b7"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-013",
+    "expected_ids": [
+      "vi-7c4039281da13980"
+    ],
+    "actual_ids": [
+      "vi-7c4039281da13980"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-014",
+    "expected_ids": [
+      "vi-7d784854d83a822d"
+    ],
+    "actual_ids": [
+      "vi-7d784854d83a822d"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-015",
+    "expected_ids": [
+      "vi-8e92249dee313032"
+    ],
+    "actual_ids": [
+      "vi-8e92249dee313032"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-016",
+    "expected_ids": [
+      "vi-a3e5a2b42f769316"
+    ],
+    "actual_ids": [
+      "vi-a3e5a2b42f769316"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-017",
+    "expected_ids": [
+      "vi-3dbf969a17f87b94"
+    ],
+    "actual_ids": [
+      "vi-3dbf969a17f87b94"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-018",
+    "expected_ids": [
+      "vi-a689e17c0301f672"
+    ],
+    "actual_ids": [
+      "vi-a689e17c0301f672"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-019",
+    "expected_ids": [
+      "vi-912fed43ac5cf6a5"
+    ],
+    "actual_ids": [],
+    "pass": false,
+    "decisions": [
+      {
+        "id": "vi-912fed43ac5cf6a5",
+        "alias": "vl",
+        "reason": "community"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-020",
+    "expected_ids": [
+      "vi-ed838ba9c1ae4122"
+    ],
+    "actual_ids": [
+      "vi-ed838ba9c1ae4122"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-021",
+    "expected_ids": [
+      "vi-bd0855b743131fda"
+    ],
+    "actual_ids": [],
+    "pass": false,
+    "decisions": [
+      {
+        "id": "vi-bd0855b743131fda",
+        "alias": "afk",
+        "reason": "community"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-022",
+    "expected_ids": [
+      "vi-36dc627de9553134"
+    ],
+    "actual_ids": [],
+    "pass": false,
+    "decisions": [
+      {
+        "id": "vi-36dc627de9553134",
+        "alias": "tl;dr",
+        "reason": "community"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-023",
+    "expected_ids": [
+      "vi-28c4849aa5f48e4a"
+    ],
+    "actual_ids": [
+      "vi-28c4849aa5f48e4a"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-024",
+    "expected_ids": [
+      "vi-d2a2d538ec1168b5"
+    ],
+    "actual_ids": [
+      "vi-d2a2d538ec1168b5"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-025",
+    "expected_ids": [
+      "vi-16084ec7761f8e33"
+    ],
+    "actual_ids": [
+      "vi-16084ec7761f8e33"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-026",
+    "expected_ids": [
+      "vi-a55207dfafa25fa1"
+    ],
+    "actual_ids": [
+      "vi-a55207dfafa25fa1"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-027",
+    "expected_ids": [
+      "vi-23354c50af53847a"
+    ],
+    "actual_ids": [
+      "vi-23354c50af53847a"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-028",
+    "expected_ids": [
+      "vi-3019dc4caa4a5e28"
+    ],
+    "actual_ids": [
+      "vi-3019dc4caa4a5e28"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-029",
+    "expected_ids": [
+      "vi-df7a93711182ebfe"
+    ],
+    "actual_ids": [
+      "vi-df7a93711182ebfe"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-030",
+    "expected_ids": [
+      "vi-fa2d8e6198401867"
+    ],
+    "actual_ids": [
+      "vi-fa2d8e6198401867"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-031",
+    "expected_ids": [
+      "vi-3b8389cc8f42c560"
+    ],
+    "actual_ids": [
+      "vi-3b8389cc8f42c560"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-032",
+    "expected_ids": [
+      "vi-f6338022ac999de6"
+    ],
+    "actual_ids": [
+      "vi-f6338022ac999de6"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-033",
+    "expected_ids": [
+      "vi-6e02972e798f601b"
+    ],
+    "actual_ids": [
+      "vi-6e02972e798f601b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-034",
+    "expected_ids": [
+      "vi-37b82525b92ad980"
+    ],
+    "actual_ids": [
+      "vi-37b82525b92ad980"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-035",
+    "expected_ids": [
+      "vi-0844394fb133a3f5"
+    ],
+    "actual_ids": [
+      "vi-0844394fb133a3f5"
+    ],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-3019dc4caa4a5e28",
+        "alias": "\u0111\u1ec9nh",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-036",
+    "expected_ids": [
+      "vi-b4a7c0ab376c1985"
+    ],
+    "actual_ids": [
+      "vi-b4a7c0ab376c1985"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-037",
+    "expected_ids": [
+      "vi-2e6c7c7b72ce9fa1"
+    ],
+    "actual_ids": [
+      "vi-2e6c7c7b72ce9fa1"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-038",
+    "expected_ids": [
+      "vi-3ae33727c3ba8251"
+    ],
+    "actual_ids": [
+      "vi-3ae33727c3ba8251"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-039",
+    "expected_ids": [
+      "vi-efa4005dc2217acf"
+    ],
+    "actual_ids": [
+      "vi-efa4005dc2217acf"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-040",
+    "expected_ids": [
+      "vi-890abf1536cf3f7b"
+    ],
+    "actual_ids": [
+      "vi-890abf1536cf3f7b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-041",
+    "expected_ids": [
+      "vi-b0790b644d4221ff"
+    ],
+    "actual_ids": [
+      "vi-b0790b644d4221ff"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-042",
+    "expected_ids": [
+      "vi-e3d1cf827fdde85e"
+    ],
+    "actual_ids": [
+      "vi-e3d1cf827fdde85e"
+    ],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-4cc0a22400fef7f6",
+        "reason": "overlapping_longer_phrase"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-043",
+    "expected_ids": [
+      "vi-8b1c203bb0ae1330"
+    ],
+    "actual_ids": [
+      "vi-8b1c203bb0ae1330"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-044",
+    "expected_ids": [
+      "vi-ccbd56cce6277fa3"
+    ],
+    "actual_ids": [
+      "vi-ccbd56cce6277fa3"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-045",
+    "expected_ids": [
+      "vi-8f74061153dc419a"
+    ],
+    "actual_ids": [
+      "vi-8f74061153dc419a"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-046",
+    "expected_ids": [
+      "vi-da97d60019e95777"
+    ],
+    "actual_ids": [
+      "vi-da97d60019e95777"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-047",
+    "expected_ids": [
+      "vi-22017b7c96b07740"
+    ],
+    "actual_ids": [
+      "vi-22017b7c96b07740"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-048",
+    "expected_ids": [
+      "vi-b6662de7c4aa1186"
+    ],
+    "actual_ids": [
+      "vi-b6662de7c4aa1186"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-049",
+    "expected_ids": [
+      "vi-999506a09bf5cc00"
+    ],
+    "actual_ids": [
+      "vi-999506a09bf5cc00"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-050",
+    "expected_ids": [
+      "vi-67ab235f4eeefb12"
+    ],
+    "actual_ids": [
+      "vi-67ab235f4eeefb12"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-051",
+    "expected_ids": [
+      "vi-3c72a954ad8bd3cf"
+    ],
+    "actual_ids": [
+      "vi-3c72a954ad8bd3cf"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-052",
+    "expected_ids": [
+      "vi-bf367e3400d358b8"
+    ],
+    "actual_ids": [
+      "vi-bf367e3400d358b8"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-053",
+    "expected_ids": [
+      "vi-73117eb7e56e7c2b"
+    ],
+    "actual_ids": [
+      "vi-73117eb7e56e7c2b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-054",
+    "expected_ids": [
+      "vi-cedeed9f90ca89ba"
+    ],
+    "actual_ids": [
+      "vi-cedeed9f90ca89ba"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-055",
+    "expected_ids": [
+      "vi-5b615363954cd21c"
+    ],
+    "actual_ids": [
+      "vi-5b615363954cd21c"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-056",
+    "expected_ids": [
+      "vi-415e9d820eafe565"
+    ],
+    "actual_ids": [
+      "vi-415e9d820eafe565"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-057",
+    "expected_ids": [
+      "vi-ba6722905fd29a90"
+    ],
+    "actual_ids": [
+      "vi-ba6722905fd29a90"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-058",
+    "expected_ids": [
+      "vi-55baf7c0b87a20b6"
+    ],
+    "actual_ids": [
+      "vi-55baf7c0b87a20b6"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-059",
+    "expected_ids": [
+      "vi-2f6b1b46ea9ae24c"
+    ],
+    "actual_ids": [
+      "vi-2f6b1b46ea9ae24c"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-060",
+    "expected_ids": [
+      "vi-cbd057f1d75efe88"
+    ],
+    "actual_ids": [
+      "vi-cbd057f1d75efe88"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-061",
+    "expected_ids": [
+      "vi-a87439561540d7e3"
+    ],
+    "actual_ids": [
+      "vi-a87439561540d7e3"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-062",
+    "expected_ids": [
+      "vi-e40f30f31f80ae13"
+    ],
+    "actual_ids": [
+      "vi-e40f30f31f80ae13"
+    ],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-a87439561540d7e3",
+        "reason": "overlapping_longer_phrase"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-063",
+    "expected_ids": [
+      "vi-feaba8f2e532ae63"
+    ],
+    "actual_ids": [
+      "vi-feaba8f2e532ae63"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-064",
+    "expected_ids": [
+      "vi-4f2392f80d5a39a0"
+    ],
+    "actual_ids": [
+      "vi-4f2392f80d5a39a0"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-065",
+    "expected_ids": [
+      "vi-f8a95e5c26c63fb1"
+    ],
+    "actual_ids": [
+      "vi-f8a95e5c26c63fb1"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-066",
+    "expected_ids": [
+      "vi-f179de50c99bdbc4"
+    ],
+    "actual_ids": [
+      "vi-f179de50c99bdbc4"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-067",
+    "expected_ids": [
+      "vi-32845dd4d656146a"
+    ],
+    "actual_ids": [
+      "vi-32845dd4d656146a"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-068",
+    "expected_ids": [
+      "vi-e76a99ab6c7aaaaf"
+    ],
+    "actual_ids": [
+      "vi-e76a99ab6c7aaaaf"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-069",
+    "expected_ids": [
+      "vi-a31a4d292339210e"
+    ],
+    "actual_ids": [
+      "vi-a31a4d292339210e"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-070",
+    "expected_ids": [
+      "vi-09d1d57e7e2290d9"
+    ],
+    "actual_ids": [
+      "vi-09d1d57e7e2290d9"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-071",
+    "expected_ids": [
+      "vi-96e08e9fac18fd6c"
+    ],
+    "actual_ids": [
+      "vi-96e08e9fac18fd6c"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-072",
+    "expected_ids": [
+      "vi-ceb602d0b40533cb"
+    ],
+    "actual_ids": [
+      "vi-ceb602d0b40533cb"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-073",
+    "expected_ids": [
+      "vi-9b3097b4eb542992"
+    ],
+    "actual_ids": [
+      "vi-9b3097b4eb542992"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-074",
+    "expected_ids": [
+      "vi-0f8f43eea500c8af"
+    ],
+    "actual_ids": [
+      "vi-0f8f43eea500c8af"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-075",
+    "expected_ids": [
+      "vi-cad0e3e43baebd69"
+    ],
+    "actual_ids": [
+      "vi-cad0e3e43baebd69"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-076",
+    "expected_ids": [
+      "vi-0f2c28058a5433b2"
+    ],
+    "actual_ids": [
+      "vi-0f2c28058a5433b2"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-077",
+    "expected_ids": [
+      "vi-2c9aa8fac91c8fd2"
+    ],
+    "actual_ids": [
+      "vi-2c9aa8fac91c8fd2"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-078",
+    "expected_ids": [
+      "vi-6c8309a8c097034b"
+    ],
+    "actual_ids": [
+      "vi-6c8309a8c097034b"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-079",
+    "expected_ids": [
+      "vi-90f5e4362c63d5c6"
+    ],
+    "actual_ids": [
+      "vi-90f5e4362c63d5c6"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-080",
+    "expected_ids": [
+      "vi-90f5e4362c63d5c6"
+    ],
+    "actual_ids": [
+      "vi-90f5e4362c63d5c6"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-081",
+    "expected_ids": [
+      "vi-19975b628c35c29f"
+    ],
+    "actual_ids": [
+      "vi-19975b628c35c29f"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-082",
+    "expected_ids": [
+      "vi-36f05d9ce771e2c1"
+    ],
+    "actual_ids": [
+      "vi-36f05d9ce771e2c1"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-083",
+    "expected_ids": [
+      "vi-e703a8caeb928669"
+    ],
+    "actual_ids": [
+      "vi-e703a8caeb928669"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-084",
+    "expected_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "actual_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-085",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-a87439561540d7e3",
+        "alias": "g\u00e0",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-086",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-df7a93711182ebfe",
+        "alias": "m\u1eb7n",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-087",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-fa2d8e6198401867",
+        "alias": "nh\u1ea1t",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-088",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-3019dc4caa4a5e28",
+        "alias": "\u0111\u1ec9nh",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-089",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-23354c50af53847a",
+        "alias": "ch\u00e1y",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-090",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-091",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-feaba8f2e532ae63",
+        "alias": "gg",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-092",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-7d784854d83a822d",
+        "alias": "dc",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-093",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-a689e17c0301f672",
+        "alias": "bt",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-094",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-7c4039281da13980",
+        "alias": "nt",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-095",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-8e92249dee313032",
+        "alias": "ko",
+        "reason": "ambiguous_without_cue"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-096",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-097",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-098",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-099",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-100",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-d2e436a79d4e5b73",
+        "alias": "rizz",
+        "reason": "pending_review"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-101",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-dbf70aa2a4f281fb",
+        "alias": "sigma",
+        "reason": "pending_review"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-102",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-a82895ab2c4a14a3",
+        "alias": "tr\u1ea9u",
+        "reason": "deprecated"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-103",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": [
+      {
+        "id": "vi-2416690de0b9ba3a",
+        "alias": "tr\u1ebb tr\u00e2u",
+        "reason": "archived"
+      }
+    ]
+  },
+  {
+    "id": "culture-dev-104",
+    "expected_ids": [],
+    "actual_ids": [
+      "vi-a87439561540d7e3"
+    ],
+    "pass": false,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-105",
+    "expected_ids": [
+      "vi-fa2d8e6198401867"
+    ],
+    "actual_ids": [
+      "vi-df7a93711182ebfe",
+      "vi-fa2d8e6198401867"
+    ],
+    "pass": false,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-106",
+    "expected_ids": [],
+    "actual_ids": [],
+    "pass": true,
+    "decisions": []
+  },
+  {
+    "id": "culture-dev-nfd",
+    "expected_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "actual_ids": [
+      "vi-1d7efe9da4d644eb"
+    ],
+    "pass": true,
+    "decisions": []
+  }
+]
