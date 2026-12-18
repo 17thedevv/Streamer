@@ -1,0 +1,197 @@
+{
+  "status": "VERIFIED ledger; explicit unknowns for missing historical metadata",
+  "rows": [
+    {
+      "request": 1,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 654,
+        "output": 121
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0004987",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 2,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 975,
+        "output": 126
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0006075",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 3,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 1303,
+        "output": 85
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0006034",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 4,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 1633,
+        "output": 231
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0010674",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 5,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 1939,
+        "output": 125
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0008942",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 6,
+      "trigger": "internal_idle",
+      "purpose": "initial_integration_smoke",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 2268,
+        "output": 233
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0012629",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 7,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "memory_diagnostic",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 2509,
+        "output": 240
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0013527",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 8,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "memory_recall_check",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 2820,
+        "output": 125
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0011585",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 9,
+      "trigger": "synthetic_viewer_message",
+      "purpose": "memory_recall_check",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "input": 2833,
+        "output": 132
+      },
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0011799",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 10,
+      "trigger": "UNVERIFIED: manual session event traces unavailable",
+      "purpose": "UNVERIFIED",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "UNVERIFIED historical dispatch; configured default gemini-3.5-flash-lite",
+      "usage": "NOT RECORDED; unrecoverable from price alone",
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0003906",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 11,
+      "trigger": "UNVERIFIED: manual session event traces unavailable",
+      "purpose": "UNVERIFIED",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "UNVERIFIED historical dispatch; configured default gemini-3.5-flash-lite",
+      "usage": "NOT RECORDED; unrecoverable from price alone",
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0005799",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 12,
+      "trigger": "UNVERIFIED: manual session event traces unavailable",
+      "purpose": "UNVERIFIED",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "UNVERIFIED historical dispatch; configured default gemini-3.5-flash-lite",
+      "usage": "NOT RECORDED; unrecoverable from price alone",
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0005494",
+      "basis": "reported_usage_estimated_price"
+    },
+    {
+      "request": 13,
+      "trigger": "UNVERIFIED: manual session event traces unavailable",
+      "purpose": "UNVERIFIED",
+      "retry_status": "No automatic retry path in reviewed runtime; event retry flag was not recorded",
+      "model": "UNVERIFIED historical dispatch; configured default gemini-3.5-flash-lite",
+      "usage": "NOT RECORDED; unrecoverable from price alone",
+      "reserved_usd": "0.0117504",
+      "state": "settled",
+      "charged_usd": "0.0006117",
+      "basis": "reported_usage_estimated_price"
+    }
+  ],
+  "phase_total_requests": 13,
+  "phase_total_usd": "0.0107568",
+  "prior_smoke_usd": "0.0086252",
+  "post_smoke_requests": 4,
+  "post_smoke_usd": "0.0021316",
+  "debugging_paid_calls": 0,
+  "heldout_evaluated": 0,
+  "manual_conflict_exact_branch": "UNVERIFIED: ephemeral trace no longer exists; only generic error type was printed",
+  "manual_autonomy_requests": "UNVERIFIED: no surviving trigger metadata"
+}

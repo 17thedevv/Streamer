@@ -6,7 +6,10 @@ import time
 from contextlib import contextmanager
 from .contracts import Event, Memory, State, redact, uid
 
-class Conflict(ValueError): pass
+class Conflict(ValueError):
+    def __init__(self,code,**details):
+        super().__init__(code)
+        self.code,self.details=code,details
 
 class Store:
     def __init__(self,path,profile):

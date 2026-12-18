@@ -50,6 +50,8 @@ def test_invalid_decision_charged_and_next_request_recovers():
         g=Gateway(Fixture(),b,a['allowed_models'][0],Price(D('.3'),D('2.5')),a)
         with pytest.raises(ValueError):await g.reason([{'role':'user','content':'hi'}])
         assert b.report()['reserved_usd']=='0' and D(b.report()['charged_or_ceiling_usd'])>0
+        audit=json.loads(b.db.execute('SELECT value FROM request_audit').fetchone()[0])
+        assert audit['outcome']=='failed' and audit['cost_usd']==b.report()['charged_or_ceiling_usd']
         assert (await g.reason([{'role':'user','content':'again'}])).action=='wait'
         assert g.last_metrics['structured_transport_ttft_s'] is not None
         assert b.report()['requests']==2
@@ -69,6 +71,8 @@ def test_cancelled_call_retains_liability_and_phase_cap_after_restart(tmp_path):
         await asyncio.sleep(.01);task.cancel()
         await asyncio.gather(task,return_exceptions=True)
         assert b.report()['requests']==1 and b.report()['reserved_usd']=='0'
+        audit=json.loads(b.db.execute('SELECT value FROM request_audit').fetchone()[0])
+        assert audit['outcome']=='cancelled' and audit['cost_basis']=='conservative_ceiling'
         b.db.close();g.budget=Budget(path,limits)
         with pytest.raises(BudgetExceeded):await g.reason([{'role':'user','content':'again'}])
     asyncio.run(go())

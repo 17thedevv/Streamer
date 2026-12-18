@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED reconstruction from saved real smoke IR and baseline compiler; manual context unavailable",
+  "compiled_sha256": "439345dc38f710dff4c0f2aa6e0b56968836751aec86b2ae98919d332c0f57f9",
+  "layers": [
+    "runtime_contract",
+    "core_identity",
+    "current_stimulus",
+    "relevant_memory",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context",
+    "conversation_context"
+  ],
+  "first_user_data_layer": "current_stimulus",
+  "last_user_data_layer": "conversation_context",
+  "core_identity_is_trusted_system": true,
+  "verified_world_state": false,
+  "explicit_fiction_activity_policy": false,
+  "manual_generic_speech_exact_cause": "UNVERIFIED; sparse style guidance, activity interest priming and dialogue reinforcement confirmed possible contributors"
+}

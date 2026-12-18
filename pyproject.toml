@@ -7,7 +7,7 @@ name = "lunarlive-research"
 version = "0.1.0"
 description = "Vietnamese character intelligence research; paid inference disabled by default"
 requires-python = ">=3.11"
-dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "PyYAML>=6,<7"]
+dependencies = ["httpx>=0.27,<1", "pydantic>=2.7,<3", "PyYAML>=6,<7", "prompt_toolkit>=3.0.48,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]

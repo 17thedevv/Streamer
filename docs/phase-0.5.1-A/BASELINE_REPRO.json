@@ -1,0 +1,8 @@
+{
+  "status": "VERIFIED mock reproduction from baseline a942917",
+  "failure_type": "Conflict",
+  "message": "Invalid proposal evidence/revision",
+  "presented": [],
+  "revision": 0,
+  "manual_failure_same_branch": "UNVERIFIED"
+}

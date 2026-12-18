@@ -5,7 +5,7 @@ from .context import build, compile_messages
 from .store import Conflict
 
 class Runtime:
-    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None):
+    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
         self.queue=asyncio.Queue(maxsize=queue_capacity)
         self.inference=None;self.closed=False;self.last_spoke=0.;self.last_activity=time.monotonic()
@@ -13,6 +13,9 @@ class Runtime:
         self.variant=variant
         self.on_error=on_error
         self.participant=None
+        self.expression_chunk_size=expression_chunk_size
+        self.idle_epoch=-1
+        self.viewer_epoch=0
         self.mutation=asyncio.Lock()
         self.ready=asyncio.Event()
         if not store.state().paused:self.ready.set()
@@ -25,7 +28,8 @@ class Runtime:
             inserted,safe=self.store.observe(event)
             if not inserted:return False
             self.queue.put_nowait(safe)
-            if safe.origin=='viewer' and safe.kind=='message':self.participant=safe
+            if safe.origin=='viewer' and safe.kind=='message':
+                self.participant=safe;self.viewer_epoch+=1
             self.last_activity=time.monotonic()
         if event.kind=='interrupt' and self.inference:self.inference.cancel()
         return True
@@ -33,8 +37,11 @@ class Runtime:
     async def heartbeat(self):
         # Heartbeat only schedules a stimulus under explicit policy. Usually no inference.
         if self.store.state().paused or not self.profile.autonomy or self.inference or not self.queue.empty(): return False
+        if self.idle_epoch==self.viewer_epoch:return False
         if time.monotonic()-self.last_activity<self.profile.idle_seconds:return False
         active=self.participant
+        if active is None:return False
+        self.idle_epoch=self.viewer_epoch
         return await self.submit(Event(viewer=active.viewer if active else 'lab-autonomy',thread=active.thread if active else 'main',private=active.private if active else True,origin='internal',text='Chat vắng; tiếp chủ đề còn dang dở hoặc chọn im lặng.',kind='idle'))
 
     def validate(self,decision,event,revision):
@@ -43,7 +50,7 @@ class Runtime:
         if decision.action=='speak' and (not decision.speech.strip() or redact(decision.speech)!=decision.speech):raise ValueError('Empty/sensitive speech')
         if decision.speech.lstrip().startswith(('{','```')):raise ValueError('Metadata cannot be expression')
         proposal=decision.proposal
-        if proposal and (proposal.revision!=revision or proposal.evidence!=event.id):raise Conflict('Invalid proposal evidence/revision')
+        if proposal and (proposal.revision!=revision or proposal.evidence!=event.id):raise Conflict('proposal_binding_mismatch',expected_revision=revision,proposed_revision=proposal.revision,evidence_matches=proposal.evidence==event.id)
         return decision
 
     async def cycle(self,event):
@@ -53,21 +60,31 @@ class Runtime:
         if state.paused:return
         if event.kind=='idle' and time.monotonic()-self.last_spoke<self.profile.cooldown:return
         ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator);self.last_context=ir
-        decision=await self.gateway.reason(compile_messages(ir))
-        decision=self.validate(decision,event,state.revision)
+        if event.kind=='idle' and (self.participant is None or event.viewer!=self.participant.viewer or not self.queue.empty()):return
+        decision=await self.gateway.reason(compile_messages(ir),metadata={'trigger':event.kind,'origin':event.origin,'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':self.variant,'expected_revision':state.revision,'context_selected':len(ir['included']),'context_omitted':len(ir['omitted'])})
+        try:decision=self.validate(decision,event,state.revision)
+        except Conflict as exc:
+            # Optional model metadata is not authority. Reject it, without rebinding
+            # or issuing another paid request; valid dialogue can still be delivered.
+            self.gateway.annotate(validation_code=exc.code,**exc.details)
+            self.store.trace(event.viewer,{'event':event.id,'outcome':'proposal_rejected','code':exc.code,**exc.details})
+            decision=self.validate(decision.model_copy(update={'proposal':None}),event,state.revision)
         async with self.mutation:
-            if self.store.state().revision!=state.revision:raise Conflict('State changed during inference')
+            if self.store.state().revision!=state.revision:
+                self.gateway.annotate(validation_code='state_changed_during_inference',expected_revision=state.revision,current_revision=self.store.state().revision)
+                raise Conflict('state_changed_during_inference')
             sources={source for item in ir['included'] for source in item.get('sources',[])}
             repeated=decision.speech==self.last_text
             utterance=self.store.commit_decision(event,decision,state.revision,sources,suppress=repeated)
+            self.gateway.annotate(action=decision.action,runtime_outcome='repeat_suppressed' if repeated and decision.action=='speak' else decision.action)
             if decision.action!='speak':
                 self.store.trace(event.viewer,{'event':event.id,'outcome':decision.action,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'complete_response_s':time.monotonic()-started,'first_presented_s':None,'context_included':[i['id'] for i in ir['included']],'memory_proposals':len(decision.memory_proposals)});return
             if repeated:
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'repeat_suppressed'});return
         presented='';first_presented=None
         try:
-            for offset in range(0,len(decision.speech),32):
-                chunk=decision.speech[offset:offset+32]
+            for offset in range(0,len(decision.speech),self.expression_chunk_size):
+                chunk=decision.speech[offset:offset+self.expression_chunk_size]
                 # Sink returns only after acknowledging presentation.
                 await asyncio.wait_for(self.sink(chunk),timeout=10)
                 presented+=chunk
@@ -78,6 +95,7 @@ class Runtime:
         except BaseException:
             self.store.acknowledge(utterance,presented,'interrupted');raise
         finally:
+            self.gateway.annotate(runtime_outcome='presented' if presented==decision.speech else 'interrupted_expression',presented_characters=len(presented),first_presented_s=first_presented,complete_response_s=time.monotonic()-started)
             self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'complete_response_s':time.monotonic()-started,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
 
     async def worker(self):
@@ -92,11 +110,14 @@ class Runtime:
                 self.inference=asyncio.create_task(self.cycle(event))
                 await self.inference
             except asyncio.CancelledError:
+                self.gateway.annotate(runtime_outcome='cancelled_no_retry')
                 if self.closed:raise
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'cancelled_no_retry','inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
             except Exception as exc:
-                self.store.trace(event.viewer,{'event':event.id,'outcome':'failed','error_type':type(exc).__name__,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
-                if self.on_error:self.on_error(type(exc).__name__)
+                code=exc.code if isinstance(exc,Conflict) else type(exc).__name__
+                self.gateway.annotate(runtime_outcome='failed',failure_code=code)
+                self.store.trace(event.viewer,{'event':event.id,'outcome':'failed','error_type':type(exc).__name__,'code':code,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
+                if self.on_error:self.on_error(code)
             finally:
                 self.inference=None;self.active_event=None;self.queue.task_done()
 

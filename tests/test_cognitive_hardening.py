@@ -87,6 +87,9 @@ def test_idle_policy_and_wait_are_silent():
         s=Store(':memory:',p);output=[]
         async def sink(text):output.append(text)
         r=Runtime(p,s,Gateway(Silent(),Budget(':memory:')),sink)
+        assert not await r.heartbeat()  # No idle inference before a participant exists.
+        await r.submit(Event(viewer='a',text='hi'))
+        r.queue.get_nowait();r.queue.task_done()
         r.last_activity=time.monotonic()-5
         assert await r.heartbeat() and not await r.heartbeat()
         worker=asyncio.create_task(r.worker());await r.queue.join()

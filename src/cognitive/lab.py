@@ -18,12 +18,14 @@ from .gateway import Gateway,MockCognitiveProvider
 from .runtime import Runtime
 from .store import Store
 from .live import PRIVATE,validate_authorization,load_key
+from .terminal import Terminal
+from prompt_toolkit.patch_stdout import patch_stdout
 
 HELP='''Type Vietnamese normally to converse. Operator commands:
 /viewer ID [display name]  /say ID text  /public on|off  /thread NAME
 /state  /context  /trace  /memory  /forget ID  /relationship summary
 /remember KIND private|public FACT  /due SECONDS FACT
-/pause  /resume  /interrupt  /autonomy on|off  /tick  /cost  /reset  /exit
+/pause  /resume  /interrupt  /autonomy on|off  /tick  /cost  /requests  /reset  /exit
 Use --ephemeral for no stored conversation; mock has no intelligence guarantee.
 Memory proposals may use same-message consent for low-risk preferences.
 /remember is explicit operator admission. /forget also invalidates derived records.
@@ -46,8 +48,12 @@ async def run(args):
     if not provider.is_mock:PRIVATE.mkdir(parents=True,exist_ok=True)
     budget=Budget(':memory:' if provider.is_mock else PRIVATE/'budget.sqlite',Limits(**{k:D(v) for k,v in auth.get('limits_usd',{}).items()}))
     gateway=Gateway(provider,budget,args.model,price,auth)
-    async def sink(chunk):print(chunk,end='',flush=True)
-    runtime=Runtime(profile,store,gateway,sink,variant=args.variant,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
+    def accounting():
+        total=budget.report()
+        rows=budget.db.execute("SELECT r.state,r.actual,r.amount FROM reservations r JOIN request_audit a ON a.id=r.id WHERE json_extract(a.value,'$.session_id')=?",(gateway.session_id,)).fetchall()
+        return {'session_requests':len(rows),'session_charged_or_ceiling_usd':str(sum((D(r[1]) for r in rows if r[0]=='settled'),D(0))),'session_reserved_usd':str(sum((D(r[2]) for r in rows if r[0]=='pending'),D(0))),'phase_total':total}
+    terminal=Terminal(not args.script and sys.stdin.isatty() and sys.stdout.isatty())
+    runtime=Runtime(profile,store,gateway,terminal.speak,variant=args.variant,expression_chunk_size=3000,on_error=lambda kind:print('\n[Chưa trả lời được: '+kind+'. Bạn có thể thử câu tiếp theo.]'))
     worker=asyncio.create_task(runtime.worker())
     async def heartbeats():
         while not runtime.closed:
@@ -58,7 +64,7 @@ async def run(args):
     lines=iter(Path(args.script).read_text(encoding='utf-8').splitlines()) if args.script else None
     try:
         while True:
-            try:line=next(lines) if lines is not None else await asyncio.to_thread(input,'\n> ')
+            try:line=next(lines) if lines is not None else await terminal.read()
             except (StopIteration,EOFError):break
             if not line.strip():continue
             try:
@@ -92,7 +98,8 @@ async def run(args):
                     elif command=='/autonomy':
                         runtime.profile=profile.model_copy(update={'autonomy':parts[1]=='on'})
                     elif command=='/tick':print('Idle event queued:',await runtime.heartbeat())
-                    elif command=='/cost':print(json.dumps({'ledger':budget.report(),'latest_usage':gateway.last_usage,'provider':args.provider}))
+                    elif command=='/cost':print(json.dumps({**accounting(),'latest_usage':gateway.last_usage,'provider':args.provider}))
+                    elif command=='/requests':print(json.dumps([json.loads(r[0]) for r in budget.db.execute('SELECT value FROM request_audit ORDER BY rowid DESC LIMIT 20')],indent=2))
                     elif command=='/reset':
                         await runtime.pause()
                         for (identity,) in store.db.execute('SELECT id FROM viewers').fetchall():await runtime.forget(identity)
@@ -109,7 +116,7 @@ async def run(args):
     finally:
         await runtime.close();worker.cancel();heartbeat.cancel()
         await asyncio.gather(worker,heartbeat,return_exceptions=True)
-        print('\nSession accounting:',json.dumps(budget.report()))
+        print('\nSession accounting:',json.dumps(accounting()))
         store.db.close();budget.db.close()
 
 def main(live=False):
@@ -125,7 +132,10 @@ def main(live=False):
     parser.add_argument('--context-target',type=int,help='Offline estimated-token selection target, e.g. 1500, 2500, 4000')
     parser.add_argument('--script')
     args=parser.parse_args()
-    try:asyncio.run(run(args))
+    try:
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            with patch_stdout():asyncio.run(run(args))
+        else:asyncio.run(run(args))
     except (ValueError,OSError,KeyboardInterrupt) as exc:print('Lab stopped:',type(exc).__name__,'; check local authorization and /help.');return 1
     return 0
 

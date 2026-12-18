@@ -2,6 +2,7 @@
 import asyncio
 import json
 import time
+from uuid import uuid4
 from src.budget import BudgetExceeded
 from src.cost_model import D, token_cost
 from src.providers import Event
@@ -22,13 +23,23 @@ class Gateway:
         self.last_usage={}
         self.last_metrics={}
         self.last_decision=None
+        self.request_id=None
+        self.session_id=uuid4().hex
+        self.budget.db.execute('CREATE TABLE IF NOT EXISTS request_audit(id TEXT PRIMARY KEY,value TEXT)')
         self.estimator=OfflineEstimator(getattr(provider,'kind','generic'))
 
-    async def reason(self,messages):
+    def annotate(self,**fields):
+        if self.request_id:
+            row=self.budget.db.execute('SELECT value FROM request_audit WHERE id=?',(self.request_id,)).fetchone()
+            value=json.loads(row[0]);value.update(fields)
+            self.budget.db.execute('UPDATE request_audit SET value=? WHERE id=?',(json.dumps(value),self.request_id))
+
+    async def reason(self,messages,metadata=None):
         async with self.active:
             reservation=None
             auth=self.authorization
             self.last_usage={};self.last_metrics={};self.last_decision=None
+            self.request_id=None
             if not self.provider.is_mock:
                 if auth.get('phase')=='0.5.1':validate_authorization(auth,self.model)
                 else:
@@ -44,6 +55,9 @@ class Gateway:
                 if sum(len(m['content'].encode())+64 for m in messages)+schema_bytes+512>auth['input_ceiling']: raise BudgetExceeded('Input bound exceeded')
                 reservation=self.budget.reserve('cognitive-phase051-total' if auth.get('phase')=='0.5.1' else 'cognitive-phase04-total',amount)
             text='';usage={};start=time.monotonic();first=None
+            self.request_id=reservation or uuid4().hex
+            audit={'session_id':self.session_id,'model':self.model,'provider':getattr(self.provider,'kind','mock' if self.provider.is_mock else 'fixture'),'mock':self.provider.is_mock,'started_at':time.time(),'trigger':'unspecified','purpose':'unspecified','retry_status':'no_retry','attempt':1,**(metadata or {}),'outcome':'dispatching'}
+            self.budget.db.execute('INSERT INTO request_audit VALUES(?,?)',(self.request_id,json.dumps(audit)))
             params={'maxOutputTokens':auth.get('output_ceiling',1024),'responseMimeType':'application/json','responseJsonSchema':Decision.model_json_schema()} if not self.provider.is_mock else {}
             if not self.provider.is_mock and auth.get('thinking_config'):params['thinkingConfig']=auth['thinking_config']
             try:
@@ -59,8 +73,14 @@ class Gateway:
                 self.last_usage=usage
                 self.last_metrics={'structured_transport_ttft_s':first,'reason_seconds':time.monotonic()-start,'status':'MOCK' if self.provider.is_mock else 'MEASURED','speech_ttft':'Measured by runtime after validation; not raw JSON TTFT'}
                 self.last_decision=Decision.model_validate_json(text)
+                self.annotate(outcome='decision_validated')
                 return self.last_decision
+            except BaseException as exc:
+                self.annotate(outcome='cancelled' if isinstance(exc,asyncio.CancelledError) else 'failed',failure_code=type(exc).__name__)
+                raise
             finally:
                 if reservation: self.budget.reconcile(reservation)
                 self.last_usage=usage
                 self.last_metrics.update(structured_transport_ttft_s=first,reason_seconds=time.monotonic()-start,estimated_reservation_usd=str(amount) if not self.provider.is_mock else '0',accounting=self.budget.report())
+                charge=self.budget.db.execute('SELECT actual,basis FROM reservations WHERE id=?',(self.request_id,)).fetchone()
+                self.annotate(usage=usage,transport_ttft_s=first,reason_seconds=time.monotonic()-start,reservation_usd=str(amount) if not self.provider.is_mock else '0',cost_usd=charge[0] if charge else '0',cost_basis=charge[1] if charge else 'mock')

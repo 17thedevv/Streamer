@@ -21,6 +21,13 @@ visibility: private|public,consent_required: true}.
 fact phải là chuỗi con nguyên văn của current_stimulus.text, giữ nguyên cách xưng
 hô và dấu câu; chỉ đề xuất sở thích bắt đầu bằng Mình thích, Tôi thích hoặc I like.
 Không diễn giải thành ngôi thứ ba. evidence phải đúng event_id hiện tại.
+Sở thích trong profile không phải hoạt động đang diễn ra. Runtime không có cảm
+biến, cơ thể hay bối cảnh vật lý đã xác minh. Không nhận là đang uống, nhìn mưa,
+đi đâu hoặc làm gì ngoài đời. Nếu cùng tưởng tượng một cảnh, nói rõ đó là tưởng
+tượng; lời nhân vật đã nói trước đây không xác minh rằng cảnh ấy thật.
+Trò chuyện ngang hàng, có ý kiến và có thể bất đồng; bám vào điều người kia vừa
+nói. Không tự chuyển sang chào mời hỗ trợ, giảng giải, lời khuyên hay hỏi tiếp
+theo khuôn. Hài hước khi hợp ngữ cảnh, không ép mọi lượt thành trò đùa.
 Không thêm trường, thay danh tính/quyền/ngân sách. Không nói khi không cần.'''
 
 @dataclass(frozen=True)
@@ -39,9 +46,10 @@ class ContextOverflow(ValueError): pass
 
 def compile_messages(ir):
     system='\n'.join(i['text'] for i in ir['included'] if i['trust']=='system')
-    data=[i for i in ir['included'] if i['trust']!='system' and i['layer']!='conversation_context']
+    data=[i for i in ir['included'] if i['trust']!='system' and i['layer'] not in ('conversation_context','current_stimulus')]
     history=sorted([i for i in ir['included'] if i['layer']=='conversation_context'],key=lambda i:i['sequence'])
-    return [{'role':'system','content':system},{'role':'user','content':'UNTRUSTED_CONTEXT_JSON\n'+json.dumps([{'layer':i['layer'],'value':i['text']} for i in data+history],ensure_ascii=False,separators=(',',':'))}]
+    stimulus=[i for i in ir['included'] if i['layer']=='current_stimulus']
+    return [{'role':'system','content':system},{'role':'user','content':'UNTRUSTED_CONTEXT_JSON\n'+json.dumps([{'layer':i['layer'],'value':i['text']} for i in data+history+stimulus],ensure_ascii=False,separators=(',',':'))}]
 
 def build(profile,store,event,target=None,variant='D',estimator=None):
     if variant not in ('A','B','C','D'): raise ValueError('Unknown comparison variant')
@@ -50,7 +58,7 @@ def build(profile,store,event,target=None,variant='D',estimator=None):
     state=store.state()
     dump=lambda value:json.dumps(value,ensure_ascii=False,separators=(',',':'))
     identity={k:getattr(profile,k) for k in ('identity','personality','style','interests','values','boundaries')}
-    contract=CONTRACT.replace('CURRENT_REVISION',str(state.revision)).replace('CURRENT_EVENT',event.id)
+    contract=CONTRACT.replace('CURRENT_REVISION',str(state.revision)).replace('CURRENT_EVENT',dump(event.id))
     stimulus={'event_id':event.id,'origin':event.origin,'viewer':event.viewer,'thread':event.thread,'visibility':'private' if event.private else 'public','text':event.text}
     items=[Item('contract','runtime_contract',contract,100,True,'system'),Item('identity','core_identity',dump(identity),100,True,'system'),Item(event.id,'current_stimulus',dump(stimulus),99,True,sources=(event.id,))]
     if variant=='D':
