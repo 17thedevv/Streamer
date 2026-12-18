@@ -1,0 +1,8 @@
+{
+  "status": "NOT RUN",
+  "real_transcripts": 0,
+  "human_ratings": 0,
+  "reason": "API key missing; no account credit proof",
+  "export_destination": "benchmarks/results/private/phase02/",
+  "privacy": "Do not commit raw live responses or unblinding maps. Human-review exports require redaction review."
+}

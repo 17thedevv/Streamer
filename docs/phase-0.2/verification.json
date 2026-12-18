@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-18",
+  "base_commit": "288d23e",
+  "status": "BLOCKED_LIVE_OFFLINE_PREPARATION_VERIFIED",
+  "tests": "55 passed",
+  "workspace_validation": "VERIFIED",
+  "key_present": false,
+  "local_env_exists": false,
+  "credit_eligibility": "UNVERIFIED",
+  "credit_expiration": "UNVERIFIED",
+  "account_rates": "UNVERIFIED",
+  "authorized_cap_vnd": 50000,
+  "actual_phase_api_consumption_vnd": 0,
+  "paid_requests": 0,
+  "real_model_results": "NOT RUN",
+  "human_ratings": 0,
+  "heldout_used": 0,
+  "subset_cases": 24
+}

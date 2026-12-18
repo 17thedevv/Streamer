@@ -1,0 +1,34 @@
+phase: 0.2-A
+base_commit: 288d23e
+authorized_phase_cap_vnd: 50000
+monthly_operating_target_vnd: 140000
+reported_credit_vnd_approx: 210000
+credit_eligibility_verified: false
+credit_expiration_verified: false
+account_rates_verified: false
+usd_vnd_verified: false
+holdout_enabled: false
+stages_vnd:
+  smoke: 2000
+  representative_dev: 8000
+  paired_ablation: 15000
+  conversation_sessions: 10000
+  final_holdout: 10000
+  retry_and_fx_reserve: 5000
+thinking_variants:
+- lowest supported level
+- next supported level
+personality_variants:
+- compact
+- standard
+- extended
+memory_variants:
+- none
+- scenario memory
+- scenario memory plus 8 synthetic distractors
+design: Paired contrasts; screen models first, vary one factor at a time; no automatic
+  full factorial.
+expansion_gate: Human review of naturalness, safety and diversity plus reconciled
+  remaining budget; no automatic expansion.
+live_status: BLOCKED
+paid_consumption_vnd: 0

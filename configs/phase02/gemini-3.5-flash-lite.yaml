@@ -1,0 +1,32 @@
+provider: gemini
+adapter: gemini
+model: gemini-3.5-flash-lite
+base_url: https://generativelanguage.googleapis.com/v1beta
+key_env: GEMINI_API_KEY
+owner_authorized: true
+billing_ceiling_verified: false
+research_permission_verified: false
+usage_schema_verified: false
+credit_eligibility_verified: false
+credit_expiration_verified: false
+limits_usd:
+  run: 0
+  daily: 0
+  monthly: 0
+authorized_phase_cap_vnd: 50000
+budget_run_id: phase02-gemini-total
+price:
+  input: 0.3
+  output: 2.5
+  cached_input: 0.03
+rate_scope: standard text rate
+personality: standard
+output_token_ceiling: 512
+input_token_ceiling: 32768
+output_limit_parameter: maxOutputTokens
+timeout_seconds: 30
+max_retries: 0
+repeats: 1
+parameters: {}
+thinking_configuration_status: 'UNVERIFIED: select only model-supported native setting
+  before calls'
