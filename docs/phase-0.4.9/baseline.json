@@ -1,0 +1,31 @@
+{
+  "baseline": "a1f014e",
+  "tests": "78 passed",
+  "working_tree": "clean",
+  "chronology_actual": [
+    "character-0",
+    "character-1",
+    "character-2",
+    "viewer-0",
+    "viewer-1",
+    "viewer-2"
+  ],
+  "chronology_expected": [
+    "viewer-0",
+    "character-0",
+    "viewer-1",
+    "character-1",
+    "viewer-2",
+    "character-2"
+  ],
+  "confirmed": [
+    "speaker grouping and older-first budget selection",
+    "UTF8 bytes used as token selection budget",
+    "no memory proposals in Decision",
+    "prompt describes proposal only as null",
+    "idle uses lab-autonomy instead of active participant",
+    "cross-viewer derived utterances have no dependency graph"
+  ],
+  "heldout_used": 0,
+  "paid_calls": 0
+}
