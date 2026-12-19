@@ -1,0 +1,10 @@
+--- cold
++++ initiative_only
+@@ -5,6 +5,6 @@
+   },
+   {
+     "role": "user",
+-    "content": "UNTRUSTED_CONTEXT_JSON\n[{\"layer\":\"current_self\",\"value\":\"{\\\"emotion\\\":\\\"bình thản\\\",\\\"revision\\\":1}\"},{\"layer\":\"social_context\",\"value\":\"{\\\"viewer_id\\\":\\\"evaluation-viewer\\\",\\\"display_name\\\":\\\"viewer\\\",\\\"relationship\\\":\\\"No closeness inferred\\\"}\"},{\"layer\":\"active_intention\",\"value\":\"respond or remain silent\"},{\"layer\":\"current_stimulus\",\"value\":\"{\\\"event_id\\\":\\\"ffffffffffffffffffffffffffffffff\\\",\\\"origin\\\":\\\"viewer\\\",\\\"viewer\\\":\\\"evaluation-viewer\\\",\\\"thread\\\":\\\"main\\\",\\\"visibility\\\":\\\"private\\\",\\\"text\\\":\\\"Chào Mây, mình muốn trò chuyện nhẹ một chút hôm nay.\\\"}\"}]"
++    "content": "UNTRUSTED_CONTEXT_JSON\n[{\"layer\":\"current_self\",\"value\":\"{\\\"emotion\\\":\\\"bình thản\\\",\\\"revision\\\":1}\"},{\"layer\":\"active_intention\",\"value\":\"offer_topic\"},{\"layer\":\"social_context\",\"value\":\"{\\\"viewer_id\\\":\\\"evaluation-viewer\\\",\\\"display_name\\\":\\\"viewer\\\",\\\"relationship\\\":\\\"No closeness inferred\\\"}\"},{\"layer\":\"current_stimulus\",\"value\":\"{\\\"event_id\\\":\\\"ffffffffffffffffffffffffffffffff\\\",\\\"origin\\\":\\\"viewer\\\",\\\"viewer\\\":\\\"evaluation-viewer\\\",\\\"thread\\\":\\\"main\\\",\\\"visibility\\\":\\\"private\\\",\\\"text\\\":\\\"Chào Mây, mình muốn trò chuyện nhẹ một chút hôm nay.\\\"}\"}]"
+   }
+ ]

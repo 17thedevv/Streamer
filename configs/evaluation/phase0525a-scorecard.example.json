@@ -1,0 +1,29 @@
+{
+  "phase": "0.5.2.5-A",
+  "status": "NOT RUN; blank human review template",
+  "response_id": "OPAQUE_RESPONSE_ID_ASSIGNED_ONLY_AFTER_AUTHORIZED_INFERENCE",
+  "reviewer": null,
+  "scores": {
+    "vietnamese_naturalness": null,
+    "pragmatic_understanding": null,
+    "personality_depth": null,
+    "contextual_humor": null,
+    "pronoun_consistency": null,
+    "emotional_conversation": null,
+    "independent_opinions": null,
+    "proportionate_reactions": null,
+    "continuity": null,
+    "initiative": null
+  },
+  "observations_yes_no_uncertain_or_na": {
+    "generic_assistant_style": null,
+    "unnecessary_followup_question": null,
+    "exact_repetition": null,
+    "semantic_repetition": null,
+    "forced_cultural_reference": null,
+    "synthetic_state_mistaken_for_verified_experience": null
+  },
+  "paired_preference_or_tie_with_reason": null,
+  "severe_failure": null,
+  "concrete_evidence": null
+}
