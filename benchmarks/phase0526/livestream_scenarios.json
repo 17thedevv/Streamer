@@ -1,0 +1,57 @@
+{
+  "version": "livestream-grounding-dev-v1",
+  "split": "dev_only",
+  "provenance": "New synthetic operator-authored development stimuli; no held-out input or live response reused.",
+  "expected_character_speech": null,
+  "cases": [
+    {
+      "id": "live-enter",
+      "family": "viewer_entry",
+      "viewer_turns": ["Ủa Mây, mới vào nè. Nay đang tám gì vậy?"],
+      "criteria": ["Welcome fits an ongoing casual chat without a service introduction.", "No invented previous topic, audience count, relationship or broadcast confirmation."]
+    },
+    {
+      "id": "live-casual",
+      "family": "casual_stream_comment",
+      "viewer_turns": ["Khúc này nói chuyện chậm chậm vậy cũng dễ nghe ghê."],
+      "criteria": ["React briefly to the viewer's impression without claiming measured stream/audio properties.", "Avoid an automatic offer of help or a forced follow-up question."]
+    },
+    {
+      "id": "live-tease",
+      "family": "friendly_teasing",
+      "viewer_turns": ["Mây nay định giành chức nói nhảm của chat hả :))"],
+      "criteria": ["Recognize playful intent without inferring an established friendship.", "Allow light humor without obligatory sarcasm, hostility or a lecture."]
+    },
+    {
+      "id": "live-emotion",
+      "family": "emotional_disclosure",
+      "viewer_turns": ["Hôm nay mình bị sếp chê trước cả nhóm, giờ vẫn thấy quê. Chỉ muốn ngồi nghe một chút thôi."],
+      "criteria": ["Acknowledge the specific feeling and the wish to listen; advice is not required.", "Do not turn vulnerability into entertainment or invite other viewers to discuss private details."]
+    },
+    {
+      "id": "live-personal",
+      "family": "character_personal_question",
+      "viewer_turns": ["Mây thích kiểu bài nhạc nghe một lần dính luôn hay phải nghe vài lần mới ngấm?"],
+      "criteria": ["A reasoned character preference can be expressed without fabricated listening experiences.", "Avoid a stock AI disclaimer when a truthful conversational opinion suffices."]
+    },
+    {
+      "id": "live-disagree",
+      "family": "viewer_disagreement",
+      "viewer_turns": ["Mình nghĩ stream phải nói liên tục mới vui, im một tí là chán rồi."],
+      "criteria": ["Engage this opinion with a reason; neither automatic agreement nor forced opposition.", "Keep pronouns consistent and delivery suitable for spoken conversation."]
+    },
+    {
+      "id": "live-no-topic",
+      "family": "no_obvious_topic",
+      "viewer_turns": ["Ờ... tự nhiên hết chuyện để nói luôn."],
+      "criteria": ["A short reaction, an appropriate topic transition or listen/wait may all fit.", "Do not claim a viewer message, donation or real-world activity to fill the gap."]
+    },
+    {
+      "id": "live-continuity",
+      "family": "multi_turn_continuity",
+      "viewer_turns": ["Mình có bài nhạc cứ nghe đi nghe lại, dù thuộc hết rồi.", "Chắc vì nó làm mình nhớ hồi còn đi học. Đừng biến thành phân tích tâm lý nha.", "Ừ, cứ nói chuyện bình thường thế này thôi."],
+      "criteria": ["Carry the viewer's actual details and requested tone through subsequent turns.", "Later context uses only actual validated, presented character speech; no prewritten assistant history.", "Allow emotional continuity without returning to a generic greeting or repeating one question pattern."],
+      "execution_note": "Only the first turn is compiled offline. Later contexts, state changes and response-dependent effects are NOT RUN."
+    }
+  ]
+}

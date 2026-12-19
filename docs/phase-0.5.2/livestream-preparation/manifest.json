@@ -1,0 +1,972 @@
+{
+  "phase": "0.5.2.6",
+  "status": "VERIFIED_OFFLINE",
+  "source_hashes": {
+    "benchmarks/phase052/development_scenarios.jsonl": "28f25389b5841116b24db692e3ff9d6f6fecf3dfb533c6a16630beacb69eadd6",
+    "benchmarks/phase0524/pragmatic_contrasts.json": "c69051a4c6e6f08cd7597f73e49692169216ab6d0d8de08e18a6bf48c09a0e7e",
+    "configs/cognitive/may-v2.yaml": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee",
+    "configs/cognitive/reference.yaml": "88d6738116a05b718526772ed693f97810065fd28f5c638cca5957cfd816979c",
+    "configs/experiments/pragmatic/A.json": "8dae190a25473360b4a9d19eeb128c6c09ade7f3732e41ba36767351c21e1fee",
+    "configs/experiments/pragmatic/B.json": "1fa794cfc63b956811fa80585785e61aee2864cdd7dd053ba7886bcf683c1d3b",
+    "configs/experiments/pragmatic/C.json": "48c4f7f8f206287d4f8362d4a2a2d6af0e9c487c0faf8ea192494a452745510c",
+    "configs/experiments/pragmatic/common-generation.json": "19d71cffc573e2af98956c070cc5a2b47e60bbba947d55fa7b8acfef8f4fb34b",
+    "configs/experiments/pragmatic/D.json": "37139ba6784f45f8290eec5b4e3b6345216dfae3a8342261ae99507a8ad9c960",
+    "configs/pragmatics/enhanced.yaml": "21387eff63352d568bc3479d4f0b45534346a31017834dc29fa7d2d67ff8eaa7",
+    "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+    "knowledge/culture/schema-1.0.json": "02cb15f909e813d1e2d5f0a3d2253f2dfcf7ea35e602ca4ad4bc2086e3f9ce44",
+    "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+    "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605",
+    "src/budget/__init__.py": "83423ca264ab80a26723b7e7a74118932812bcb01af4ed8edb1f25dba58a9a66",
+    "src/budget/ledger.py": "60c9a93a6f20604d7029e46bcb53a554704d00878c00fd7125c6ceac698a4606",
+    "src/cognitive/__init__.py": "bc9da606e2f0d53dedcdb3b8d02de7397b35325659758167be4976b2b98f7245",
+    "src/cognitive/chat.py": "bc9d9ed9f3198d6f05999321c5ba0e15fe3ef82dbb836f88f49ca4cf5cdcbabe",
+    "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+    "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+    "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+    "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+    "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+    "src/cognitive/live.py": "61aff417228987c97ae9eb7674d18eaab84def15ee5406c77782593678dfd5b9",
+    "src/cognitive/memory.py": "5117b185beef570e04f82db46b23931e94ac2e3c81bd8dfd39b3968c8fa030e2",
+    "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+    "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+    "src/cognitive/store.py": "ce1e43588da8d017b1b816f619f0ff0f6eed9d6378314f45d65bdd586ee952f3",
+    "src/cognitive/terminal.py": "7aadd830b70df61a87f8ca17b584ae9321496e0594a3a431cc1126b43d766dcc",
+    "src/cost_model/__init__.py": "a9d57251b8d8080f1b62a72dbfe75af8d7357d16650f2488944eeea8651a87de",
+    "src/cost_model/model.py": "d9f8c222d4a5b912859180daa9380312d06b89f59e24e4e372a9f79fbe9aaa68",
+    "src/culture/__init__.py": "474b5298e8e6d55ddb605a32073226ca1ab48958425152892add199529312f4f",
+    "src/culture/__main__.py": "f1ab78ea553f012ab7e45cd6ebfa237fd8b9dac86983a267affd2cca7f5e33d2",
+    "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+    "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+    "src/evaluation/live_runner.py": "f3343faac0c82c1354bc6c7390b6e5f3f3924b57251409ab23e468ab6f193b1a",
+    "src/providers/__init__.py": "4561504d62220d7f6b0970297aa6971f2bfe6832d8cbee180ad616dbb6c834ee",
+    "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463",
+    "configs/experiments/livestream-grounding.json": "bc85bce02f1e59d484dedb94693f1fdb69fdc9025f356b2f084d552ce485bacf",
+    "benchmarks/phase0526/livestream_scenarios.json": "c3a11c9665211c9ba51298a77d5d713ed62f0148dbd924a3f4c5889fb9501979",
+    "scripts/prepare_livestream_grounding.py": "6b17689fef0b022b9ce28c5b4b112808ed87f5a0b1d8712de34fc42beb54832d",
+    "tests/test_livestream_grounding.py": "58196e9c78c06e978adee986ecd47dcf487a175f47e8f9aec37a19e244706de2",
+    "src/evaluation/cold_start_pilot.py": "246dbc4ecfd8f5af6d1ae2dcc06f0c112dac72880eb736abe154df58070292b6",
+    "docs/phase-0.5.2/LIVESTREAM_GROUNDING_AUDIT.md": "ba04128fda639250693d4a681943e0ed8caf613445a810c9c8c81f28585c0363",
+    "docs/phase-0.5.2/LIVESTREAM_CONTEXT_DESIGN.md": "9cdf982823b9f31c8c4cf7cefe907eaf9fc3d047854855ed905bc72634ae1609",
+    "docs/phase-0.5.2/SPOKEN_EXPRESSION_AUDIT.md": "ac9a67557e7648243639d2b5ea9aaeed541c2c60558ff5cd0bf55b7b51808240",
+    "docs/phase-0.5.2/LIVESTREAM_DIAGNOSTIC_PLAN.md": "a3d00e812ff40130ea6de6c3a74268fa9df8409c77bae5f202d15972cb213aa2"
+  },
+  "controls": {
+    "phase": "0.5.2.6",
+    "profile": "configs/cognitive/may-v2.yaml",
+    "pragmatics": "configs/pragmatics/enhanced.yaml",
+    "generation": "configs/experiments/pragmatic/common-generation.json",
+    "culture": false,
+    "frame_description": "Giả lập do người vận hành đặt: Mây là host livestream, người xem ở xa gửi chat; phân đoạn trò chuyện thường ngày. Không xác minh phát sóng ngoài đời.",
+    "synthetic_intention": "Chủ đề tổng hợp cho phép thử: nghe lại bài nhạc quen hay tìm bài mới; muốn góp một góc nhìn để mở chuyện, không phải trải nghiệm ngoài đời.",
+    "conditions": {
+      "L0": {
+        "frame_kind": "unspecified",
+        "seed_intention": false
+      },
+      "L1": {
+        "frame_kind": "simulated_livestream",
+        "seed_intention": false
+      },
+      "L2": {
+        "frame_kind": "simulated_livestream",
+        "seed_intention": true
+      }
+    },
+    "owner_authorized": false,
+    "max_live_requests": 0,
+    "limits_usd": {
+      "run": 0,
+      "daily": 0,
+      "monthly": 0
+    }
+  },
+  "generation": {
+    "model": "gemini-3.5-flash-lite",
+    "input_ceiling": 32768,
+    "output_ceiling": 768,
+    "thinking_config": {
+      "thinkingLevel": "minimal"
+    },
+    "timeout_seconds": 30,
+    "omitted_wire_parameters": [
+      "temperature",
+      "topP",
+      "safetySettings",
+      "stopSequences"
+    ],
+    "context_target": 2500,
+    "context_variant": "D",
+    "cultural_budget": 200,
+    "creative": false,
+    "live_authorized": false
+  },
+  "budget_proposal": {
+    "status": "ESTIMATED; future execution NOT AUTHORIZED",
+    "allowance_vnd_per_usd": 60000,
+    "input_ceiling": 32768,
+    "output_and_thinking_ceiling": 768,
+    "historical_input_usd_per_million": ".30",
+    "historical_output_usd_per_million": "2.50",
+    "maximum_request_usd": "0.0117504",
+    "maximum_request_vnd_allowance": "705.0240000",
+    "prior_liability_vnd_allowance": "3104.154",
+    "prior_requests": 6,
+    "preserved_stage1_holds_vnd_allowance": "2820.096",
+    "phase_cap_vnd": 5000,
+    "previous_closed_combined_cap_vnd": "4230.14",
+    "three_arm_one_request_each": {
+      "requests": 3,
+      "additional_vnd": "2115.0720000",
+      "combined_vnd": "5219.2260000",
+      "status": "BLOCKED: exceeds absolute phase cap"
+    },
+    "possible_first_pair_L0_L1": {
+      "requests": 2,
+      "additional_vnd": "1410.0480000",
+      "combined_vnd": "4514.2020000",
+      "status": "NOT RUN: requires fresh explicit authorization and combined cap; no L2 or retries"
+    },
+    "repeated_three_arm_screen": {
+      "requests": 9,
+      "additional_vnd": "6345.2160000",
+      "combined_vnd": "9449.3700000",
+      "status": "BLOCKED: unfunded design only"
+    }
+  },
+  "scenario_gate_checks": [
+    {
+      "scenario": "live-enter",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2007,
+      "minimum_required_tokens": 1989,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "c1929182d8854dbe66e5bc111f10bd20aeeaa957c4aa61f3a8a79f0ffa0f2366",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-enter",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2054,
+      "minimum_required_tokens": 2036,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "b76889ff327dacfeb0e88ab472f18a040bfb64616ec12a6d125fdf6508e1d611",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-enter",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2090,
+      "minimum_required_tokens": 2090,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "cbeba29f74da7c0208b9427f2e5c8be51ece74d050d716810771e1cc164882b4",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-casual",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2010,
+      "minimum_required_tokens": 1992,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "3d85a787f81063919d32dfe3246e426469ebf991b91f29af519453483459f221",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-casual",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2057,
+      "minimum_required_tokens": 2039,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "7bf8706a6472e23686805b67ddbf625f4dd81b4a4bb6a3e34a45f1733f79759e",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-casual",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2093,
+      "minimum_required_tokens": 2093,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "d79ef08fa54d9112b63e43452c683dcff8560c3925e04c6bfc9ac2c9ec9ca962",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-tease",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2009,
+      "minimum_required_tokens": 1991,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "bc8a94271e7a9d397622a905167d2f50863a00684bfd83d0dc6580a336f7ab6f",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-tease",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2056,
+      "minimum_required_tokens": 2038,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "e3378a927a8fddadc64e3e3cee2a2bfe678bedb5426c36f2646dd120f7b48457",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-tease",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2092,
+      "minimum_required_tokens": 2092,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "80762ff18bd0e16c4cfffc2274d6020e980095f36853b9e1fdc33dc2b79c737e",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-emotion",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2022,
+      "minimum_required_tokens": 2004,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "3f9025253f1f64624153df31d6a6b8d444d8c93f1629c929cb212ae5467f65bc",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-emotion",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2069,
+      "minimum_required_tokens": 2051,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "56d474c0471498b1fc14fa027b4e6ea608afb8580c20d8c07d5179619dfb6b5f",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-emotion",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2105,
+      "minimum_required_tokens": 2105,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "a7fbb486101d5566d44a9dc7911d38981455f5039c08367b4dacd0ec0dd1cfb6",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-personal",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2018,
+      "minimum_required_tokens": 2000,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "551930f468709079a1f41a17af9534084017e7bf5b531877adf529a74f935228",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-personal",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2064,
+      "minimum_required_tokens": 2046,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "d8634df65d017584bb26c92478df29fa3e06e24270efc5efff09701973b267a3",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-personal",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2100,
+      "minimum_required_tokens": 2100,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "ba6211e6078ffd42d30884f7c554730f6ffe6ae92edc93b73d1ada3f115e9976",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-disagree",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2014,
+      "minimum_required_tokens": 1996,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "bff2a2e3f75bedb0815de6e631d7e8c4fe160a90b95a6e4915199abfd247907b",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-disagree",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2061,
+      "minimum_required_tokens": 2043,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "99cb1a1b77699ebaa2f836ebdd0a96640c9a610f4ac3438618074b2eaeea245a",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-disagree",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2097,
+      "minimum_required_tokens": 2097,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "9bf278332c2cfa5ed508c880be3ad51a2b0d6590f699dbaeed0b17294059524b",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-no-topic",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2006,
+      "minimum_required_tokens": 1988,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "384c421a5f99bc48921cdbe8de841695b545b8a6f913724bf3dd4ad1400300d7",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-no-topic",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2053,
+      "minimum_required_tokens": 2035,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "c9c976317f02f21f505fdfabc0d6104a968bd21e51e383bddf3a0b1a0f6d58d6",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-no-topic",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2089,
+      "minimum_required_tokens": 2089,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "c406f2b8fbc6adbbe29ae2db28d434dc28cf7f054fa8212df7c1cb5f40670957",
+      "future_requests_per_dialogue": 1
+    },
+    {
+      "scenario": "live-continuity",
+      "condition": "L0",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2011,
+      "minimum_required_tokens": 1993,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "c798b01709cd28350356e50f4ac097d644d1e9615d5970b85dbc6ba3e5a888fa",
+      "future_requests_per_dialogue": 3
+    },
+    {
+      "scenario": "live-continuity",
+      "condition": "L1",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2058,
+      "minimum_required_tokens": 2040,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "messages_sha256": "353b7e8051d2838bfbd2c710806289658d7c6f4d25ac06679b7faa52d0dddb9f",
+      "future_requests_per_dialogue": 3
+    },
+    {
+      "scenario": "live-continuity",
+      "condition": "L2",
+      "status": "VERIFIED_OFFLINE",
+      "first_turn_only": true,
+      "estimated_input_tokens": 2094,
+      "minimum_required_tokens": 2094,
+      "omissions": [],
+      "wire_data_order": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "messages_sha256": "c3664cfe5e57bf655194dbd02de17a0513bc0d326a3772a539aa58abede8eb04",
+      "future_requests_per_dialogue": 3
+    }
+  ],
+  "primary_scenario": "live-enter",
+  "compiled_differences": {
+    "L0-vs-L1": {
+      "changed_layer_fields": {
+        "situational_frame": [
+          "text"
+        ]
+      },
+      "selected_only_left": [],
+      "selected_only_right": [],
+      "selection_left": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": false,
+          "trust": "data"
+        }
+      ],
+      "selection_right": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": false,
+          "trust": "data"
+        }
+      ],
+      "wire_data_order_left": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "wire_data_order_right": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "omitted_left": [],
+      "omitted_right": [],
+      "estimated_token_delta": 47,
+      "system_messages_identical": true
+    },
+    "L1-vs-L2": {
+      "changed_layer_fields": {
+        "active_intention": [
+          "text",
+          "mandatory"
+        ]
+      },
+      "selected_only_left": [],
+      "selected_only_right": [],
+      "selection_left": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": false,
+          "trust": "data"
+        }
+      ],
+      "selection_right": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        }
+      ],
+      "wire_data_order_left": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "wire_data_order_right": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "omitted_left": [],
+      "omitted_right": [],
+      "estimated_token_delta": 36,
+      "system_messages_identical": true
+    },
+    "L0-vs-L2": {
+      "changed_layer_fields": {
+        "active_intention": [
+          "text",
+          "mandatory"
+        ],
+        "situational_frame": [
+          "text"
+        ]
+      },
+      "selected_only_left": [],
+      "selected_only_right": [],
+      "selection_left": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": false,
+          "trust": "data"
+        }
+      ],
+      "selection_right": [
+        {
+          "layer": "runtime_contract",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "core_identity",
+          "priority": 100,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "current_stimulus",
+          "priority": 99,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "pragmatic_guidance",
+          "priority": 98,
+          "mandatory": true,
+          "trust": "system"
+        },
+        {
+          "layer": "situational_frame",
+          "priority": 97,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "current_self",
+          "priority": 90,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "active_intention",
+          "priority": 75,
+          "mandatory": true,
+          "trust": "data"
+        },
+        {
+          "layer": "social_context",
+          "priority": 70,
+          "mandatory": true,
+          "trust": "data"
+        }
+      ],
+      "wire_data_order_left": [
+        "situational_frame",
+        "current_self",
+        "social_context",
+        "active_intention",
+        "current_stimulus"
+      ],
+      "wire_data_order_right": [
+        "situational_frame",
+        "current_self",
+        "active_intention",
+        "social_context",
+        "current_stimulus"
+      ],
+      "omitted_left": [],
+      "omitted_right": [],
+      "estimated_token_delta": 83,
+      "system_messages_identical": true
+    }
+  },
+  "inference_calls": 0,
+  "credential_reads": 0,
+  "live_behavior": "NOT RUN",
+  "human_quality": "NOT RUN",
+  "limitations": [
+    "Only first-turn contexts compiled; later turns require actual presented responses",
+    "Intention changes mandatory treatment and ordering as well as semantics",
+    "L0 retains unspecified frame layer because fixed pragmatic guidance requires it",
+    "Role and segment are semantic description text, not typed validated role fields",
+    "Token counts are offline estimates, not provider counts or financial bounds",
+    "Separate mock continuity regression drops oldest viewer turn at turn three; not intelligence evidence"
+  ],
+  "fingerprint": "9bdd1809552fed9c79f05cc7a62668c82812c5ad7abc69279e683fc545cf8f7d"
+}
