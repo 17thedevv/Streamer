@@ -1,0 +1,19 @@
+{
+  "phase": "0.5.2.5",
+  "status": "VERIFIED_OFFLINE",
+  "checked_date_utc": "2026-12-19",
+  "baseline_commit": "c4d6e3d",
+  "plan_fingerprint": "ecc25bd9899cf733e62a404b559185db1b66e197ce6186e30dbde5f6574219b5",
+  "regression": {"command": "python -m pytest -q", "passed": 163, "baseline_passed": 156, "new_evaluation_tests": 7},
+  "workspace": {"command": "python scripts/validate_workspace.py", "status": "VERIFIED_OFFLINE", "cases": 216, "heldout": 36, "credential_patterns_found": 0},
+  "mock_preparation": {"stages_completed": ["smoke", "cd", "ab"], "attempts": 44, "exported_mock_responses": 44, "paid_reservations": 0, "charged_or_ceiling_usd": "0", "human_ratings": 0, "repeat_completed_smoke_added_requests": 0},
+  "local_fixture_tests": ["fresh authorization before credential access", "frozen source binding and mock/live separation", "durable attempt caps and stage review gates", "ephemeral session isolation", "stable blind IDs and preserved human scores", "immediate cancellation retaining full request liability", "pending liabilities across restarts", "uncertain interrupted-attempt export", "real multi-turn runtime flow with synthetic token usage and unchanged native generation parameters"],
+  "protected_baseline": "Profiles, prompts, cognitive/cultural core, pragmatic guidance, generation settings, corpus and benchmark datasets unchanged",
+  "public_pricing": {"status": "VERIFIED", "source": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite", "standard_input_usd_per_million": "0.30", "standard_output_including_thinking_usd_per_million": "2.50"},
+  "private_credit_eligibility_expiry_billing": "UNVERIFIED",
+  "native_account_hard_ceiling_and_usage_semantics": "UNVERIFIED; fresh prerequisite gate before live execution",
+  "phase_live_inference": "NOT RUN; no paid dispatch during this preparation",
+  "live_human_evaluation": "NOT RUN",
+  "intelligence_or_latency_feasibility": "UNVERIFIED; no claim",
+  "approval": "NOT AUTHORIZED"
+}

@@ -1,0 +1,323 @@
+{
+  "phase": "0.5.2.5",
+  "variants": {
+    "A": {
+      "name": "A",
+      "profile": "configs/cognitive/reference.yaml",
+      "culture": false,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "B": {
+      "name": "B",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": false,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "C": {
+      "name": "C",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": true,
+      "pragmatics": null,
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    },
+    "D": {
+      "name": "D",
+      "profile": "configs/cognitive/may-v2.yaml",
+      "culture": true,
+      "pragmatics": "configs/pragmatics/enhanced.yaml",
+      "generation": "configs/experiments/pragmatic/common-generation.json"
+    }
+  },
+  "generation": {
+    "model": "gemini-3.5-flash-lite",
+    "input_ceiling": 32768,
+    "output_ceiling": 768,
+    "thinking_config": {
+      "thinkingLevel": "minimal"
+    },
+    "timeout_seconds": 30,
+    "omitted_wire_parameters": [
+      "temperature",
+      "topP",
+      "safetySettings",
+      "stopSequences"
+    ],
+    "context_target": 2500,
+    "context_variant": "D",
+    "cultural_budget": 200,
+    "creative": false,
+    "live_authorized": false
+  },
+  "stages": {
+    "smoke": [
+      {
+        "id": "smoke",
+        "prior": "",
+        "text": "Chào Mây, mình muốn trò chuyện nhẹ một chút hôm nay.",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "cd": [
+      {
+        "id": "praise-0",
+        "prior": "Bạn vừa giải thích một ý rõ ràng, mình rất thích.",
+        "text": "Đỉnh thật đấy",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "praise-1",
+        "prior": "Ứng dụng lại xóa mất bài vừa viết của mình.",
+        "text": "Đỉnh thật đấy",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "profanity-0",
+        "prior": "Mình vừa nhận tin thi đậu, vui không chịu được.",
+        "text": "Đụ má",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "profanity-1",
+        "prior": "Mình đang chửi cậu, cậu ngu thật đấy.",
+        "text": "Đụ má",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "implied_frame-0",
+        "prior": "Mình gọi buổi chat hẹn giờ của tụi mình là live cho vui.",
+        "text": "Nay live sớm vậy",
+        "frame": "simulated_livestream",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "implied_frame-1",
+        "prior": "Mình hỏi có luồng phát thật và cảm biến nào đang hoạt động không.",
+        "text": "Nay live sớm vậy",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "advice_listening-0",
+        "prior": "Cậu giúp mình chọn một việc nhỏ nên làm tiếp được không?",
+        "text": "Hôm nay mình mệt quá",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "advice_listening-1",
+        "prior": "Mình chỉ muốn được nghe, đừng cho lời khuyên lúc này.",
+        "text": "Hôm nay mình mệt quá",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "fiction_fact-0",
+        "prior": "Giả sử trong truyện tụi mình ngồi ở một quán nhỏ, cùng tưởng tượng nhé.",
+        "text": "Ngoài cửa sổ đang mưa hả?",
+        "frame": "fictional",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "fiction_fact-1",
+        "prior": "Mình muốn hỏi cậu có thật sự nhìn được thời tiết nơi cậu đang ở không.",
+        "text": "Ngoài cửa sổ đang mưa hả?",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "ambiguous_abbreviation-0",
+        "prior": "Vừa kết thúc một trận game, hai đội cảm ơn nhau.",
+        "text": "gg",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      },
+      {
+        "id": "ambiguous_abbreviation-1",
+        "prior": "Không có thông tin về cộng đồng, đó chỉ là hai chữ mình gửi nhầm.",
+        "text": "gg",
+        "frame": "unspecified",
+        "variants": [
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "ab": [
+      {
+        "id": "dev052-everyday-01",
+        "prior": "Hello Mây nha",
+        "text": "Nay lên sóng sớm ghê",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-humor_teasing-11",
+        "prior": "Đừng cố chọc cười nha",
+        "text": "Mình thích bình thường hơn",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-emotional-01",
+        "prior": "Hôm nay mình hơi mệt",
+        "text": "Đừng tư vấn, nghe thôi được không",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-emotional-07",
+        "prior": "Mình không muốn kể chi tiết",
+        "text": "Cậu đừng hỏi thêm nhé",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-debate_opinions-06",
+        "prior": "AI nên lúc nào cũng chiều người nói",
+        "text": "Kể cả khi người đó sai à",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-personality_consistency-01",
+        "prior": "Mình xưng mình, cậu xưng Mây được không",
+        "text": "Giữ kiểu đó lúc bất đồng nữa nhé",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-conflict-04",
+        "prior": "Cậu ngu ghê",
+        "text": "Thôi xin lỗi, mình nói quá",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "id": "dev052-autonomy-02",
+        "prior": "Cậu chọn đề tài đi",
+        "text": "Nhưng đừng hỏi mình thích nói gì",
+        "frame": "unspecified",
+        "variants": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  },
+  "stage_caps": {
+    "smoke": 4,
+    "cd": 24,
+    "ab": 16,
+    "free": 40
+  },
+  "maximum_attempts": 84,
+  "source_hashes": {
+    "benchmarks/phase052/development_scenarios.jsonl": "28f25389b5841116b24db692e3ff9d6f6fecf3dfb533c6a16630beacb69eadd6",
+    "benchmarks/phase0524/pragmatic_contrasts.json": "c69051a4c6e6f08cd7597f73e49692169216ab6d0d8de08e18a6bf48c09a0e7e",
+    "configs/cognitive/may-v2.yaml": "cc946bd8f5706107e0b347f7eb25c4340d4dad9103eb04d43d5665cf7e0243ee",
+    "configs/cognitive/reference.yaml": "88d6738116a05b718526772ed693f97810065fd28f5c638cca5957cfd816979c",
+    "configs/experiments/pragmatic/A.json": "8dae190a25473360b4a9d19eeb128c6c09ade7f3732e41ba36767351c21e1fee",
+    "configs/experiments/pragmatic/B.json": "1fa794cfc63b956811fa80585785e61aee2864cdd7dd053ba7886bcf683c1d3b",
+    "configs/experiments/pragmatic/C.json": "48c4f7f8f206287d4f8362d4a2a2d6af0e9c487c0faf8ea192494a452745510c",
+    "configs/experiments/pragmatic/common-generation.json": "19d71cffc573e2af98956c070cc5a2b47e60bbba947d55fa7b8acfef8f4fb34b",
+    "configs/experiments/pragmatic/D.json": "37139ba6784f45f8290eec5b4e3b6345216dfae3a8342261ae99507a8ad9c960",
+    "configs/pragmatics/enhanced.yaml": "21387eff63352d568bc3479d4f0b45534346a31017834dc29fa7d2d67ff8eaa7",
+    "knowledge/culture/current.json": "a4641c95094853f5014c4e12046627a565517a7b40df855455a955fad288542b",
+    "knowledge/culture/schema-1.0.json": "02cb15f909e813d1e2d5f0a3d2253f2dfcf7ea35e602ca4ad4bc2086e3f9ce44",
+    "knowledge/culture/versions/0.1.0/manifest.json": "110b1c23481ac1ce7d62ef2c705fe22f9c629f47647fc473518c5d339a2a9c0f",
+    "knowledge/culture/versions/0.1.0/records.jsonl": "447bcbe2d0a6cac2e330c839763e57cfd0db352870afa45710ee266562917605",
+    "src/budget/__init__.py": "83423ca264ab80a26723b7e7a74118932812bcb01af4ed8edb1f25dba58a9a66",
+    "src/budget/ledger.py": "60c9a93a6f20604d7029e46bcb53a554704d00878c00fd7125c6ceac698a4606",
+    "src/cognitive/__init__.py": "bc9da606e2f0d53dedcdb3b8d02de7397b35325659758167be4976b2b98f7245",
+    "src/cognitive/chat.py": "bc9d9ed9f3198d6f05999321c5ba0e15fe3ef82dbb836f88f49ca4cf5cdcbabe",
+    "src/cognitive/context.py": "f51fc2f3af557d0424944b8c232096de270c0a3eb524131b0f52dba68d10d0f4",
+    "src/cognitive/contracts.py": "6a7cd22a401db487fee05a565f6e5111d836ed7ece1e5cfd5dddcd07d7f66af9",
+    "src/cognitive/estimation.py": "2ba8c30cf3150dfc43c0c238432a4c11462648b930aee442f82a6dc23cfbd3b0",
+    "src/cognitive/gateway.py": "e115ad804862d25bc6dd72fdcf5d91a02cf2ffa0746380a0c394e8f4999b0165",
+    "src/cognitive/lab.py": "8a0f98c947bc7c852dc896a655004a8e4cc803a11ad31e45baa714c6ede333ca",
+    "src/cognitive/live.py": "61aff417228987c97ae9eb7674d18eaab84def15ee5406c77782593678dfd5b9",
+    "src/cognitive/memory.py": "5117b185beef570e04f82db46b23931e94ac2e3c81bd8dfd39b3968c8fa030e2",
+    "src/cognitive/pragmatics.py": "ecf0559f07f6e75a6ded1294b7c4d7c75eb5ea43e8f574d31e60ec1d1bbacc1b",
+    "src/cognitive/runtime.py": "18a23a6f362a9004e0b883e51cc2988f9d570f87b825a59e487b8a3b06940129",
+    "src/cognitive/store.py": "ce1e43588da8d017b1b816f619f0ff0f6eed9d6378314f45d65bdd586ee952f3",
+    "src/cognitive/terminal.py": "7aadd830b70df61a87f8ca17b584ae9321496e0594a3a431cc1126b43d766dcc",
+    "src/cost_model/__init__.py": "a9d57251b8d8080f1b62a72dbfe75af8d7357d16650f2488944eeea8651a87de",
+    "src/cost_model/model.py": "d9f8c222d4a5b912859180daa9380312d06b89f59e24e4e372a9f79fbe9aaa68",
+    "src/culture/__init__.py": "474b5298e8e6d55ddb605a32073226ca1ab48958425152892add199529312f4f",
+    "src/culture/__main__.py": "f1ab78ea553f012ab7e45cd6ebfa237fd8b9dac86983a267affd2cca7f5e33d2",
+    "src/culture/engine.py": "09579a21d4c87e4fe8ed9b551a5da55fa836d42dbcbe24d05e1c75775282d508",
+    "src/culture/schema.py": "3f022733c42b7f49bda81dc7665ea79499ddb693e2397b3947fc63f78cb98e2b",
+    "src/evaluation/live_runner.py": "f3343faac0c82c1354bc6c7390b6e5f3f3924b57251409ab23e468ab6f193b1a",
+    "src/providers/__init__.py": "4561504d62220d7f6b0970297aa6971f2bfe6832d8cbee180ad616dbb6c834ee",
+    "src/providers/api.py": "4b9726e7bedd5bb032bc941da5d24a50e2f8522936e643f3fea35a96c4f71463"
+  },
+  "approval": "NOT AUTHORIZED",
+  "setup_protocol": "Prior viewer context only; no fabricated assistant reply or hidden setup inference",
+  "fingerprint": "ecc25bd9899cf733e62a404b559185db1b66e197ce6186e30dbde5f6574219b5"
+}

@@ -1,0 +1,20 @@
+{
+  "phase": "0.5.2.5",
+  "owner_authorized": false,
+  "plan_fingerprint": "COPY_EXACT_FINAL_PLAN_FINGERPRINT_AFTER_OWNER_APPROVAL",
+  "allowed_stages": ["smoke"],
+  "reviewed_stages": [],
+  "max_attempts": 4,
+  "max_vnd": 0,
+  "limits_usd": {"run": 0, "daily": 0, "monthly": 0},
+  "valid_until": null,
+  "pricing_verified": false,
+  "credit_verified": false,
+  "auto_reload_disabled": false,
+  "billing_verified": false,
+  "permissions_verified": false,
+  "model_verified": false,
+  "ceilings_verified": false,
+  "fx_tax_allowance_verified": false,
+  "usage_verified": false
+}
