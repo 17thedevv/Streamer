@@ -1,0 +1,15 @@
+# Cold-start pilot execution controls
+
+Owner authorization: at most two inference requests, no retries; additional liability at most 1,410.05 VND, combined liability including prior holds at most 4,230.14 VND, absolute phase limit 5,000 VND. This note documents execution plumbing, not a change to the frozen diagnostic design.
+
+`src/evaluation/cold_start_pilot.py` wraps existing Store, Runtime, Gateway, HTTPProvider and Budget. Both actual in-memory sessions are initialized and compiled before either dispatch; runtime messages must match the verified offline contexts exactly again at Gateway entry. The actual model/parameters are checked at transport entry. All frozen profiles, contracts, compiler, cultural data and generation settings remain unchanged.
+
+The independent experiment table has two unique condition slots. It does not overwrite the original evaluation plan binding or original attempt records. It refuses automatic reruns, retry, model fallback, additional conditions, heartbeat inference and speech-only generation. Both execution order and anonymous review order are randomized. Scores remain blank; the private unblinding map is withheld pending review.
+
+The supplied combined cap is 0.004 VND below six complete 705.024 VND reservations. The wrapper therefore applies the **strict supplied figure**, not a rounded-up approximation. All run/day/month limits share the old ledger and lifetime run scope, with the tightest USD cap rounded down. If the first request's input usage cannot be verified, it retains its whole reservation and a second whole reservation cannot fit: execution stops rather than exceeding the cap.
+
+For a completed successful request, the existing gateway initially settles at the full ceiling. Only that **new request** may then be conservatively reconciled to reported final input at the uncached input rate **plus all 768 output/thinking tokens**, irrespective of how short the answer was or whether thinking was reported. This releases only provably unused input headroom; uncertainty in output is retained. Old four-request holds are never altered. Usage-based estimates and liability bounds must not be called final account receipts.
+
+Private artifacts under artifacts/private/phase0525/cold-start-pilot retain actual compiled messages, state, layer priority/mandatory status and wire ordering, exact request-format parameters, complete validated/presented character speech, per-request audit/usage/latency/cost bounds, and the anonymous review packet. They are never committed. Intention seeding changes meaning **and** mandatory/order treatment; stored topic is changed as in the prepared seed but remains unprojected. This is not a perfectly isolated semantic intervention.
+
+Before dispatch require a fresh fingerprint-bound private approval, retained billing/credit/ceiling evidence and unchanged key/model eligibility. The active approval is closed after success or partial failure. After two requests, only accounting/export/reporting is performed; no Stage 2 or other inference follows. These controls are covered by local transport fixtures before live execution; fixtures provide software evidence only.
