@@ -1,6 +1,6 @@
 # Bounded owner Gemini session
 
-**BLOCKED** pending fresh owner authorization. The proposal is for one interactive conversation from the repository root on `gemini-3.5-flash-lite` with the existing Nguyệt profile and generation settings. Use two fictional viewer IDs and a fresh private conversation database. Limit the session to 30 minutes after approval, with a timezone-aware expiry agreed at activation.
+The owner session on 2026-12-21 used all six authorized attempts. Further live execution is **BLOCKED** pending fresh owner authorization. The historical proposal below used `gemini-3.5-flash-lite` with the existing Nguyệt profile and generation settings. For viewer-routing checks, use two fictional viewer IDs and a fresh private conversation database. Verify current headroom and agree on a timezone-aware expiry before activation. [Owner session results](MVP_ACCEPTANCE.md)
 
 ## Preflight verified on 2026-12-21
 
@@ -26,8 +26,10 @@
 ## Activate only after owner approval
 
 1. Confirm the exact scope, caps and expiry above. Recheck the same paid project, available prepaid credit, auto-reload off, model listing and current ledger headroom. Keep other live runners idle during the session.
-2. Use `artifacts/private/phase12/acceptance-proposal.json` if prepared locally, or create a private copy of the [disabled example](../../configs/cognitive/nguyet-live-authorization.example.json). Save the enabled file as `artifacts/private/phase12/nguyet-mvp-approval.json`. Use a new approval ID, record the owner's authorization and verified prerequisite flags, set `valid_until` with timezone, `max_requests` to `6`, the exact caps from the table and the input/output rates to `0.30` and `2.50`. Open a fresh directory per conversation. Keep the key in the configured environment or ignored `.env`.
+2. Create a private copy of the [disabled example](../../configs/cognitive/nguyet-live-authorization.example.json). Use a fresh approval filename and ID, record the owner's authorization and verified prerequisite flags, and set `valid_until` with timezone. Enter the newly authorized attempt count and caps and the verified current input and output rates. Open a fresh directory per conversation. Keep the key in the configured environment or ignored `.env`.
 3. Copy the [session evaluation template](SESSION_EVALUATION_TEMPLATE.md) into the ignored session directory before launch. Use an interactive terminal with both stdin and stdout attached. Keep it visible to the owner only.
+
+The completed owner session used this command. For a new run, substitute its approved file and private conversation directory.
 
 ```powershell
 python -m src.cognitive.nguyet --provider gemini `

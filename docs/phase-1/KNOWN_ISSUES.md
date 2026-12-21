@@ -15,7 +15,7 @@
 - **VERIFIED** — The terminal displays a complete validated response at once. `/interrupt` targets the active response, and queued turns remain eligible until exit. Cancellation after dispatch can incur charges. A fast response may finish before the command arrives.
 - **VERIFIED** — The terminal simulates private viewers on one operator console. The prompt partitions dialogue, social context and memory by viewer. The character's bounded emotion, intention and revision remain shared. Review whether cross-viewer carryover feels appropriate during owner testing.
 - **VERIFIED** — The SQLite conversation store is designed for one launcher per directory. On reopening, incomplete utterances are marked interrupted and only acknowledged text enters the conversation history. Each persistent session file holds private dialogue. The paid ledger is shared even when conversation storage is ephemeral.
-- **VERIFIED** — Context estimates and the request-size guard operate offline. The launcher reserves at standard price and keeps conservative ceilings even when the provider reports lower usage. Token accounting assumptions and exact invoiced debit remain **UNVERIFIED** for this launcher until the live session and provider review.
+- **VERIFIED** — Context estimates and the request-size guard operate offline. The launcher kept the full reservation for all six live turns despite lower reported token usage. The provider omitted thinking and cache counts, and the posted debit remains **UNVERIFIED**. [Live cost comparison](MVP_ACCEPTANCE.md#live-usage-latency-and-cost)
 
 ## Conversational quality hypotheses
 
@@ -24,6 +24,6 @@
 | Does Nguyệt sound like an informal Vietnamese livestream host? | Verbatim speech, address terms, any unnecessary service phrasing or repetitive questions, and the owner's reaction. | **UNVERIFIED** in this launcher |
 | Does she return to a viewer's topic naturally after a switch? | Selected history and omissions, which detail the response used and any wrong attribution. Check software routing separately from the model's interpretation. | **UNVERIFIED** in this launcher |
 | Is silence, tone or initiative appropriate for each turn? | Stimulus, decision, visible delivery and owner preference. Capture the strongest example before proposing prompt or decoding changes. | **UNVERIFIED** in this launcher |
-| Does response timing support an easy terminal exchange? | Each transport first chunk, first acknowledged speech and completion time, including empty or cancelled turns. | **NOT RUN** for Gemini MVP |
+| Does response timing support an easy terminal exchange? | Compare observed transport and presentation times with the owner's experience, including empty or cancelled turns if observed. | **VERIFIED** latency for six completed live replies. Owner timing judgement is **UNVERIFIED**. |
 
 The owner previously found thread continuity acceptable in a dedicated three-turn pilot and identified response quality as future work. Mock replies provide software evidence. [Prior continuity and single-turn pilots](../phase-0.5.2/NGUYET_CONTINUITY.md)
