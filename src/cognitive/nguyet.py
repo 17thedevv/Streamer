@@ -3,6 +3,7 @@ import argparse
 import asyncio
 from collections import OrderedDict
 from contextlib import ExitStack
+import json
 from pathlib import Path
 import re
 import sys
@@ -28,21 +29,52 @@ GUIDANCE = ROOT / 'configs/pragmatics/enhanced.yaml'
 DEFAULT_DIRECTORY = ROOT / 'artifacts/private/cognitive/nguyet'
 VIEWER_ID = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,39}')
 HELP = ('/viewer ID đổi người xem · /say ID tin nhắn gửi hộ người xem\n'
-        '/status xem context · /cost xem ngân sách · /interrupt ngắt phản hồi · /exit thoát')
+        '/status xem lượt hiện tại · /context xem mục đã chọn · /cost xem ngân sách\n'
+        '/interrupt ngắt phản hồi · /exit thoát')
 
 
 class NguyetRuntime(Runtime):
-    """Use the last response in this viewer's conversation for repeat suppression."""
+    """Process Nguyệt's terminal inputs in arrival order with per-viewer repeat suppression."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.presented_by_viewer = OrderedDict()
+        self.context_viewer = None
+
+    async def submit(self, event):
+        if self.closed:
+            raise RuntimeError('Runtime closed')
+        if self.queue.full():
+            return False
+        # Unprocessed terminal input stays in the queue, out of other turns' history.
+        self.queue.put_nowait(event)
+        return True
 
     async def cycle(self, event):
+        self.gateway.request_id = None
+        self.gateway.last_usage = {}
+        self.gateway.last_metrics = {}
+        inserted, event = self.store.observe(event)
+        if not inserted:
+            return
         self.last_text = self.presented_by_viewer.pop(event.viewer, '')
+        self.last_context = None
+        self.context_viewer = event.viewer
+        before = self.store.state()
         try:
             await super().cycle(event)
         finally:
+            context = self.last_context or {}
+            after = self.store.state()
+            self.store.trace(event.viewer, {
+                'event': event.id, 'outcome': 'nguyet_turn', 'request_id': self.gateway.request_id,
+                'estimated_input_tokens': context.get('used'),
+                'context_included': [
+                    {'id': item['id'], 'layer': item['layer']} for item in context.get('included', [])
+                ],
+                'context_omitted': context.get('omitted', []),
+                'state_before': before.model_dump(), 'state_after': after.model_dump(),
+            })
             if self.last_text:
                 self.presented_by_viewer[event.viewer] = self.last_text
             if len(self.presented_by_viewer) > 80:
@@ -145,9 +177,24 @@ async def chat(profile, guidance, frame, store, gateway, lines):
                     continue
                 elif text == '/status':
                     context = runtime.last_context or {}
-                    print(f'Context ước tính {context.get("used", 0)}/{profile.context_target} token. '
-                          f'Số mục bị lược {len(context.get("omitted", []))}. '
-                          f'Người xem hiện tại: {selected_viewer}.', flush=True)
+                    active = runtime.active_event.viewer if runtime.active_event else '—'
+                    print(f'Người xem hiện tại: {selected_viewer}. Đang trả lời: {active}. '
+                          f'Hàng đợi: {runtime.queue.qsize()}.', flush=True)
+                    if context:
+                        print(f'Context [{runtime.context_viewer}] ước tính {context["used"]}/{profile.context_target} token. '
+                              f'Số mục bị lược {len(context["omitted"])}.', flush=True)
+                    continue
+                elif text == '/context':
+                    if runtime.last_context is None:
+                        print('Chưa có context đã biên soạn.', flush=True)
+                        continue
+                    context = runtime.last_context
+                    print(json.dumps({
+                        'viewer': runtime.context_viewer,
+                        'estimated_input_tokens': context['used'],
+                        'included': [{'id': item['id'], 'layer': item['layer']} for item in context['included']],
+                        'omitted': context['omitted'],
+                    }, ensure_ascii=False, indent=2), flush=True)
                     continue
                 elif text == '/cost':
                     report = gateway.budget.report()
@@ -157,12 +204,24 @@ async def chat(profile, guidance, frame, store, gateway, lines):
                           f'{suffix}', flush=True)
                     continue
                 elif text == '/interrupt':
-                    await runtime.stop_active()
+                    active = runtime.active_event
+                    if active and runtime.inference and not runtime.inference.done():
+                        await runtime.stop_active()
+                        print(f'Đã ngắt lượt [{active.viewer}].', flush=True)
+                    else:
+                        print('Không có lượt đang trả lời.', flush=True)
                     continue
                 else:
                     print('Lệnh chưa có. Gõ /help để xem lệnh.', flush=True)
                     continue
-            if not await runtime.submit(Event(viewer=viewer, display_name=viewer, text=text, private=True)):
+            try:
+                event = Event(viewer=viewer, display_name=viewer, text=text, private=True)
+            except ValueError:
+                report_error('tin nhắn vượt giới hạn độ dài')
+                if lines is not None:
+                    return 1
+                continue
+            if not await runtime.submit(event):
                 print('Hàng đợi đã đầy.', flush=True)
                 continue
             if lines is not None:
@@ -180,6 +239,8 @@ async def chat(profile, guidance, frame, store, gateway, lines):
 def main():
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8')
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, default=DEFAULT_DIRECTORY)
     parser.add_argument('--ephemeral', action='store_true', help='Use an in-memory conversation store')

@@ -60,6 +60,17 @@ class Authorization(BaseModel):
         return Limits(usd(self.combined_run_vnd), usd(self.daily_vnd), usd(self.monthly_vnd))
 
 
+class AuthorizedGeminiProvider(HTTPProvider):
+    def __init__(self, key, approval, *, transport=None):
+        super().__init__('gemini', 'https://generativelanguage.googleapis.com/v1beta', key, transport=transport)
+        self.approval = approval
+
+    async def stream(self, messages, model, parameters):
+        self.approval.check_expiry()
+        async for event in super().stream(messages, model, parameters):
+            yield event
+
+
 class MvpGateway(Gateway):
     def __init__(self, provider, budget, approval):
         if budget.limits != approval.limits():
@@ -80,11 +91,11 @@ class MvpGateway(Gateway):
         )''')
 
     def claim(self):
-        self.approval.check_expiry()
         db = self.budget.db
         approval_id = self.approval.approval_id
         db.execute('BEGIN IMMEDIATE')
         try:
+            self.approval.check_expiry()
             db.execute('INSERT OR IGNORE INTO nguyet_mvp_approvals VALUES (?, ?, 0)', (approval_id, self.fingerprint))
             changed = db.execute('''UPDATE nguyet_mvp_approvals SET consumed=consumed+1
                 WHERE id=? AND fingerprint=? AND consumed<?''',
@@ -116,7 +127,7 @@ def open_gateway(path):
         raise ValueError('The shared Gemini pilot ledger is required for MVP live mode')
     budget = Budget(LEDGER, approval.limits())
     try:
-        provider = HTTPProvider('gemini', 'https://generativelanguage.googleapis.com/v1beta', key)
+        provider = AuthorizedGeminiProvider(key, approval)
         return MvpGateway(provider, budget, approval)
     except BaseException:
         budget.db.close()

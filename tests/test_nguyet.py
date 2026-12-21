@@ -6,9 +6,9 @@ import sys
 
 from scripts.prepare_livestream_grounding import SCENARIOS, load
 from src.budget import Budget
-from src.cognitive.contracts import Decision, Event
-from src.cognitive.gateway import Gateway
-from src.cognitive.nguyet import ROOT, chat, configuration
+from src.cognitive.contracts import Decision, Event, Proposal
+from src.cognitive.gateway import Gateway, MockCognitiveProvider
+from src.cognitive.nguyet import NguyetRuntime, ROOT, chat, configuration
 from src.cognitive.runtime import Runtime
 from src.cognitive.store import Store
 from src.providers import Event as Chunk
@@ -48,7 +48,7 @@ def test_nguyet_rehearsal_routes_each_reply_and_context_to_its_viewer(capsys):
             received.append(layers)
             yield Chunk(text=Decision(action='speak', speech=speech).model_dump_json())
 
-    script = iter(['/viewer an', first, '/say binh ' + second, last, '/status', '/exit'])
+    script = iter(['/viewer an', first, '/say binh ' + second, '/status', '/context', last, '/exit'])
     store = Store(':memory:', profile)
     budget = Budget(':memory:')
     try:
@@ -65,9 +65,125 @@ def test_nguyet_rehearsal_routes_each_reply_and_context_to_its_viewer(capsys):
         assert output.count(f'Nguyệt → an: {speech}') == 1
         assert output.count(f'Nguyệt → binh: {speech}') == 1
         assert 'Người xem hiện tại: an.' in output
+        assert 'Context [binh]' in output
+        assert '"viewer": "binh"' in output
     finally:
         store.db.close()
         budget.db.close()
+
+
+def test_later_queued_input_is_not_history_for_earlier_turn():
+    profile, guidance, frame = configuration()
+    store = Store(':memory:', profile)
+    budget = Budget(':memory:')
+    first = Event(viewer='an', text='earlier message', private=True)
+    later = Event(viewer='an', text='queued message', private=True)
+    presented = []
+
+    async def present(text):
+        presented.append(text)
+
+    async def replay():
+        runtime = NguyetRuntime(profile, store, Gateway(MockCognitiveProvider(), budget), present,
+                                pragmatics=guidance, frame=frame, expression_chunk_size=3000)
+        assert await runtime.submit(first)
+        assert await runtime.submit(later)
+        await runtime.cycle(runtime.queue.get_nowait())
+        assert all(later.id not in item['sources'] for item in runtime.last_context['included'])
+        await runtime.cycle(runtime.queue.get_nowait())
+        history = [json.loads(item['text'])['text'] for item in runtime.last_context['included']
+                   if item['layer'] == 'conversation_context']
+        assert len(presented) == 1
+        assert history == ['earlier message', presented[0]]
+
+    try:
+        asyncio.run(replay())
+    finally:
+        store.db.close()
+        budget.db.close()
+
+
+def test_interactive_stop_error_recovery_and_private_recording(tmp_path, monkeypatch, capsys):
+    profile, guidance, frame = configuration()
+    path = tmp_path / 'cognitive.sqlite'
+    store = Store(path, profile)
+    budget = Budget(':memory:')
+
+    async def replay():
+        signals = [asyncio.Event() for _ in range(4)]
+        cancelled = []
+        calls = []
+
+        class Fixture:
+            is_mock = True
+
+            async def stream(self, messages, model, parameters):
+                layers = json.loads(messages[1]['content'].split('\n', 1)[1])
+                stimulus = json.loads(layers[-1]['value'])
+                index = len(calls)
+                calls.append(stimulus['text'])
+                signals[index].set()
+                if index in (0, 3):
+                    try:
+                        await asyncio.Future()
+                    finally:
+                        cancelled.append(index)
+                elif index == 1:
+                    yield Chunk(text='invalid decision')
+                else:
+                    proposal = Proposal(revision=0, evidence=stimulus['event_id'], emotion='vui')
+                    yield Chunk(text=Decision(action='speak', speech='We recovered.', proposal=proposal).model_dump_json())
+
+        async def input_lines():
+            yield '/viewer an'
+            yield 'a' * 12001
+            yield 'a response to cancel'
+            await signals[0].wait()
+            yield '/interrupt'
+            yield '/say binh malformed delivery'
+            await signals[1].wait()
+            yield 'recovery'
+            await signals[2].wait()
+            yield 'a response to stop on exit'
+            await signals[3].wait()
+            yield 'queued when exiting'
+            yield '/exit'
+
+        lines = input_lines()
+
+        async def read(_terminal):
+            return await anext(lines)
+
+        monkeypatch.setattr('src.cognitive.nguyet.Terminal.read', read)
+        result = await asyncio.wait_for(chat(profile, guidance, frame, store, Gateway(Fixture(), budget), None), 5)
+        assert result == 1  # Earlier provider error is reflected in the exit status.
+        assert cancelled == [0, 3]
+        assert calls == ['a response to cancel', 'malformed delivery', 'recovery', 'a response to stop on exit']
+
+    try:
+        asyncio.run(replay())
+        output = capsys.readouterr().out
+        assert 'tin nhắn vượt giới hạn độ dài' in output
+        assert 'Đã ngắt lượt [an].' in output
+        assert 'Nguyệt → an: We recovered.' in output
+    finally:
+        store.db.close()
+        budget.db.close()
+
+    reopened = Store(path, profile)
+    try:
+        assert reopened.presented('an') == ['We recovered.']
+        assert not reopened.presented('binh')
+        assert all(event.text != 'queued when exiting' for event in reopened.history('an', 'main'))
+        values = [json.loads(value) for (value,) in reopened.db.execute('SELECT value FROM traces ORDER BY rowid')]
+        record = next(value for value in values if value['outcome'] == 'nguyet_turn'
+                      and value['state_after']['revision'] > value['state_before']['revision'])
+        assert record['state_after']['emotion'] == 'vui'
+        assert record['request_id']
+        assert 'current_stimulus' in {item['layer'] for item in record['context_included']}
+        assert sum(value['outcome'] == 'nguyet_turn' for value in values) == 4
+    finally:
+        reopened.db.close()
 
 
 def test_nguyet_retains_the_three_turn_thread_with_more_history_space():
