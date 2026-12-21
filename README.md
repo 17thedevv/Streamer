@@ -1,5 +1,14 @@
 # LunarLive
 
+Nguyệt is the first livestream character. Open her local mock session from the repository root:
+
+```powershell
+python -m src.cognitive.nguyet --ephemeral
+```
+
+Use `/help` for context, cost and session controls. See [Nguyệt's local MVP](docs/phase-0.5.2/NGUYET_MVP.md).
+Run the two-viewer rehearsal with `python -m src.cognitive.nguyet --ephemeral --script configs/cognitive/nguyet-demo.txt`.
+
 Phase 0.4 now provides a local Cognitive Lab (mock by default):
 
 ```powershell
@@ -15,8 +24,9 @@ infrastructure; it is not evidence of conversational intelligence. Fresh Phase 0
 spending authorization is required for live Gemini. See
 [Cognitive Architecture V1](docs/architecture/COGNITIVE_ARCHITECTURE_V1.md).
 
-Vietnamese AI VTuber intelligence research, cost modeling and offline evaluation.
-**Paid API authorization is zero. No real model quality or latency result exists.**
+Vietnamese AI VTuber intelligence research, cost modeling and offline evaluation. Paid API calls
+require a bounded approval. Nguyệt's development pilots record live responses and timings for
+review. Broader quality and production readiness are open.
 
 Start with [the final report](docs/phase-0.1/FINAL_REPORT.md),
 [acceptance gates](docs/phase-0.1/ACCEPTANCE_CHECKLIST.md),

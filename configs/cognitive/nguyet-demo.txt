@@ -1,0 +1,7 @@
+/viewer an
+Mình vừa vào, hôm nay đang nói chuyện gì vậy Nguyệt?
+/say binh Nguyệt nói chuyện vui ghê, cho mình ngồi nghe một lúc nha.
+Mình vẫn đang nghe nè, quay lại chuyện hồi nãy đi.
+/status
+/cost
+/exit
