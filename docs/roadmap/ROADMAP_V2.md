@@ -1,19 +1,32 @@
 # LunarLive product roadmap V2
 
-Nguyệt's first product milestone is an owner-operated text livestream simulation in the terminal. Offline acceptance and the single-viewer Gemini path are **VERIFIED**. The owner completed six live turns. Full live technical acceptance is **BLOCKED** on two-viewer routing, context inspection and interruption checks. [Technical acceptance report](../phase-1/MVP_ACCEPTANCE.md)
+Build Nguyệt into a recognizable Vietnamese livestream character people want to return to. Prioritize natural conversation, low conversational latency, persistent memory and well-judged initiative. The operating target is **60 livestream hours per month** and about **two meaningful replies per minute** on average. Keep room for silence, longer turns and emotional nuance. [Operating assumptions](../phase-1/UPDATED_OPERATING_BUDGET.md)
 
-## Current repository state
+The owner updated monthly planning to **300,000 VND** with **230,000 VND for LLM**, **50,000 VND for TTS** and **20,000 VND in reserve**. Development authorization remains separate. Costs and conversational quality should inform each product phase. Open a dedicated cost optimization milestone only if measured operating costs create a concrete blocker. [Development limits](../phase-1/LIVE_AUTHORIZATION_PROPOSAL.md)
 
-| Milestone | Evidence |
-| --- | --- |
-| Research and benchmark foundation | **VERIFIED** — Provider and cost research, mock benchmarks and headless simulation are in the repository. The manifest covers 216 benchmark cases, including 36 frozen held-out cases. [Research and usage](../../README.md) |
-| Local cognitive runtime | **VERIFIED offline** — Persistent state, consent-scoped memory, context selection, viewer routing, presentation acknowledgement, cancellation and budget controls are exercised by regression tests. [Architecture milestones](../architecture/IMPLEMENTATION_ROADMAP.md) |
-| Character and livestream preparation | **VERIFIED offline** — Nguyệt uses the V2 personality, pragmatic guidance and simulated setting. The historical pilots measured continuity and sampled three single-turn development cases. Owner review identified conversational quality as later work. [Prior evidence](../phase-0.5.2/NGUYET_CONTINUITY.md) |
-| Phase 1.2 terminal MVP | **VERIFIED offline** and **VERIFIED live** for the single-viewer Gemini path — The owner session confirmed startup, persistence, chronological presentation, single-viewer attribution and cost inspection. Two-viewer isolation, cancellation and recovery also have offline checks. [Acceptance evidence](../phase-1/MVP_ACCEPTANCE.md) |
+## Phase 1 — Text MVP
 
-## Release gates in order
+- **VERIFIED** — The default terminal launcher delivered six owner-entered single-viewer replies with chronological history, durable accounting and readable records after exit. The cognitive architecture and default Nguyệt profile stay fixed.
+- **BLOCKED** — Finish live two-viewer routing and context, status and interruption checks. Validate session reliability, clean shutdown and private record recovery on the current accounting path. [Technical acceptance](../phase-1/REMAINING_TECHNICAL_ACCEPTANCE.md)
+- Review one blinded Original-versus-Extended pair before considering an opt-in trial. Extended has offline token and retention evidence. Promotion depends on live measurements and owner review. [Extended plan](../phase-1/EXTENDED_LIVE_VALIDATION_PLAN.md)
+- Run the separately approved owner-driven Phase 1.3 interactive evaluation after technical acceptance. Collect specific evidence for natural conversation, persistent consent-scoped memory, multi-viewer continuity and session reliability. [Interactive plan](../phase-1/INTERACTIVE_CHARACTER_EVALUATION_PLAN.md)
 
-1. **Complete Gemini MVP acceptance.** Use fresh bounded approval to verify `/viewer`, `/say`, two-viewer isolation, `/status`, `/context` and live interruption. Preserve the six-turn owner session as the baseline for startup, persistence, chronology, timing and cost. [Session guide](../phase-1/LIVE_SESSION_GUIDE.md)
-2. **Review accounting and resolve observed product defects.** Review the Phase 1.2.1 evidence before changing financial behavior. Reproduce blockers in development fixtures and verify fixes with offline regressions. Use a fresh approval for any paid rerun. [Cost accounting audit](../phase-1/COST_ACCOUNTING_AUDIT.md) · [Issue log](../phase-1/KNOWN_ISSUES.md)
-3. **Evaluate conversation quality.** After product acceptance, use owner-selected development conversations to diagnose naturalness, continuity, tone and pacing. Plan up to six Phase 1.3 requests at a 1,100 VND usage allowance based on the owner session. The current phase headroom supports one further reservation under separately authorized caps. Keep Nguyệt's accepted profile and settings as a reference, and reserve the 36 held-out cases for a separately authorized frozen final evaluation. [Cost basis and capacity](../phase-1/MVP_ACCEPTANCE.md#phase-13-planning-estimate)
-4. **Decide next product surface.** Use repeat owner sessions, measured latency and reconciled costs to decide whether a separate media or platform phase is warranted. TTS, avatar, OBS, production UI, payments and livestream integrations are deferred until the owner authorizes a new scope. Paid spend defaults to zero for every new run.
+## Phase 2 — Character Intelligence
+
+Develop character identity and worldview, natural Vietnamese, pragmatic understanding, emotional continuity and cultural intelligence. Evaluate intrinsic motivation and conversational autonomy through bounded cases with criteria for appropriate initiative and silence. Compare model capabilities using reproducible development evidence and owner review. Keep the 36 held-out cases frozen for a separately authorized final evaluation.
+
+## Phase 3 — Voice and Expression
+
+Evaluate Vietnamese TTS and voice identity. Measure streaming speech, natural pauses, emotional expression, first-audio latency and interruption handling. Use actual audio duration and quality to verify the 50,000 VND allocation before selecting a voice path.
+
+## Phase 4 — Livestream Runtime
+
+Add platform chat integration, audience awareness, shared conversation context and attention management with explicit viewer privacy rules. Evaluate avatar and OBS integration, moderation and two-hour continuous operation. Require evidence of stable audio, safe interruption and reliable session shutdown.
+
+## Phase 5 — Public Alpha
+
+Run bounded real-audience trials. Measure viewer retention, returning viewers, actual operating costs and character quality issues. Use that evidence to improve the experience and decide when to widen access.
+
+## Phase 6 — Monetization
+
+Evaluate donations, community development and content highlights. Validate first revenue alongside operating cost and audience trust. Platform features, payments and public rollout require separate owner-approved scopes.
