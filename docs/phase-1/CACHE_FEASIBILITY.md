@@ -1,0 +1,22 @@
+# Gemini 3.5 Flash-Lite cache feasibility
+
+**VERIFIED in public documentation.** The exact model lists context caching support, and the Gemini Developer API documents both implicit caching and explicit cached-content resources for the GenerateContent family. The deployed LunarLive path is Standard Developer API v1beta streaming with structured JSON. This review did not verify cache behavior on the project's key or create a cache. [Model capabilities](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) · [GenerateContent cache guide](https://aistudio.google.com/docs/caching?generate-content=true) · [Caching REST reference](https://aistudio.google.com/api-reference/caching)
+
+| Question | Finding |
+| --- | --- |
+| Implicit hits | The guide documents default implicit caching for Gemini 2.5 and newer. A stable shared prefix and closely spaced requests improve the opportunity. Routing and eviction can remove it, so hit rate and retention are unverified for Nguyệt. The six historical usage records omitted the cached field. |
+| Explicit hits | An explicit cache is model-bound and referenced by a resource identifier. The default explicit TTL is one hour. Once used, cached tokens are input units, the extra input outside the cache is priced normally and the output price is unchanged. The MVP adapter sends no explicit cache reference. |
+| Minimum size | The direct GenerateContent guide says the minimum varies by model. Its table does not specify an exact 3.5 Flash-Lite implicit threshold, and no exact explicit threshold for deployed v1beta streaming was found there. Firebase's general Flash guidance gives 1,024 tokens, which is a sensitivity reference for its integration. Treat the exact two thresholds for this launcher as **UNVERIFIED**. |
+| Cache identity and scope | Match the same model, exact prefix and eligible request settings. Do not transfer assumptions from Interactions, Vertex or a different model alias. Content fetched for one viewer, private memory and state must remain outside any shared app-managed prefix. |
+
+[GenerateContent minimum and TTL notes](https://aistudio.google.com/docs/caching?generate-content=true#considerations) · [Firebase cache size guidance](https://firebase.google.com/docs/ai-logic/context-caching) · [Gemini cache counters](https://aistudio.google.com/api-reference/generate-content#Response)
+
+## Break-even and privacy
+
+At the current Standard rates, uncached input is $0.30 and cached input $0.03 per million tokens. Each verified reuse of 2,000 cached tokens saves **USD 0.00054** on input. Keeping them in explicit storage for one hour costs **USD 0.002**, so four actual reuses in that hour cover storage. With an additional hypothetical initial fill priced once at the full input rate, five reuses would cover storage plus fill. Treat initial fill cost as sensitivity until the applicable SKU is verified. Reuse rates must count hits, rather than total requests, and storage can continue during quiet periods. [Flash-Lite Standard pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+
+Nguyệt's baseline system text embeds per-turn identifiers before the reusable personality. A shorter prompt also leaves less stable material that might qualify. A future layout test could keep static instructions first and move bindings into a later field if validation and trust remain equivalent. Provider routing and prefix support would still need measured hits. Padding the prompt consumes more input and can worsen both time and cost.
+
+The implicit guide describes project isolation, which does not implement LunarLive viewer-level authorization. A later explicit cache proposal should contain only reviewed static identity and runtime material, with a short TTL, project-controlled access and auditable deletion. Keep private chat, retrieved memories, user identifiers, secrets and cross-viewer data out. Review provider retention and service terms before enabling any cache workflow. [Cache guide](https://aistudio.google.com/docs/caching?generate-content=true) · [Gemini API terms](https://aistudio.google.com/docs/terms)
+
+**Recommendation** — Assume no discount in the base cost model. A future independently approved evaluation can observe the native cached counter on the same deployment. Keep cache and accounting changes separate until a hit threshold, pricing basis, scope and sustained reuse are verified. No cache creation, billing changes or inference occurred in this phase. [Model sensitivities](OPTIMIZED_COST_MODEL.md)
