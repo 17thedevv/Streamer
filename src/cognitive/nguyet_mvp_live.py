@@ -1,4 +1,6 @@
 """Local authorization and durable request limits for Nguyệt's Gemini terminal."""
+import asyncio
+from dataclasses import asdict
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_FLOOR
 import hashlib
@@ -9,8 +11,10 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 
 from src.budget import Budget, BudgetExceeded, Limits
+from src.budget.mvp_accounting import MvpAccounting, encode
+from src.budget.settlement import POLICY, Pricing
 from src.cost_model import Price
-from src.providers import HTTPProvider
+from src.providers.gemini_accounting import AccountingGeminiProvider, GeminiUsageEvidence, METHOD
 from .gateway import Gateway
 from .live import load_key
 
@@ -19,6 +23,7 @@ LEDGER = ROOT / 'artifacts/private/phase0525/evaluation.sqlite'
 MODEL = 'gemini-3.5-flash-lite'
 VND_PER_USD = Decimal(60000)
 PHASE_CAP_VND = Decimal(10000)
+PRICING_SOURCE = 'https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite'
 
 
 class Authorization(BaseModel):
@@ -60,9 +65,9 @@ class Authorization(BaseModel):
         return Limits(usd(self.combined_run_vnd), usd(self.daily_vnd), usd(self.monthly_vnd))
 
 
-class AuthorizedGeminiProvider(HTTPProvider):
+class AuthorizedGeminiProvider(AccountingGeminiProvider):
     def __init__(self, key, approval, *, transport=None):
-        super().__init__('gemini', 'https://generativelanguage.googleapis.com/v1beta', key, transport=transport)
+        super().__init__(key, transport=transport)
         self.approval = approval
 
     async def stream(self, messages, model, parameters):
@@ -86,6 +91,20 @@ class MvpGateway(Gateway):
         self.approval = approval
         serialized = json.dumps(approval.model_dump(mode='json'), sort_keys=True)
         self.fingerprint = hashlib.sha256(serialized.encode()).hexdigest()
+        self.accounting = MvpAccounting(budget)
+        self.accounting_lock = asyncio.Lock()
+        provenance = f'authorization:{approval.approval_id}:{self.fingerprint}'
+        # Cache discounts are outside this approval. Price the reported input at the full rate.
+        pricing = Pricing(METHOD, MODEL, 'standard', price.input, price.output, None, provenance)
+        self.reservation_origin = encode({
+            'policy': POLICY, 'approval_id': approval.approval_id, 'approval_fingerprint': self.fingerprint,
+            'valid_until': approval.valid_until.isoformat(), 'pricing': asdict(pricing),
+            'pricing_reference': PRICING_SOURCE, 'pricing_currency': 'USD',
+            'limit_usd': asdict(budget.limits), 'vnd_per_usd_allowance': VND_PER_USD,
+            'input_ceiling': self.authorization['input_ceiling'],
+            'output_ceiling': self.authorization['output_ceiling'],
+            'thinking_config': self.authorization['thinking_config'],
+        })
         budget.db.execute('''CREATE TABLE IF NOT EXISTS nguyet_mvp_approvals (
             id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, consumed INTEGER NOT NULL
         )''')
@@ -116,8 +135,34 @@ class MvpGateway(Gateway):
         return max(0, self.approval.max_requests - row[1]) if row[0] == self.fingerprint else 0
 
     async def reason(self, messages, metadata=None):
-        self.claim()
-        return await super().reason(messages, {**(metadata or {}), 'mvp_approval_id': self.approval.approval_id})
+        async with self.accounting_lock:
+            self.request_id = None
+            self.claim()
+            if isinstance(self.provider, AccountingGeminiProvider):
+                self.provider.evidence = GeminiUsageEvidence()
+            self.accounting.origin = self.reservation_origin
+            validated = False
+            try:
+                decision = await super().reason(
+                    messages, {**(metadata or {}), 'mvp_approval_id': self.approval.approval_id},
+                )
+                validated = True
+                return decision
+            finally:
+                self.accounting.origin = None
+                if self.request_id and not self.provider.is_mock:
+                    evidence = getattr(self.provider, 'evidence', GeminiUsageEvidence())
+                    self.accounting.record_shadow(self.request_id, evidence, decision_validated=validated)
+
+    def cost_report(self):
+        report = self.accounting.report()
+        try:
+            self.approval.check_expiry()
+        except ValueError:
+            report['remaining_attempts'] = 0
+        else:
+            report['remaining_attempts'] = self.attempts_left
+        return report
 
 
 def open_gateway(path):

@@ -197,11 +197,30 @@ async def chat(profile, guidance, frame, store, gateway, lines):
                     }, ensure_ascii=False, indent=2), flush=True)
                     continue
                 elif text == '/cost':
-                    report = gateway.budget.report()
-                    liability = D(report['charged_or_ceiling_usd']) + D(report['reserved_usd'])
-                    suffix = '' if gateway.provider.is_mock else f' Còn {gateway.attempts_left} lượt theo quyền chạy.'
-                    print(f'{report["requests"]} lượt API trong sổ. Tổng dự phòng {liability * VND_PER_USD:.3f} VND.'
-                          f'{suffix}', flush=True)
+                    if gateway.provider.is_mock:
+                        report = gateway.budget.report()
+                        liability = D(report['charged_or_ceiling_usd']) + D(report['reserved_usd'])
+                        print(f'{report["requests"]} lượt API trong sổ. '
+                              f'Tổng dự phòng {liability * VND_PER_USD:.3f} VND.', flush=True)
+                    else:
+                        costs = gateway.cost_report()
+                        liability = costs['pending_usd'] + costs['settled_exposure_usd']
+                        print(f'{costs["requests"]} lượt API trong sổ. '
+                              f'Tổng dự phòng {liability * VND_PER_USD:.3f} VND. '
+                              f'Còn {costs["remaining_attempts"]} lượt theo quyền chạy.', flush=True)
+                        estimate = costs['reported_token_cost_usd']
+                        reported = 'chưa có' if estimate is None else f'{estimate * VND_PER_USD:.3f} VND'
+                        posted = costs['verified_posted_charge_usd']
+                        verified = 'chưa xác minh' if posted is None else f'{posted * VND_PER_USD:.3f} VND'
+                        print(f'Ước tính token đã báo cáo: {reported} ({costs["priced_requests"]} lượt có dữ liệu). '
+                              f'Phí đã đối soát với nhà cung cấp: {verified}.', flush=True)
+                        print(f'Dự phòng đang chờ: {costs["pending_usd"] * VND_PER_USD:.3f} VND. '
+                              f'Nghĩa vụ đã ghi sổ: {costs["settled_exposure_usd"] * VND_PER_USD:.3f} VND '
+                              f'(thiếu bằng chứng phân loại: {costs["unknown_settled_liability_usd"] * VND_PER_USD:.3f} VND). '
+                              f'Dư địa theo hạn mức: {costs["available_headroom_usd"] * VND_PER_USD:.3f} VND.',
+                              flush=True)
+                        if costs['shadow_overruns']:
+                            print(f'Cần kiểm tra {costs["shadow_overruns"]} lượt có dấu hiệu vượt dự phòng.', flush=True)
                     continue
                 elif text == '/interrupt':
                     active = runtime.active_event
