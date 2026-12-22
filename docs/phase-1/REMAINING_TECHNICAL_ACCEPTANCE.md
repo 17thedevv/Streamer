@@ -11,9 +11,9 @@
 | `/cost` and financial integrity | Old live run exhausted six durable attempts. The new cost categories, expiry, overrun and restart handling are verified in fixtures. | Verify current cost output, claim/reservation counts, preserved prior holds and new provider evidence. The check must account for cancelled and unverified liabilities. |
 | Clean shutdown and recovery | Fixture verifies `/exit`, cancelled work and reopened private records. Prior live DB remained readable after process exit. | Capture the actual exit and code. Reopen the conversation store read-only or restart the same approved launcher without sending text, and verify persisted rows, remaining attempts and no replay. |
 
-## Minimal later provider sequence
+## Scope B · Up to four attempts in 20 minutes
 
-1. Start the original launcher with a separate fresh approval and private persistent directory. Before sending text, capture the Gemini banner, `/status` and `/cost`. Select viewer An with `/viewer an`.
+1. After the Scope A report and owner feedback, refresh billing and ledger checks and wait for explicit Scope B authorization. Start the original launcher with the Scope B command and a private persistent directory. Before sending text, capture the Gemini banner, `/status` and `/cost`. Select viewer An with `/viewer an`. [Scope B launch](LIVE_AUTHORIZATION_PROPOSAL.md#scopes-b-and-c)
 2. Attempt 1 gives An a distinct fictional topic or detail. Wait for the response, then inspect `/context`.
 3. Attempt 2 uses `/say binh <message>` with a different private detail. Verify the reply is attributed to Bình while An remains selected. Inspect `/status` and `/context` and compare with An's previous selection.
 4. Attempt 3 is an ordinary follow-up from the selected An. Check earlier An evidence is present and Bình's is absent in the same-viewer context. Inspect `/cost` and record the timeline.

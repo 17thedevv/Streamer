@@ -7,9 +7,9 @@ The owner updated monthly planning to **300,000 VND** with **230,000 VND for LLM
 ## Phase 1 — Text MVP
 
 - **VERIFIED** — The default terminal launcher delivered six owner-entered single-viewer replies with chronological history, durable accounting and readable records after exit. The cognitive architecture and default Nguyệt profile stay fixed.
-- **BLOCKED** — Finish live two-viewer routing and context, status and interruption checks. Validate session reliability, clean shutdown and private record recovery on the current accounting path. [Technical acceptance](../phase-1/REMAINING_TECHNICAL_ACCEPTANCE.md)
-- Review one blinded Original-versus-Extended pair before considering an opt-in trial. Extended has offline token and retention evidence. Promotion depends on live measurements and owner review. [Extended plan](../phase-1/EXTENDED_LIVE_VALIDATION_PLAN.md)
-- Run the separately approved owner-driven Phase 1.3 interactive evaluation after technical acceptance. Collect specific evidence for natural conversation, persistent consent-scoped memory, multi-viewer continuity and session reliability. [Interactive plan](../phase-1/INTERACTIVE_CHARACTER_EVALUATION_PLAN.md)
+- **BLOCKED pending owner approval** — Run Scope A, the blinded Original-versus-Extended pair, after approving the separate 30,000 VND cumulative development capacity and the exact session limits. Collect owner feedback before unblinding. One pair can reveal an issue and measure input on one fixture. Extended remains opt-in. [Scope A approval](../phase-1/LIVE_AUTHORIZATION_PROPOSAL.md#exact-scope-a-procedure)
+- Run Scope B after the comparison report and separate approval. Verify two-viewer routing and isolation, attribution, context, status and interruption. Validate accounting, clean shutdown and private record recovery on the current path. [Technical acceptance](../phase-1/REMAINING_TECHNICAL_ACCEPTANCE.md)
+- Run the separately approved owner-driven Scope C after the technical report and feedback. Collect initial qualitative evidence for natural conversation, character identity, humor, emotional understanding, livestream awareness and conversational continuity. [Interactive plan](../phase-1/INTERACTIVE_CHARACTER_EVALUATION_PLAN.md)
 
 ## Phase 2 — Character Intelligence
 

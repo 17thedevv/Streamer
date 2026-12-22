@@ -1,17 +1,23 @@
 """Local authorization and durable request limits for Nguyệt's Gemini terminal."""
 import asyncio
+from contextlib import closing
 from dataclasses import asdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, ROUND_FLOOR
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
 
 from src.budget import Budget, BudgetExceeded, Limits
-from src.budget.mvp_accounting import MvpAccounting, encode
+from src.budget.development_policy import (
+    ATTEMPT_RESERVATION_VND, CAPACITY_POLICY, INPUT_CEILING, INPUT_RATE, LEGACY_CAP_VND,
+    OUTPUT_AND_THINKING_RATE, OUTPUT_CEILING, REVIEWED_CAP_VND, SCOPES, VND_PER_USD,
+)
+from src.budget.mvp_accounting import MvpAccounting, PHASE_RUN, encode
 from src.budget.settlement import POLICY, Pricing
 from src.cost_model import Price
 from src.providers.gemini_accounting import AccountingGeminiProvider, GeminiUsageEvidence, METHOD
@@ -21,16 +27,23 @@ from .live import load_key
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT / 'artifacts/private/phase0525/evaluation.sqlite'
 MODEL = 'gemini-3.5-flash-lite'
-VND_PER_USD = Decimal(60000)
-PHASE_CAP_VND = Decimal(10000)
+# Historical name used by the Phase 1.2 accounting replay.
+PHASE_CAP_VND = LEGACY_CAP_VND
 PRICING_SOURCE = 'https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite'
+APPROVAL_ID = r'^[a-zA-Z0-9_-]{1,64}$'
+SHA256 = r'^[a-f0-9]{64}$'
+
+
+def fingerprint(record):
+    serialized = json.dumps(record.model_dump(mode='json'), sort_keys=True)
+    return hashlib.sha256(serialized.encode()).hexdigest()
 
 
 class Authorization(BaseModel):
     model_config = ConfigDict(extra='forbid', frozen=True)
 
     phase: Literal['nguyet-mvp']
-    approval_id: str = Field(pattern=r'^[a-zA-Z0-9_-]{1,64}$')
+    approval_id: str = Field(pattern=APPROVAL_ID)
     owner_authorized: StrictBool
     valid_until: datetime
     billing_verified: StrictBool
@@ -65,6 +78,53 @@ class Authorization(BaseModel):
         return Limits(usd(self.combined_run_vnd), usd(self.daily_vnd), usd(self.monthly_vnd))
 
 
+class CapacityApproval(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+
+    policy: Literal[CAPACITY_POLICY]
+    approval_id: str = Field(pattern=APPROVAL_ID)
+    owner_authorized: StrictBool
+    cumulative_vnd: Decimal
+
+    @model_validator(mode='after')
+    def enabled(self):
+        if not self.owner_authorized or self.cumulative_vnd != REVIEWED_CAP_VND:
+            raise ValueError('Reviewed development capacity requires explicit owner approval')
+        return self
+
+
+class ScopedAuthorization(Authorization):
+    scope: Literal['A', 'B', 'C']
+    capacity_fingerprint: str = Field(pattern=SHA256)
+    issued_at: datetime
+    combined_run_vnd: Decimal = Field(gt=0, le=REVIEWED_CAP_VND)
+    daily_vnd: Decimal = Field(gt=0, le=REVIEWED_CAP_VND)
+    monthly_vnd: Decimal = Field(gt=0, le=REVIEWED_CAP_VND)
+    max_new_vnd: Decimal = Field(gt=0)
+    packet_sha256: str | None = Field(default=None, pattern=SHA256)
+
+    @model_validator(mode='after')
+    def scope_limits(self):
+        scope = SCOPES[self.scope]
+        if (self.issued_at.utcoffset() is None
+                or not self.issued_at <= datetime.now(timezone.utc) < self.valid_until
+                or not 0 < (self.valid_until - self.issued_at).total_seconds() <= scope.window.total_seconds()):
+            raise ValueError('Invalid scope issuance time or authorization window')
+        if (self.max_requests > scope.attempts
+                or self.max_new_vnd != self.max_requests * ATTEMPT_RESERVATION_VND):
+            raise ValueError('Invalid scope attempt limit or new exposure')
+        if (self.input_usd_per_million, self.output_and_thinking_usd_per_million) != (
+            INPUT_RATE, OUTPUT_AND_THINKING_RATE,
+        ):
+            raise ValueError('Pricing changed; review the proposed authorization before launching')
+        if self.scope == 'A':
+            if self.max_requests != scope.attempts or self.packet_sha256 is None:
+                raise ValueError('Scope A requires both attempts and a bound frozen packet')
+        elif self.packet_sha256 is not None:
+            raise ValueError('Only Scope A uses a frozen packet')
+        return self
+
+
 class AuthorizedGeminiProvider(AccountingGeminiProvider):
     def __init__(self, key, approval, *, transport=None):
         super().__init__(key, transport=transport)
@@ -85,18 +145,18 @@ class MvpGateway(Gateway):
         super().__init__(provider, budget, MODEL, price, {
             'phase04_authorized': True, 'billing_verified': True, 'permissions_verified': True,
             'credit_verified': True, 'ceilings_verified': True, 'allowed_models': [MODEL],
-            'input_ceiling': 32768, 'output_ceiling': 768, 'thinking_config': {'thinkingLevel': 'minimal'},
+            'input_ceiling': INPUT_CEILING, 'output_ceiling': OUTPUT_CEILING,
+            'thinking_config': {'thinkingLevel': 'minimal'},
             'usage_verified': False, 'timeout_seconds': 30,
         })
         self.approval = approval
-        serialized = json.dumps(approval.model_dump(mode='json'), sort_keys=True)
-        self.fingerprint = hashlib.sha256(serialized.encode()).hexdigest()
+        self.fingerprint = fingerprint(approval)
         self.accounting = MvpAccounting(budget)
         self.accounting_lock = asyncio.Lock()
         provenance = f'authorization:{approval.approval_id}:{self.fingerprint}'
         # Cache discounts are outside this approval. Price the reported input at the full rate.
         pricing = Pricing(METHOD, MODEL, 'standard', price.input, price.output, None, provenance)
-        self.reservation_origin = encode({
+        origin = {
             'policy': POLICY, 'approval_id': approval.approval_id, 'approval_fingerprint': self.fingerprint,
             'valid_until': approval.valid_until.isoformat(), 'pricing': asdict(pricing),
             'pricing_reference': PRICING_SOURCE, 'pricing_currency': 'USD',
@@ -104,7 +164,12 @@ class MvpGateway(Gateway):
             'input_ceiling': self.authorization['input_ceiling'],
             'output_ceiling': self.authorization['output_ceiling'],
             'thinking_config': self.authorization['thinking_config'],
-        })
+        }
+        if isinstance(approval, ScopedAuthorization):
+            origin.update(capacity_policy=CAPACITY_POLICY, capacity_fingerprint=approval.capacity_fingerprint,
+                          scope=approval.scope, max_new_vnd=approval.max_new_vnd,
+                          packet_sha256=approval.packet_sha256)
+        self.reservation_origin = encode(origin)
         budget.db.execute('''CREATE TABLE IF NOT EXISTS nguyet_mvp_approvals (
             id TEXT PRIMARY KEY, fingerprint TEXT NOT NULL, consumed INTEGER NOT NULL
         )''')
@@ -165,15 +230,71 @@ class MvpGateway(Gateway):
         return report
 
 
-def open_gateway(path):
-    approval = Authorization.model_validate_json(path.read_bytes())
-    key = load_key()
+def load_approval(path, *, capacity_path=None, scope=None, packet_sha256=None):
+    if capacity_path is None and scope is None:
+        return Authorization.model_validate_json(path.read_bytes())
+    if capacity_path is None or scope not in SCOPES:
+        raise ValueError('Both reviewed capacity and an explicit scope are required')
+    capacity = CapacityApproval.model_validate_json(capacity_path.read_bytes())
+    approval = ScopedAuthorization.model_validate_json(path.read_bytes())
+    if (approval.approval_id == capacity.approval_id or approval.capacity_fingerprint != fingerprint(capacity)
+            or approval.scope != scope or approval.packet_sha256 != packet_sha256):
+        raise ValueError('Approval does not match the capacity, scope and packet being launched')
+    return approval
+
+
+def open_gateway(path, *, capacity_path=None, scope=None, packet_sha256=None, gateway_class=MvpGateway):
+    approval = load_approval(path, capacity_path=capacity_path, scope=scope, packet_sha256=packet_sha256)
     if not LEDGER.is_file():
         raise ValueError('The shared Gemini pilot ledger is required for MVP live mode')
+    if isinstance(approval, ScopedAuthorization):
+        check_scope_headroom(LEDGER, approval)
+    key = load_key()
     budget = Budget(LEDGER, approval.limits())
     try:
         provider = AuthorizedGeminiProvider(key, approval)
-        return MvpGateway(provider, budget, approval)
+        return gateway_class(provider, budget, approval)
     except BaseException:
         budget.db.close()
         raise
+
+
+def development_exposure(path, now=None, approval=None):
+    """Read a consistent snapshot using Budget's run and UTC+07 carry rules."""
+    local = timezone(timedelta(hours=7))
+    now = datetime.now(local) if now is None else now.astimezone(local)
+    day, month = now.strftime('%Y-%m-%d'), now.strftime('%Y-%m')
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as db:
+        db.execute('BEGIN')
+        rows = db.execute('SELECT run,day,month,amount,state,actual FROM reservations').fetchall()
+        overrun = bool(db.execute("SELECT 1 FROM flags WHERE name='overrun'").fetchone())
+        claimed = None
+        if approval is not None:
+            claimed = db.execute('SELECT fingerprint, consumed FROM nguyet_mvp_approvals WHERE id=?',
+                                 (approval.approval_id,)).fetchone()
+    used = dict(combined_run_vnd=Decimal(0), daily_vnd=Decimal(0), monthly_vnd=Decimal(0))
+    for run, row_day, row_month, amount, state, actual in rows:
+        pending = state == 'pending'
+        vnd = Decimal(amount if pending else actual) * VND_PER_USD
+        if run == PHASE_RUN:
+            used['combined_run_vnd'] += vnd
+        if row_day == day or pending:
+            used['daily_vnd'] += vnd
+        if row_month == month or pending:
+            used['monthly_vnd'] += vnd
+    return used, overrun, claimed
+
+
+def check_scope_headroom(path, approval):
+    used, overrun, claimed = development_exposure(path, approval=approval)
+    if overrun:
+        raise BudgetExceeded('Reconciled overrun: operator audit required')
+    remaining = approval.max_requests
+    if claimed:
+        previous_fingerprint, consumed = claimed
+        if previous_fingerprint != fingerprint(approval) or consumed >= remaining or approval.scope == 'A':
+            raise BudgetExceeded('Prior claim is incompatible with this launch or attempts are exhausted')
+        remaining -= consumed
+    if any(exposure + remaining * ATTEMPT_RESERVATION_VND > getattr(approval, cap)
+           for cap, exposure in used.items()):
+        raise BudgetExceeded('Reviewed scope does not fit the current cumulative, daily or monthly cap')

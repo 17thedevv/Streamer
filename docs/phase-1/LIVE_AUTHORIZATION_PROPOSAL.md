@@ -1,34 +1,73 @@
-# Separate bounded development authorization proposals
+# Nguyệt development capacity and sequential live authorization
 
-**BLOCKED.** Read-only ledger snapshot on 2026-12-22 at 18:50 UTC+07 showed **8,685.576 VND** held across 21 settled rows, zero pending, zero overrun flags and zero current-day exposure. Month exposure was 8,685.576 VND. The previous approval expired at 00:07:27 UTC+07 with six of six claims consumed. The launcher enforces a 10,000 VND phase and authorization ceiling, leaving **1,314.424 VND** of run headroom. Existing holds and the exhausted approval were preserved. No active approval was created.
+**VERIFIED offline. BLOCKED pending owner approval.** Phase 1.2.5 adds an opt-in development ceiling of **30,000 VND cumulative** on the existing shared ledger. The legacy authorization format still caps requests at **10,000 VND** cumulative. To use the revised ceiling, the launcher requires a separate owner-approved capacity record and a fresh authorization bound to one scope. It grants neither attempts nor money on its own. The **300,000 VND monthly operating plan** is separate. [Operating budget](UPDATED_OPERATING_BUDGET.md) · [Development policy](../../src/budget/development_policy.py)
 
-## Pricing and proposed amounts
+## Capacity and financial evidence
 
-Public Standard Gemini pricing was rechecked at USD 0.30 per million input and USD 2.50 per million candidate output and thinking. Owner usage averaged 2,513 input and 131 candidate-output tokens. At the ledger allowance of 60,000 VND/USD that prices reported components to **64.884 VND per comparable reply**. Thinking and cache counts were absent. No Extended reduction is assumed. A sensitivity using the observed input and the full 768 output allowance prices to 160.434 VND per request. This remains an estimate because the exact combined streaming bound is unresolved. Current policy books the entire **705.024 VND** reservation for every dispatched or uncertain attempt. [Public pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) · [Owner data](MVP_ACCEPTANCE.md#live-usage-latency-and-cost) · [Accounting policy](SETTLEMENT_POLICY.md)
+On 2026-12-23 UTC+07, the shared ledger held **8,685.576 VND** across 21 settled rows. There were zero pending rows, no overrun flag, and zero exposure for the current day. Month exposure was **8,685.576 VND**. The historical owner approval retains all six of its consumed attempts. The legacy ceiling leaves **1,314.424 VND**. The revised ceiling, if approved, leaves **21,314.424 VND** before any new work. The preflight took a read-only snapshot. The file SHA-256 matched before and after preparation.
 
-| Scope | Max attempts | Expected reported-component estimate (VND) | Sensitivity with full output allowance (VND) | Required new headroom and max reservation exposure (VND) | Gap against current headroom (VND) | Validity from activation |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| A — Original vs Extended | 2 | 129.768 | 320.868 | 1,410.048 | 95.624 | 15 min |
-| B — Remaining live terminal acceptance | 4 | 259.536 | 641.736 | 2,820.096 | 1,505.672 | 20 min |
-| C — Owner interactive evaluation | 8 | 519.072 | 1,283.472 | 5,640.192 | 4,325.768 | 30 min |
+Reservation and settlement use the existing shared run, UTC+07 daily and monthly ceilings, pending carry, overrun latch and durable attempt counter. A scope record freezes the reviewed rates and its maximum new exposure. Every dispatched or uncertain attempt continues to reserve **705.024 VND** using 32,768 input units, the existing 768 output setting, Standard rates of USD 0.30 and USD 2.50 per million, and the 60,000 VND/USD ledger allowance. Reduced settlement remains disabled. Available headroom cannot restore consumed attempts. An older approval cannot acquire the revised cap.
 
-A failed, interrupted or unpriced request may still retain its full reservation. The usage estimates are planning figures. Exact provider debit remains **UNVERIFIED**. The LLM operating envelope of 230,000 VND is outside these development approvals.
+The existing six replies averaged **64.884 VND** in reported components, with thinking and cache counts absent. Estimates for comparable turns remain separate from exposure and provider-posted debit. The exact combined output and thinking bound on the deployed streaming endpoint and posted charges remain **UNVERIFIED**. The Standard prices below are the last reviewed rates and must be refreshed before launch. [Public Gemini pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite) · [Historical live usage](MVP_ACCEPTANCE.md#live-usage-latency-and-cost) · [Settlement policy](SETTLEMENT_POLICY.md)
 
-## Exact caps for review
+| Sequence | Attempts | Maximum new reservation | Window | Example combined run cap | Example daily cap | Example monthly cap | Reported-component estimate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · Original vs Extended | 2 | 1,410.048 | 15 min | 10,095.624 | 1,410.048 | 10,095.624 | 129.768 |
+| B · Remaining technical acceptance | 4 | 2,820.096 | 20 min | 12,915.720 | 4,230.144 | 12,915.720 | 259.536 |
+| C · Owner character evaluation | 8 | 5,640.192 | 30 min | 18,555.912 | 9,870.336 | 18,555.912 | 519.072 |
 
-All amounts below are local ledger ceilings in VND. The standalone columns assume the current snapshot, one scope only, within the displayed month and a day with zero existing exposure. If the phases are run in A → B → C order in the same UTC+07 day and month and every preceding reservation settles fully, use the sequential columns as the required caps. Use actual inspected day/month exposure when scheduling. The run balance follows all prior holds across calendar boundaries.
+All monetary values are VND. The example caps assume the opening exposure above, all three scopes on the same ledger day and month, and every allowed attempt booked at the full reservation. Full use would leave **11,444.088 VND** against the revised development ceiling. Recalculate from actual exposure before each scope. Add the scope allowance independently to cumulative, daily and monthly exposure, carrying pending reservations under the existing ledger rules. Stop if the caps do not fit the reviewed ceiling or the actual account/project limits.
 
-| Scope | Standalone combined run | Standalone daily | Standalone monthly | Sequential combined run | Sequential daily | Sequential monthly |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| A | 10,095.624 | 1,410.048 | 10,095.624 | 10,095.624 | 1,410.048 | 10,095.624 |
-| B | 11,505.672 | 2,820.096 | 11,505.672 | 12,915.720 | 4,230.144 | 12,915.720 |
-| C | 14,325.768 | 5,640.192 | 14,325.768 | 18,555.912 | 9,870.336 | 18,555.912 |
+## Before each scope
 
-Each standalone combined cap already exceeds the current application limit. These figures state the minimum capacity needed for review. They are not enablement values for today's approval schema. An operator must never edit liabilities, reuse the exhausted approval or rely on a later calendar window to free cumulative run headroom.
+1. Refresh shared ledger exposure against the agreed day and month, including pending carry and any overrun flag. Take a read-only snapshot and retain the private evidence reference.
+2. Verify the Gemini project and endpoint permission for `gemini-3.5-flash-lite`, the active billing tier and current Standard rates, available prepaid credit, auto-reload state, and project spend and quota limits. Compare available credit and project limits with the proposed scope. Save dated evidence privately without API credentials. Public prices alone cannot establish account readiness. Use owner-provided account evidence or the already approved account access for this check. Stop on missing or conflicting evidence, changed rates, or an unavailable model. No authenticated checks or provider requests were made during this preparation.
+3. Obtain explicit owner approval for the **30,000 VND capacity** and unique, explicit **scope authorization**. Keep each approval and its evidence privately under a new ID. Bind each scope record to the capacity fingerprint. Issue the scope file just before execution with ISO 8601 issuance and expiry using an explicit offset. A change to scope, rate, cap or time requires another approval. Zero automatic retries and no provider cache creation.
+4. Run only that scope. Stop on expiry, budget or attempt exhaustion, provider or accounting anomalies, a privacy or attribution error, or owner request. After exit, report results and inconclusive checks, collect owner feedback, and wait for the next scope's authorization.
 
-## Approval procedure and stops
+## Exact Scope A procedure
 
-1. Review the scope, order and exact attempt/time caps. Decide separately whether to change development capacity through reviewed code and policy. Reconciliation may only free capacity under its own independent evidence and approval requirements. Reduced settlement is disabled.
-2. Before issuing any fresh approval, recheck ledger, tier, pricing, available prepaid credit, auto-reload, model permissions and project caps. The last documented authenticated billing state is historical. No API credentials, account preflight request or provider calls were used in this preparation. [Prior billing review](COST_ACCOUNTING_AUDIT.md#independent-billing-evidence)
-3. For an explicitly approved scope, record one unique approval ID and an absolute timezone-aware expiry in ISO 8601 at activation, computed from the verified local issuance time plus the validity in the table. No current approval expiry has been set for A, B or C. Schedule within a single local day or refresh the day and month accounting before activation. Retain no automatic retries and preserve the shared ledger and immutable attempt count. One approval covers one scope.
-4. Stop on any cap or expiry, unknown billing/model identity, unexpected provider error, ledger anomaly, wrong-viewer data or owner stop. For A, stop on snapshot or envelope mismatch or first-arm failure and keep an incomplete comparison unscored. For B, a completed reply before the interrupt arrives leaves that check pending. For C, stop when the owner has enough evidence or when the 30-minute window or eight attempts end.
+Run the offline preflight from the repository root. It verifies the frozen packet against the current compiler, reports its digest, and prints current exposure and minimum exact caps without reading the Gemini key.
+
+```powershell
+Set-Location -LiteralPath 'D:\Project-17\LunarLive'
+python -m scripts.run_extended_validation extended-ab-01 --preflight
+```
+
+With the snapshot above, the owner decision can be recorded as “I approve the 30,000 VND cumulative development capacity. I authorize Scope A on the frozen `extended-ab-01` packet for 15 minutes, two attempts, zero automatic retries, and up to 1,410.048 VND in new reservations. I approve combined, daily and monthly caps of 10,095.624 / 1,410.048 / 10,095.624 VND, subject to the billing and ledger refresh.” If refreshed amounts differ, review the updated exact caps with the owner before issuing the scope file.
+
+After both approvals and successful checks, create the following files under the ignored `artifacts/private/phase125/` directory. Use unique IDs, preserve prior approval files, and record the owner decision and billing evidence alongside them.
+
+- `development-capacity.json` has `policy` = `nguyet-development-v1`, `approval_id` = the approved capacity record ID, `owner_authorized` = true and `cumulative_vnd` = `"30000"`.
+- Run the preflight again with `--development-capacity artifacts/private/phase125/development-capacity.json` to obtain the validated `capacity_fingerprint` and `packet_sha256`.
+- `scope-a.json` has `phase` = `nguyet-mvp`, `scope` = `A`, the new scope `approval_id`, `capacity_fingerprint` and `packet_sha256` from that preflight, `issued_at` and `valid_until` 15 minutes apart, `max_requests` = 2, and `max_new_vnd` = `"1410.048"`. Use only the approved `combined_run_vnd`, `daily_vnd` and `monthly_vnd`. Set `input_usd_per_million` = `"0.30"` and `output_and_thinking_usd_per_million` = `"2.50"` after confirming those rates. Set `owner_authorized`, `billing_verified`, `permissions_verified`, `credit_verified`, `ceilings_verified`, `auto_reload_disabled` and `model_verified` to true only after each is verified.
+
+```powershell
+python -m scripts.run_extended_validation extended-ab-01 `
+  --development-capacity artifacts/private/phase125/development-capacity.json `
+  --authorization artifacts/private/phase125/scope-a.json
+```
+
+At exit, share only `artifacts/private/phase124/extended-ab-01/comparison-run/owner-review.json` with the owner for feedback. It exists only after both arms complete. Review the private technical evidence and lock the owner's feedback before unblinding. Stop after the comparison. [Scope A evidence procedure](EXTENDED_LIVE_VALIDATION_PLAN.md)
+
+## Scopes B and C
+
+After each preceding scope's report and owner feedback, issue a separate scope JSON with the refreshed caps and time window in the table. Use the same capacity fingerprint and prerequisite fields, omit `packet_sha256`, and set `scope`, `approval_id`, `max_requests` and `max_new_vnd` for the approved scope. Use separate private persistent directories.
+
+```powershell
+python -m src.cognitive.nguyet --provider gemini --scope B `
+  --development-capacity artifacts/private/phase125/development-capacity.json `
+  --authorization artifacts/private/phase125/scope-b.json `
+  --directory artifacts/private/phase125/scope-b-session
+```
+
+Scope B uses the owner's messages to verify routing, isolation, attribution, context and status, cancellation, accounting and recovery. An interrupt attempt that finishes before cancellation leaves interruption inconclusive. [Scope B walkthrough](REMAINING_TECHNICAL_ACCEPTANCE.md)
+
+```powershell
+python -m src.cognitive.nguyet --provider gemini --scope C `
+  --development-capacity artifacts/private/phase125/development-capacity.json `
+  --authorization artifacts/private/phase125/scope-c.json `
+  --directory artifacts/private/phase125/scope-c-session
+```
+
+Scope C gives the owner up to eight attempts to explore natural Vietnamese, character voice, emotion, humor, livestream awareness and continuity in the original terminal configuration. This yields initial qualitative evidence. [Scope C walkthrough](INTERACTIVE_CHARACTER_EVALUATION_PLAN.md)

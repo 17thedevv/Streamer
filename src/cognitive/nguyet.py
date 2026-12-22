@@ -13,7 +13,7 @@ from prompt_toolkit.application.current import set_app
 from prompt_toolkit.patch_stdout import patch_stdout
 import yaml
 
-from src.budget import Budget
+from src.budget import Budget, BudgetExceeded
 from src.cost_model import D
 from .contracts import Event, Profile, redact
 from .gateway import Gateway, MockCognitiveProvider
@@ -93,7 +93,7 @@ def configuration():
     return profile, guidance, frame
 
 
-async def run(directory, script=None, authorization=None):
+async def run(directory, script=None, authorization=None, *, capacity_path=None, scope=None):
     profile, guidance, frame = configuration()
     lines = iter(script.read_text(encoding='utf-8').splitlines()) if script is not None else None
     with ExitStack() as resources:
@@ -102,7 +102,7 @@ async def run(directory, script=None, authorization=None):
             resources.callback(budget.db.close)
             gateway = Gateway(MockCognitiveProvider(), budget)
         else:
-            gateway = open_gateway(authorization)
+            gateway = open_gateway(authorization, capacity_path=capacity_path, scope=scope)
             resources.callback(gateway.budget.db.close)
         if directory is not None:
             directory.mkdir(parents=True, exist_ok=True)
@@ -266,18 +266,26 @@ def main():
     parser.add_argument('--script', type=Path, help='Read one viewer message per line from a UTF-8 text file')
     parser.add_argument('--provider', choices=('mock', 'gemini'), default='mock')
     parser.add_argument('--authorization', type=Path, help='Private, current approval JSON for Gemini')
+    parser.add_argument('--development-capacity', type=Path, help='Approved private development capacity JSON')
+    parser.add_argument('--scope', choices=('B', 'C'), help='Owner-authorized live terminal scope')
     args = parser.parse_args()
     if (args.provider == 'gemini') != (args.authorization is not None):
         parser.error('--provider gemini requires --authorization; mock runs without authorization')
+    if args.development_capacity is not None or args.scope is not None:
+        if (args.provider != 'gemini' or args.development_capacity is None or args.scope is None
+                or args.script is not None or args.ephemeral or not sys.stdin.isatty()):
+            parser.error('A live terminal scope requires Gemini, both approvals and a persistent interactive session')
     try:
         directory = None if args.ephemeral else args.directory
         if args.script is None and sys.stdin.isatty() and sys.stdout.isatty():
             with patch_stdout():
-                return asyncio.run(run(directory, authorization=args.authorization))
-        return asyncio.run(run(directory, args.script, args.authorization))
+                return asyncio.run(run(directory, authorization=args.authorization,
+                                       capacity_path=args.development_capacity, scope=args.scope))
+        return asyncio.run(run(directory, args.script, args.authorization,
+                               capacity_path=args.development_capacity, scope=args.scope))
     except KeyboardInterrupt:
         return 0
-    except (ValueError, OSError) as exc:
+    except (BudgetExceeded, ValueError, OSError) as exc:
         print(f'Không mở được phiên Nguyệt: {type(exc).__name__}. Kiểm tra cấu hình và quyền chạy.', file=sys.stderr)
         return 1
 

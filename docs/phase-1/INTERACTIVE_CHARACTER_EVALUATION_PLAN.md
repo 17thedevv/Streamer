@@ -1,6 +1,6 @@
 # Phase 1.3 owner-driven character evaluation
 
-**BLOCKED pending Phase 1.2 technical closeout and separate authorization.** Plan an owner-operated 20–30 minute text session with up to eight attempted viewer messages. This is a deliberately sparse qualitative sample. It cannot measure a two-reply-per-minute operating cadence. Keep the original launcher, Nguyệt profile, model, context compiler and generation settings fixed. Use a new ignored persistent directory and only fictional viewer details. [Authorization C](LIVE_AUTHORIZATION_PROPOSAL.md)
+**BLOCKED pending the Scope B report, owner feedback and separate Scope C authorization.** After refreshing billing and ledger checks, run an owner-operated text session for up to 30 minutes with a limit of eight attempts. Use this sparse qualitative sample to identify characteristic strengths and concrete defects. Keep the original launcher, Nguyệt profile, model, context compiler and generation settings fixed. Use a new ignored persistent directory and only fictional viewer details. [Scope C launch](LIVE_AUTHORIZATION_PROPOSAL.md#scopes-b-and-c)
 
 ## Session rhythm
 
