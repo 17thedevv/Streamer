@@ -1,13 +1,17 @@
 import asyncio
+from contextlib import asynccontextmanager
+import sqlite3
 import time
 from .contracts import Decision, Event, redact
 from .context import build, compile_messages
 from .store import Conflict
 
 class Runtime:
+    queue_type=asyncio.Queue
+
     def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None,clock=None,segment_speech=None,expression_timeout=10):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
-        self.queue=asyncio.Queue(maxsize=queue_capacity)
+        self.queue=self.queue_type(maxsize=queue_capacity)
         self.clock=time.monotonic if clock is None else clock
         self.inference=None;self.closed=False;self.last_spoke=float('-inf');self.last_activity=self.clock()
         self.last_context=None;self.last_text='';self.active_event=None
@@ -23,6 +27,7 @@ class Runtime:
         self.cultural_communities=cultural_communities;self.cultural_topics=cultural_topics
         self.pragmatics=pragmatics;self.frame=frame
         self.mutation=asyncio.Lock()
+        self.controls=asyncio.Lock()
         self.ready=asyncio.Event()
         self.available=asyncio.Event()
         if not store.state().paused:self.ready.set()
@@ -42,7 +47,7 @@ class Runtime:
             if safe.origin=='viewer' and safe.kind=='message':
                 self.participant=safe;self.viewer_epoch+=1
             self.last_activity=self.clock()
-        if event.kind=='interrupt' and self.inference:self.inference.cancel()
+        if event.kind=='interrupt':self.cancel_active()
         return True
 
     async def heartbeat(self):
@@ -74,6 +79,7 @@ class Runtime:
         state=self.store.state()
         if state.paused:return
         if event.kind=='idle' and self.clock()-self.last_spoke<self.profile.cooldown:return
+        context_started=time.monotonic()
         cultural=[];retrieval=[];scope=''
         if self.culture and self.cultural_budget:
             import hashlib,re
@@ -87,6 +93,7 @@ class Runtime:
                 result=self.culture.creative(topics=[*self.cultural_topics,state.topic,event.text],interests=self.profile.interests,intention=state.intention,communities=self.cultural_communities,serious=serious,scope=scope)
                 cultural=self.culture.snippets(result);retrieval.append(result)
         ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget,pragmatics=self.pragmatics,frame=self.frame);self.last_context=ir
+        ir['build_seconds']=time.monotonic()-context_started
         ir['cultural_retrieval']=[{'mode':r['mode'],'hits':[{k:h[k] for k in ('id','matched_alias','match','score')} for h in r['hits']],'decisions':r['decisions']} for r in retrieval]
         if event.kind=='idle':
             active=self.participant
@@ -122,14 +129,21 @@ class Runtime:
                      for offset in range(0,len(decision.speech),self.expression_chunk_size)))
             for chunk in chunks:
                 # Sink returns only after acknowledging presentation.
-                await asyncio.wait_for(self.sink(chunk),timeout=self.expression_timeout)
+                async with asyncio.timeout(self.expression_timeout):
+                    await self.sink(chunk)
                 presented+=chunk
                 if first_presented is None:first_presented=time.monotonic()-started
                 self.store.acknowledge(utterance,presented,'presenting')
             self.store.acknowledge(utterance,presented,'presented')
             self.last_text=decision.speech;self.last_spoke=self.clock()
         except BaseException:
-            self.store.acknowledge(utterance,presented,'interrupted');raise
+            try:
+                self.store.acknowledge(utterance,presented,'interrupted')
+            except sqlite3.Error:
+                # A failed write leaves a recoverable generating/presenting row.
+                # Preserve the original error and never replay uncertain delivery.
+                pass
+            raise
         finally:
             self.gateway.annotate(runtime_outcome='presented' if presented==decision.speech else 'interrupted_expression',presented_characters=len(presented),first_presented_s=first_presented,complete_response_s=time.monotonic()-started)
             self.store.trace(event.viewer,{'event':event.id,'outcome':'expression','presented_characters':len(presented),'first_presented_s':first_presented,'complete_response_s':time.monotonic()-started,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage,'context_included':[i['id'] for i in ir['included']],'context_omitted':ir['omitted']})
@@ -139,7 +153,7 @@ class Runtime:
             await self.ready.wait()
             await self.available.wait()
             if self.closed:return
-            if self.store.state().paused:
+            if not self.ready.is_set():
                 continue
             if self.queue.empty():
                 self.available.clear()
@@ -153,43 +167,77 @@ class Runtime:
             except asyncio.CancelledError:
                 self.gateway.annotate(runtime_outcome='cancelled_no_retry')
                 if self.closed:raise
-                self.store.trace(event.viewer,{'event':event.id,'outcome':'cancelled_no_retry','inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
+                self.trace_failure(event, 'cancelled_no_retry')
             except Exception as exc:
                 code=exc.code if isinstance(exc,Conflict) else type(exc).__name__
+                self.gateway.last_decision=None
                 self.gateway.annotate(runtime_outcome='failed',failure_code=code)
-                self.store.trace(event.viewer,{'event':event.id,'outcome':'failed','error_type':type(exc).__name__,'code':code,'inference':self.gateway.last_metrics,'usage':self.gateway.last_usage})
+                self.trace_failure(event, 'failed', code=code, error_type=type(exc).__name__)
                 if self.on_error:self.on_error(code)
             finally:
                 self.inference=None;self.active_event=None;self.queue.task_done()
 
+    def trace_failure(self,event,outcome,**details):
+        try:
+            self.store.trace(event.viewer,{'event':event.id,'outcome':outcome,'inference':self.gateway.last_metrics,
+                                          'usage':self.gateway.last_usage,**details})
+        except sqlite3.Error:
+            # A failed trace cannot kill the worker or prevent queue accounting.
+            pass
+
     async def stop_active(self):
-        if self.inference:
+        task=self.inference
+        if task is not None:
+            self.cancel_active()
+            await asyncio.gather(task,return_exceptions=True)
+
+    def cancel_active(self):
+        if self.inference and not self.inference.done() and not self.inference.cancelling():
             self.inference.cancel()
-            await asyncio.gather(self.inference,return_exceptions=True)
 
     async def forget(self,viewer):
-        was_paused=self.store.state().paused
-        await self.pause(True)
-        async with self.mutation:
+        async with self.memory_change():
+            tainted=self.store.forget(viewer)
             retained=[]
             while not self.queue.empty():
                 event=self.queue.get_nowait();self.queue.task_done()
                 if event.viewer!=viewer:retained.append(event)
             self.available.clear()
-            tainted=self.store.forget(viewer);self.last_context=None;self.last_text=''
-            self.gateway.last_decision=None
-            if self.culture:self.culture.clear()
             for event in retained:
                 if event.id not in tainted:self.enqueue(event)
-            self.participant=None
-            state=self.store.state();self.store.mutate(state.revision,paused=was_paused)
-            if not was_paused:self.ready.set()
+            self.invalidate_context()
+
+    async def correct_preference(self,viewer,identity,fact):
+        async with self.memory_change():
+            self.store.correct_preference(viewer,identity,fact)
+            self.invalidate_context()
+
+    def invalidate_context(self):
+        self.last_context=None;self.last_text='';self.participant=None
+        self.gateway.last_decision=None
+        if self.culture:self.culture.clear()
+
+    @asynccontextmanager
+    async def memory_change(self):
+        async with self.controls:
+            was_paused=self.store.state().paused
+            await self.set_pause(True)
+            try:
+                async with self.mutation:
+                    yield
+            finally:
+                await self.set_pause(was_paused)
 
     async def pause(self,paused=True):
+        async with self.controls:
+            await self.set_pause(paused)
+
+    async def set_pause(self,paused):
         async with self.mutation:
+            state=self.store.state()
+            if state.paused!=paused:self.store.mutate(state.revision,paused=paused)
             if paused:self.ready.clear()
-            state=self.store.state();self.store.mutate(state.revision,paused=paused)
-            if not paused:self.ready.set()
+            else:self.ready.set()
         if paused:await self.stop_active()
 
     async def close(self):

@@ -80,12 +80,17 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
             items.append(Item('turn:'+turn['id'],'conversation_context',dump(turn),95 if turn['id'] in recent else 94 if relevant else 93,sequence=turn['sequence'],sources=(turn['event'],)))
     omitted=[]
     if variant in ('C','D'):
-        picked=store.retrieve(event.viewer,event.text,not event.private)
+        previous=next((turn['text'] for turn in reversed(turns) if turn['role']=='viewer'
+                       and turn['speaker']==event.viewer and turn['event']!=event.id
+                       and 0<=event.at-turn['timestamp']<=1800
+                       and (turn['visibility']=='private')==event.private),'')
+        picked=store.retrieve(event.viewer,event.text,not event.private,previous=previous)
         for m in picked:
             projection={k:getattr(m,k) for k in ('viewer','fact','provenance','confidence','visibility','evidence','importance')}
             items.append(Item('memory:'+m.id,'relevant_memory',dump(projection),96,sources=(m.evidence,)))
+        picked_ids={memory.id for memory in picked}
         for m in store.memories(event.viewer):
-            if m.id not in {p.id for p in picked}: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
+            if m.id not in picked_ids: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
     from .contracts import CulturalSnippet
     if not 0<=cultural_budget<=300:raise ValueError('Cultural budget must be 0..300 estimated tokens')
     if len(cultural)>4:raise ValueError('At most four cultural snippets per context')
@@ -97,20 +102,38 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
     if minimum>target:
         raise ContextOverflow(f'Mandatory context exceeds estimated-token selection target: required={minimum}, target={target}, layers='+','.join(i['layer'] for i in mandatory))
     included=[];seen=set();cultural_used=0
+    used=estimate_messages(compile_messages({'included':[]}),estimator)
+    incremental=type(estimator) is OfflineEstimator
+    if incremental:
+        # Under the character heuristic the JSON encoding is additive. Each
+        # candidate contributes its single-item size and at most one separator.
+        weight=lambda entries: estimator.weight(dump(compile_messages({'included':entries})))
+        base_weight=used_weight=weight([])
+        system_count=data_count=0
     for item in sorted(items,key=lambda i:(not i.mandatory,-i.priority,-i.sequence)):
         key=item.text
         if item.layer=='relevant_memory':
             value=json.loads(item.text);key=value['viewer']+':'+value['fact'].casefold()
         if key in seen: omitted.append({'id':item.id,'reason':'duplicate'});continue
-        candidate=included+[asdict(item)]
-        candidate_used=estimate_messages(compile_messages({'included':candidate}),estimator)
-        increment=candidate_used-estimate_messages(compile_messages({'included':included}),estimator)
+        entry=asdict(item)
+        if incremental:
+            system=item.trust=='system'
+            separator=(2 if system_count else 0) if system else (1 if data_count else 0)
+            candidate_weight=used_weight+weight([entry])-base_weight+separator
+            candidate_used=(candidate_weight+3)//4+40
+        else:
+            candidate_used=estimate_messages(compile_messages({'included':included+[entry]}),estimator)
+        increment=candidate_used-used
         if item.layer=='cultural_knowledge' and cultural_used+increment>cultural_budget:
             omitted.append({'id':item.id,'reason':'cultural_budget'});continue
         if candidate_used>target:
             if item.mandatory: raise ContextOverflow('Mandatory context exceeds estimated-token selection target')
             omitted.append({'id':item.id,'reason':'selection_budget'});continue
-        included=candidate;seen.add(key)
+        included.append(entry);seen.add(key);used=candidate_used
+        if incremental:
+            used_weight=candidate_weight
+            system_count+=int(system)
+            data_count+=int(not system)
         if item.layer=='cultural_knowledge':cultural_used+=increment
     history=sorted([i for i in included if i['layer']=='conversation_context'],key=lambda i:i['sequence'])
     included=[i for i in included if i['layer']!='conversation_context']+history

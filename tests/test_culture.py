@@ -39,6 +39,14 @@ def test_multiple_meanings_and_explicit_context_followup():
     assert not e.search('xin chào',context='Mình muốn xin vía')['hits']
     assert not e.search('gg trận hay',communities=['programming'])['hits']
 
+
+def test_literal_first_occurrence_does_not_hide_later_gaming_sense():
+    text='Ăn gà xong vào game lại bị gọi là gà.'
+    result=engine().search(text)
+    assert [hit['record'].canonical for hit in result['hits']]==['gà']
+    assert result['hits'][0]['span'][0]==text.rindex('gà')
+    assert not engine().search('Ăn gà xong rồi vào game.')['hits']
+
 @pytest.mark.parametrize('status',['pending_review','deprecated','archived'])
 def test_lifecycle_not_dispatched(status):
     r=changed(record('chill'),lifecycle=status)

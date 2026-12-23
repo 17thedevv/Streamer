@@ -47,7 +47,7 @@ def test_budget_selects_recent_then_restores_order():
 
 def test_interruption_and_unpresented_text_are_not_completed_turns():
     s=Store(':memory:',profile());e=Event(viewer='a',text='hi');s.observe(e)
-    u=s.utterance(e,'secret generated tail');assert len(s.conversation('a','main'))==1
+    u=s.utterance(e,'only this prefix and a secret generated tail');assert len(s.conversation('a','main'))==1
     s.acknowledge(u,'only this prefix','interrupted')
     r=s.conversation('a','main')[-1];assert r['text']=='only this prefix' and not r['complete']
 

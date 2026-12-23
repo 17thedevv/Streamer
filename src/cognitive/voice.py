@@ -42,21 +42,37 @@ def speech_segments(text, limit=160):
 
 
 async def local_process(*command, data=None):
-    process = await asyncio.create_subprocess_exec(
+    spawning = asyncio.create_task(asyncio.create_subprocess_exec(
         *command, stdin=asyncio.subprocess.PIPE if data is not None else asyncio.subprocess.DEVNULL,
         stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
-    )
+    ))
+    try:
+        process = await asyncio.shield(spawning)
+    except asyncio.CancelledError:
+        # The OS may have started the child before asyncio exposes its handle.
+        # Keep ownership of startup so cancellation can still reap that child.
+        try:
+            process = await spawning
+        except OSError:
+            pass
+        else:
+            await stop_process(process)
+        raise
     try:
         await process.communicate(data)
     finally:
-        if process.returncode is None:
-            try:
-                process.kill()
-            except ProcessLookupError:
-                pass
-            await process.wait()
+        await stop_process(process)
     if process.returncode:
         raise OSError('Local audio process failed')
+
+
+async def stop_process(process):
+    if process.returncode is None:
+        try:
+            process.kill()
+        except ProcessLookupError:
+            pass
+        await process.wait()
 
 
 class MockSpeech:

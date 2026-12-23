@@ -131,7 +131,9 @@ def test_interactive_stop_error_recovery_and_private_recording(tmp_path, monkeyp
                 elif index == 1:
                     yield Chunk(text='invalid decision')
                 else:
-                    proposal = Proposal(revision=0, evidence=stimulus['event_id'], emotion='vui')
+                    self_item = next(layer for layer in layers if layer['layer'] == 'current_self')
+                    proposal = Proposal(revision=json.loads(self_item['value'])['revision'],
+                                        evidence=stimulus['event_id'], emotion='vui')
                     yield Chunk(text=Decision(action='speak', speech='We recovered.', proposal=proposal).model_dump_json())
 
         async def input_lines():

@@ -1,11 +1,12 @@
 """Run Nguyệt in a private local terminal. Mock is the default."""
 import argparse
 import asyncio
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from contextlib import ExitStack
 import json
 from pathlib import Path
 import re
+import sqlite3
 import sys
 from typing import Literal
 
@@ -22,7 +23,7 @@ from .gateway import Gateway, MockCognitiveProvider
 from .nguyet_mvp_live import VND_PER_USD, open_gateway
 from .pragmatics import PragmaticGuidance, SituationFrame
 from .runtime import Runtime
-from .store import Store
+from .store import Conflict, Store
 from .terminal import Terminal
 from .voice import local_voice, speech_segments
 
@@ -33,7 +34,8 @@ DEFAULT_DIRECTORY = ROOT / 'artifacts/private/cognitive/nguyet'
 VIEWER_ID = re.compile(r'[A-Za-z][A-Za-z0-9_-]{0,39}')
 HELP = ('/viewer ID đổi người xem · /say ID tin nhắn gửi hộ người xem\n'
         '/public on|off đổi phạm vi trong mock · /memory xem ký ức của người xem hiện tại\n'
-        '/remember sở thích ghi nhớ khi đã có đồng ý · /forget ID xoá dữ liệu người xem\n'
+        '/remember sở thích ghi nhớ khi đã có đồng ý · /correct ID sở thích sửa ký ức\n'
+        '/forget ID xoá dữ liệu người xem · /state xem trạng thái lượt và phạm vi\n'
         '/status xem lượt hiện tại · /context xem mục đã chọn · /cost xem ngân sách\n'
         '/pause tạm dừng · /resume tiếp tục · /interrupt ngắt phản hồi · /exit thoát')
 
@@ -41,11 +43,59 @@ HELP = ('/viewer ID đổi người xem · /say ID tin nhắn gửi hộ ngườ
 class LocalOptions(Strict):
     autonomy: bool = False
     culture: bool = False
+    grounded_memory: bool = False
     voice: Literal['off', 'mock', 'windows-vi'] = 'off'
+
+
+class AudienceQueue(asyncio.Queue):
+    """Limit pending public chat from one viewer and combine pending exact repeats."""
+    def __init__(self, maxsize):
+        super().__init__(maxsize)
+        self.per_viewer=max(1,(maxsize+1)//2)
+        self.pending=Counter()
+        self.public_messages=set()
+        self.coalesced=0
+        self.backpressure=0
+
+    @staticmethod
+    def public_key(event):
+        if event.kind=='message' and event.origin=='viewer' and not event.private:
+            return event.viewer,event.thread,event.text
+        return None
+
+    def try_add(self,event):
+        key=self.public_key(event)
+        if key is not None and key in self.public_messages:
+            self.coalesced+=1
+            return True
+        if self.full() or key is not None and self.pending[event.viewer]>=self.per_viewer:
+            self.backpressure+=1
+            return False
+        self.put_nowait(event)
+        return True
+
+    def put_nowait(self,event):
+        super().put_nowait(event)
+        key=self.public_key(event)
+        if key is not None:
+            self.public_messages.add(key)
+            self.pending[event.viewer]+=1
+
+    def get_nowait(self):
+        event=super().get_nowait()
+        key=self.public_key(event)
+        if key is not None:
+            self.public_messages.discard(key)
+            self.pending[event.viewer]-=1
+            if not self.pending[event.viewer]:
+                del self.pending[event.viewer]
+        return event
 
 
 class NguyetRuntime(Runtime):
     """Process Nguyệt's terminal inputs in arrival order with per-viewer repeat suppression."""
+
+    queue_type=AudienceQueue
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -55,14 +105,22 @@ class NguyetRuntime(Runtime):
     async def submit(self, event):
         if self.closed:
             raise RuntimeError('Runtime closed')
-        if self.queue.full():
+        if not self.queue.try_add(event):
             return False
         # Unprocessed terminal input stays in the queue, out of other turns' history.
-        self.enqueue(event)
+        self.available.set()
         if (event.kind == 'message' and event.origin == 'viewer'
                 and self.active_event and self.active_event.kind == 'idle' and self.inference):
-            self.inference.cancel()
+            self.cancel_active()
         return True
+
+    async def heartbeat(self):
+        if not self.profile.autonomy:
+            return False
+        last=self.gateway.last_decision
+        if last is None or last.action in ('listen','wait') or self.store.state().intention in ('listen','wait'):
+            return False
+        return await super().heartbeat()
 
     async def cycle(self, event):
         self.gateway.request_id = None
@@ -72,6 +130,7 @@ class NguyetRuntime(Runtime):
         if not inserted:
             return
         if event.kind == 'message' and event.origin == 'viewer':
+            self.store.focus(event)
             self.participant = event
             self.viewer_epoch += 1
             self.last_activity = self.clock()
@@ -99,14 +158,14 @@ class NguyetRuntime(Runtime):
             if len(self.presented_by_viewer) > 80:
                 self.presented_by_viewer.popitem(last=False)
 
-    async def forget(self, viewer):
-        await super().forget(viewer)
+    def invalidate_context(self):
+        super().invalidate_context()
         self.presented_by_viewer.clear()
         self.context_viewer = None
 
 
-def configuration():
-    profile = Profile.model_validate(yaml.safe_load(PROFILE.read_text(encoding='utf-8')))
+def configuration(character=PROFILE):
+    profile = Profile.model_validate(yaml.safe_load(character.read_text(encoding='utf-8')))
     guidance = PragmaticGuidance.model_validate(yaml.safe_load(GUIDANCE.read_text(encoding='utf-8')))
     name = profile.identity['name']
     frame = SituationFrame(
@@ -118,14 +177,25 @@ def configuration():
 
 
 async def run(directory, script=None, authorization=None, *, capacity_path=None, scope=None,
-              autonomy=False, culture=False, voice_mode='off'):
-    if authorization is not None and (autonomy or culture or voice_mode != 'off'):
+              autonomy=False, culture=False, voice_mode='off', character=PROFILE, grounded_memory=False):
+    if authorization is not None and (autonomy or culture or voice_mode != 'off' or character != PROFILE
+                                      or grounded_memory):
         raise ValueError('Local experiments require mock mode')
     voices = local_voice(voice_mode)
     references = CultureEngine.load() if culture else None
-    profile, guidance, frame = configuration()
+    profile, guidance, frame = configuration(character)
     lines = iter(script.read_text(encoding='utf-8').splitlines()) if script is not None else None
     with ExitStack() as resources:
+        if directory is not None:
+            directory.mkdir(parents=True,exist_ok=True)
+            lock=sqlite3.connect(directory/'.session-lock.sqlite',timeout=0,isolation_level=None)
+            resources.callback(lock.close)
+            try:
+                lock.execute('BEGIN EXCLUSIVE')
+            except sqlite3.OperationalError as exc:
+                if exc.sqlite_errorcode in (sqlite3.SQLITE_BUSY,sqlite3.SQLITE_LOCKED):
+                    raise Conflict('session_already_open') from exc
+                raise
         if authorization is None:
             budget = Budget(':memory:')
             resources.callback(budget.db.close)
@@ -133,9 +203,8 @@ async def run(directory, script=None, authorization=None, *, capacity_path=None,
         else:
             gateway = open_gateway(authorization, capacity_path=capacity_path, scope=scope)
             resources.callback(gateway.budget.db.close)
-        if directory is not None:
-            directory.mkdir(parents=True, exist_ok=True)
-        store = Store(':memory:' if directory is None else directory / 'cognitive.sqlite', profile)
+        store = Store(':memory:' if directory is None else directory / 'cognitive.sqlite',profile,
+                      grounded_memory=grounded_memory)
         resources.callback(store.db.close)
         return await chat(profile, guidance, frame, store, gateway, lines, autonomy=autonomy,
                           culture=references, voice=voices)
@@ -150,13 +219,14 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
     failed = False
 
     async def present(text):
-        if voice is not None:
-            await voice.play(text)
-            if not text.strip():
-                return
         viewer = runtime.active_event.viewer
         recipient = '' if viewer == 'local' else f' → {viewer}'
         line = f'{name}{recipient}: {text}\n'
+        if voice is not None:
+            await voice.play(text)
+            if text.strip():
+                print(line,end='',flush=True)
+            return
         if terminal.session is None:
             print(line, end='', flush=True)
             return
@@ -191,6 +261,17 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
     if runtime.profile.autonomy or culture is not None or voice is not None:
         print(f'Thử nghiệm · chủ động: {runtime.profile.autonomy} · văn hoá: {culture is not None} '
               f'· phát âm thanh: {voice is not None}', flush=True)
+
+    async def drain():
+        pending=asyncio.create_task(runtime.queue.join())
+        try:
+            await asyncio.wait((pending,worker),return_when=asyncio.FIRST_COMPLETED)
+            if worker.done():
+                report_error('worker đã dừng')
+        finally:
+            pending.cancel()
+            await asyncio.gather(pending,return_exceptions=True)
+
     try:
         while True:
             try:
@@ -253,10 +334,27 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
                     await runtime.forget(arguments[0])
                     print(f'Đã xoá dữ liệu hội thoại của [{arguments[0]}].', flush=True)
                     continue
+                elif command == '/correct':
+                    try:
+                        if len(arguments)!=2:
+                            raise ValueError('Missing correction')
+                        await runtime.correct_preference(selected_viewer,*arguments)
+                        print('Đã sửa ký ức và loại bỏ ngữ cảnh cũ.', flush=True)
+                    except ValueError:
+                        print('Dùng /memory lấy ID. Cần lời xác nhận mới của đúng người xem và sự đồng ý lưu.',
+                              flush=True)
+                        if lines is not None:
+                            return 1
+                    continue
+                elif text == '/state':
+                    print(json.dumps({'session':gateway.session_id,'last_context_viewer':runtime.context_viewer,
+                                      'state':store.state().model_dump()},
+                                     ensure_ascii=False,indent=2),flush=True)
+                    continue
                 elif text in ('/pause', '/resume'):
                     await runtime.pause(text == '/pause')
                     if lines is not None and text == '/resume':
-                        await runtime.queue.join()
+                        await drain()
                     continue
                 elif text == '/status':
                     context = runtime.last_context or {}
@@ -266,6 +364,8 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
                     state = 'tạm dừng' if store.state().paused else 'sẵn sàng'
                     print(f'Trạng thái: {state}. Chat mới: ' + ('công khai giả lập.' if public else 'riêng tư.'),
                           flush=True)
+                    print(f'Tin lặp đã gộp: {runtime.queue.coalesced}. '
+                          f'Tin dừng vì giới hạn hàng đợi: {runtime.queue.backpressure}.',flush=True)
                     if context:
                         print(f'Context [{runtime.context_viewer}] ước tính {context["used"]}/{profile.context_target} token. '
                               f'Số mục bị lược {len(context["omitted"])}.', flush=True)
@@ -327,14 +427,14 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
                     return 1
                 continue
             if not await runtime.submit(event):
-                print('Hàng đợi đã đầy.', flush=True)
+                print('Hàng đợi đã đầy hoặc người xem đã đạt giới hạn chờ.', flush=True)
                 if lines is not None:
                     return 1
                 continue
             if lines is not None:
                 print(f'Chat [{viewer}]: {redact(text)}', flush=True)
                 if not store.state().paused:
-                    await runtime.queue.join()
+                    await drain()
                 if failed:
                     return 1
         return int(failed)
@@ -361,8 +461,11 @@ def main():
     parser.add_argument('--development-capacity', type=Path, help='Approved private development capacity JSON')
     parser.add_argument('--scope', choices=('B', 'C'), help='Owner-authorized live terminal scope')
     parser.add_argument('--local-config', type=Path, help='YAML preset for local mock features')
+    parser.add_argument('--character', type=Path, help='Alternative profile YAML for mock mode')
     parser.add_argument('--autonomy', action=argparse.BooleanOptionalAction, help='Enable bounded idle initiative in mock mode')
     parser.add_argument('--culture', action=argparse.BooleanOptionalAction, help='Enable reviewed culture in mock mode')
+    parser.add_argument('--grounded-memory', action=argparse.BooleanOptionalAction,
+                        help='Try contextual preference retrieval in mock mode')
     parser.add_argument('--voice', choices=('off', 'mock', 'windows-vi'),
                         help='Windows local playback for mock or an installed Vietnamese system voice')
     args = parser.parse_args()
@@ -370,13 +473,17 @@ def main():
         parser.error('--provider gemini requires --authorization; mock runs without authorization')
     if (args.local_config or args.autonomy or args.culture or args.voice not in (None, 'off')) and args.provider != 'mock':
         parser.error('The local preset, autonomy, culture and voice require mock mode')
+    if args.character is not None and args.provider!='mock':
+        parser.error('--character requires mock mode')
+    if args.grounded_memory and args.provider!='mock':
+        parser.error('--grounded-memory requires mock mode')
     if args.development_capacity is not None or args.scope is not None:
         if (args.provider != 'gemini' or args.development_capacity is None or args.scope is None
                 or args.script is not None or args.ephemeral or not sys.stdin.isatty()):
             parser.error('A live terminal scope requires Gemini, both approvals and a persistent interactive session')
     try:
         preset = yaml.safe_load(args.local_config.read_text(encoding='utf-8')) if args.local_config else {}
-        overrides = {name: value for name in ('autonomy', 'culture', 'voice')
+        overrides = {name: value for name in ('autonomy', 'culture', 'voice', 'grounded_memory')
                      if (value := getattr(args, name)) is not None}
         options = LocalOptions.model_validate({**LocalOptions.model_validate(preset).model_dump(), **overrides})
         directory = None if args.ephemeral else args.directory
@@ -384,13 +491,20 @@ def main():
             with patch_stdout():
                 return asyncio.run(run(directory, authorization=args.authorization,
                                        capacity_path=args.development_capacity, scope=args.scope, autonomy=options.autonomy,
-                                       culture=options.culture, voice_mode=options.voice))
+                                       culture=options.culture, voice_mode=options.voice, character=args.character or PROFILE,
+                                       grounded_memory=options.grounded_memory))
         return asyncio.run(run(directory, args.script, args.authorization,
                                capacity_path=args.development_capacity, scope=args.scope, autonomy=options.autonomy,
-                               culture=options.culture, voice_mode=options.voice))
+                               culture=options.culture, voice_mode=options.voice, character=args.character or PROFILE,
+                               grounded_memory=options.grounded_memory))
     except KeyboardInterrupt:
         return 0
-    except (BudgetExceeded, ValueError, OSError, yaml.YAMLError) as exc:
+    except Conflict as exc:
+        hints={'session_already_open':'Thư mục đang được một phiên Nguyệt khác sử dụng.',
+               'Profile differs: use another character database':'Hồ sơ nhân vật khác. Chọn thư mục phiên khác.'}
+        print(hints.get(exc.code,'Trạng thái phiên đã thay đổi.'),file=sys.stderr)
+        return 1
+    except (BudgetExceeded, ValueError, OSError, sqlite3.Error, yaml.YAMLError) as exc:
         print(f'Không mở được phiên Nguyệt: {type(exc).__name__}. Kiểm tra cấu hình và quyền chạy.', file=sys.stderr)
         return 1
 
