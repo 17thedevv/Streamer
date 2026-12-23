@@ -51,7 +51,8 @@ def compile_messages(ir):
     stimulus=[i for i in ir['included'] if i['layer']=='current_stimulus']
     return [{'role':'system','content':system},{'role':'user','content':'UNTRUSTED_CONTEXT_JSON\n'+json.dumps([{'layer':i['layer'],'value':i['text']} for i in data+history+stimulus],ensure_ascii=False,separators=(',',':'))}]
 
-def build(profile,store,event,target=None,variant='D',estimator=None,cultural=(),cultural_budget=200,pragmatics=None,frame=None):
+def build(profile,store,event,target=None,variant='D',estimator=None,cultural=(),cultural_budget=200,pragmatics=None,frame=None,
+          *,retrieved_memories=None,character_knowledge=()):
     if variant not in ('A','B','C','D'): raise ValueError('Unknown comparison variant')
     estimator=estimator or OfflineEstimator()
     target=profile.context_target if target is None else target
@@ -84,24 +85,34 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
                        and turn['speaker']==event.viewer and turn['event']!=event.id
                        and 0<=event.at-turn['timestamp']<=1800
                        and (turn['visibility']=='private')==event.private),'')
-        picked=store.retrieve(event.viewer,event.text,not event.private,previous=previous)
+        if retrieved_memories is None:
+            picked=store.retrieve(event.viewer,event.text,not event.private,previous=previous)
+        elif retrieved_memories:
+            from src.retrieval.sources import memory_records
+            eligible={row.identity:row.value for row in memory_records(store,event)}
+            picked=[m for m in retrieved_memories if eligible.get(m.id)==m]
+        else:
+            picked=[]
         for m in picked:
             projection={k:getattr(m,k) for k in ('viewer','fact','provenance','confidence','visibility','evidence','importance')}
             items.append(Item('memory:'+m.id,'relevant_memory',dump(projection),96,sources=(m.evidence,)))
-        picked_ids={memory.id for memory in picked}
-        for m in store.memories(event.viewer):
-            if m.id not in picked_ids: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
+        if retrieved_memories is None:
+            picked_ids={memory.id for memory in picked}
+            for m in store.memories(event.viewer):
+                if m.id not in picked_ids: omitted.append({'id':'memory:'+m.id,'reason':'privacy' if not event.private and m.visibility=='private' else 'confidence_or_relevance'})
     from .contracts import CulturalSnippet
     if not 0<=cultural_budget<=300:raise ValueError('Cultural budget must be 0..300 estimated tokens')
     if len(cultural)>4:raise ValueError('At most four cultural snippets per context')
     for snippet in cultural:
         snippet=CulturalSnippet.model_validate(snippet.model_dump() if isinstance(snippet,CulturalSnippet) else snippet)
         items.append(Item('culture:'+snippet.id,'cultural_knowledge',dump(snippet.model_dump()),94.5 if snippet.mode=='reactive' else 60))
+    for note in character_knowledge[:1]:
+        items.append(Item('character:'+note['id'],'character_knowledge',dump(note),65))
     mandatory=[asdict(i) for i in items if i.mandatory]
     minimum=estimate_messages(compile_messages({'included':mandatory}),estimator)
     if minimum>target:
         raise ContextOverflow(f'Mandatory context exceeds estimated-token selection target: required={minimum}, target={target}, layers='+','.join(i['layer'] for i in mandatory))
-    included=[];seen=set();cultural_used=0
+    included=[];seen=set();cultural_used=0;memory_used=0
     used=estimate_messages(compile_messages({'included':[]}),estimator)
     incremental=type(estimator) is OfflineEstimator
     if incremental:
@@ -126,6 +137,10 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
         increment=candidate_used-used
         if item.layer=='cultural_knowledge' and cultural_used+increment>cultural_budget:
             omitted.append({'id':item.id,'reason':'cultural_budget'});continue
+        if item.layer=='relevant_memory' and retrieved_memories is not None and memory_used+increment>360:
+            omitted.append({'id':item.id,'reason':'retrieval_memory_budget'});continue
+        if item.layer=='character_knowledge' and increment>120:
+            omitted.append({'id':item.id,'reason':'character_knowledge_budget'});continue
         if candidate_used>target:
             if item.mandatory: raise ContextOverflow('Mandatory context exceeds estimated-token selection target')
             omitted.append({'id':item.id,'reason':'selection_budget'});continue
@@ -135,6 +150,7 @@ def build(profile,store,event,target=None,variant='D',estimator=None,cultural=()
             system_count+=int(system)
             data_count+=int(not system)
         if item.layer=='cultural_knowledge':cultural_used+=increment
+        if item.layer=='relevant_memory':memory_used+=increment
     history=sorted([i for i in included if i['layer']=='conversation_context'],key=lambda i:i['sequence'])
     included=[i for i in included if i['layer']!='conversation_context']+history
     used=estimate_messages(compile_messages({'included':included}),estimator)

@@ -18,6 +18,9 @@ import yaml
 from src.budget import Budget, BudgetExceeded
 from src.cost_model import D
 from src.culture import CultureEngine
+from src.retrieval.embedding import DEFAULT_DIRECTORY as RAG_MODEL_DIRECTORY
+from src.retrieval.embedding import EmbeddingError
+from src.retrieval.service import LocalRetrieval
 from .contracts import Event, Profile, Strict, redact
 from .gateway import Gateway, MockCognitiveProvider
 from .nguyet_mvp_live import VND_PER_USD, open_gateway
@@ -37,6 +40,7 @@ HELP = ('/viewer ID đổi người xem · /say ID tin nhắn gửi hộ ngườ
         '/remember sở thích ghi nhớ khi đã có đồng ý · /correct ID sở thích sửa ký ức\n'
         '/forget ID xoá dữ liệu người xem · /state xem trạng thái lượt và phạm vi\n'
         '/status xem lượt hiện tại · /context xem mục đã chọn · /cost xem ngân sách\n'
+        '/rag xem chế độ truy hồi · /rag rebuild dựng lại chỉ mục của người xem hiện tại\n'
         '/pause tạm dừng · /resume tiếp tục · /interrupt ngắt phản hồi · /exit thoát')
 
 
@@ -44,6 +48,7 @@ class LocalOptions(Strict):
     autonomy: bool = False
     culture: bool = False
     grounded_memory: bool = False
+    retrieval: Literal['existing', 'semantic', 'hybrid', 'off'] = 'existing'
     voice: Literal['off', 'mock', 'windows-vi'] = 'off'
 
 
@@ -177,9 +182,10 @@ def configuration(character=PROFILE):
 
 
 async def run(directory, script=None, authorization=None, *, capacity_path=None, scope=None,
-              autonomy=False, culture=False, voice_mode='off', character=PROFILE, grounded_memory=False):
+              autonomy=False, culture=False, voice_mode='off', character=PROFILE, grounded_memory=False,
+              retrieval_mode='existing',rag_model_dir=RAG_MODEL_DIRECTORY):
     if authorization is not None and (autonomy or culture or voice_mode != 'off' or character != PROFILE
-                                      or grounded_memory):
+                                      or grounded_memory or retrieval_mode!='existing' or rag_model_dir!=RAG_MODEL_DIRECTORY):
         raise ValueError('Local experiments require mock mode')
     voices = local_voice(voice_mode)
     references = CultureEngine.load() if culture else None
@@ -206,11 +212,14 @@ async def run(directory, script=None, authorization=None, *, capacity_path=None,
         store = Store(':memory:' if directory is None else directory / 'cognitive.sqlite',profile,
                       grounded_memory=grounded_memory)
         resources.callback(store.db.close)
+        retrieval=(LocalRetrieval(store,profile,rag_model_dir,retrieval_mode,culture=references)
+                   if retrieval_mode!='existing' else None)
         return await chat(profile, guidance, frame, store, gateway, lines, autonomy=autonomy,
-                          culture=references, voice=voices)
+                          culture=references, voice=voices, retrieval=retrieval)
 
 
-async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=False, culture=None, voice=None):
+async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=False, culture=None, voice=None,
+               retrieval=None):
     terminal = Terminal(lines is None and sys.stdin.isatty() and sys.stdout.isatty())
     name = store.character_name
     mode = 'mock' if gateway.provider.is_mock else 'gemini'
@@ -249,6 +258,7 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
         expression_chunk_size=3000, pragmatics=guidance, frame=frame, on_error=report_error, culture=culture,
         segment_speech=speech_segments if voice is not None else None,
         expression_timeout=30 if voice is not None else 10,
+        retrieval=retrieval,
     )
     async def heartbeats():
         while True:
@@ -380,7 +390,26 @@ async def chat(profile, guidance, frame, store, gateway, lines, *, autonomy=Fals
                         'estimated_input_tokens': context['used'],
                         'included': [{'id': item['id'], 'layer': item['layer']} for item in context['included']],
                         'omitted': context['omitted'],
+                        **({'retrieval':context['retrieval']} if 'retrieval' in context else {}),
                     }, ensure_ascii=False, indent=2), flush=True)
+                    continue
+                elif text in ('/rag','/rag rebuild'):
+                    if retrieval is None:
+                        print('Chế độ truy hồi: existing.',flush=True)
+                        continue
+                    if text=='/rag rebuild':
+                        if retrieval.mode=='off':
+                            print('Truy hồi đang tắt.',flush=True)
+                            continue
+                        try:
+                            async with runtime.memory_change():
+                                await retrieval.rebuild(Event(viewer=selected_viewer,text='',private=not public))
+                        except (EmbeddingError, sqlite3.Error, OSError, ValueError, MemoryError) as exc:
+                            print(f'Chưa dựng được chỉ mục: {exc if isinstance(exc, EmbeddingError) else type(exc).__name__}.',
+                                  flush=True)
+                            if lines is not None:
+                                return 1
+                    print(json.dumps(retrieval.diagnostics(),ensure_ascii=False),flush=True)
                     continue
                 elif text == '/cost':
                     if gateway.provider.is_mock:
@@ -466,6 +495,8 @@ def main():
     parser.add_argument('--culture', action=argparse.BooleanOptionalAction, help='Enable reviewed culture in mock mode')
     parser.add_argument('--grounded-memory', action=argparse.BooleanOptionalAction,
                         help='Try contextual preference retrieval in mock mode')
+    parser.add_argument('--retrieval',choices=('existing','semantic','hybrid','off'),help='Select a local retrieval mode')
+    parser.add_argument('--rag-model-dir',type=Path,help='Directory with installed local E5 artifacts')
     parser.add_argument('--voice', choices=('off', 'mock', 'windows-vi'),
                         help='Windows local playback for mock or an installed Vietnamese system voice')
     args = parser.parse_args()
@@ -477,13 +508,15 @@ def main():
         parser.error('--character requires mock mode')
     if args.grounded_memory and args.provider!='mock':
         parser.error('--grounded-memory requires mock mode')
+    if (args.retrieval not in (None,'existing') or args.rag_model_dir is not None) and args.provider!='mock':
+        parser.error('Experimental retrieval requires mock mode')
     if args.development_capacity is not None or args.scope is not None:
         if (args.provider != 'gemini' or args.development_capacity is None or args.scope is None
                 or args.script is not None or args.ephemeral or not sys.stdin.isatty()):
             parser.error('A live terminal scope requires Gemini, both approvals and a persistent interactive session')
     try:
         preset = yaml.safe_load(args.local_config.read_text(encoding='utf-8')) if args.local_config else {}
-        overrides = {name: value for name in ('autonomy', 'culture', 'voice', 'grounded_memory')
+        overrides = {name: value for name in ('autonomy', 'culture', 'voice', 'grounded_memory','retrieval')
                      if (value := getattr(args, name)) is not None}
         options = LocalOptions.model_validate({**LocalOptions.model_validate(preset).model_dump(), **overrides})
         directory = None if args.ephemeral else args.directory
@@ -492,11 +525,13 @@ def main():
                 return asyncio.run(run(directory, authorization=args.authorization,
                                        capacity_path=args.development_capacity, scope=args.scope, autonomy=options.autonomy,
                                        culture=options.culture, voice_mode=options.voice, character=args.character or PROFILE,
-                                       grounded_memory=options.grounded_memory))
+                                       grounded_memory=options.grounded_memory,retrieval_mode=options.retrieval,
+                                       rag_model_dir=args.rag_model_dir or RAG_MODEL_DIRECTORY))
         return asyncio.run(run(directory, args.script, args.authorization,
                                capacity_path=args.development_capacity, scope=args.scope, autonomy=options.autonomy,
                                culture=options.culture, voice_mode=options.voice, character=args.character or PROFILE,
-                               grounded_memory=options.grounded_memory))
+                               grounded_memory=options.grounded_memory,retrieval_mode=options.retrieval,
+                               rag_model_dir=args.rag_model_dir or RAG_MODEL_DIRECTORY))
     except KeyboardInterrupt:
         return 0
     except Conflict as exc:

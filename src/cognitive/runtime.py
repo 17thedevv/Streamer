@@ -9,7 +9,7 @@ from .store import Conflict
 class Runtime:
     queue_type=asyncio.Queue
 
-    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None,clock=None,segment_speech=None,expression_timeout=10):
+    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None,clock=None,segment_speech=None,expression_timeout=10,retrieval=None):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
         self.queue=self.queue_type(maxsize=queue_capacity)
         self.clock=time.monotonic if clock is None else clock
@@ -24,6 +24,7 @@ class Runtime:
         self.idle_epoch=-1
         self.viewer_epoch=0
         self.culture=culture;self.cultural_budget=cultural_budget;self.cultural_creative=cultural_creative
+        self.retrieval=retrieval
         self.cultural_communities=cultural_communities;self.cultural_topics=cultural_topics
         self.pragmatics=pragmatics;self.frame=frame
         self.mutation=asyncio.Lock()
@@ -80,11 +81,13 @@ class Runtime:
         if state.paused:return
         if event.kind=='idle' and self.clock()-self.last_spoke<self.profile.cooldown:return
         context_started=time.monotonic()
-        cultural=[];retrieval=[];scope=''
-        if self.culture and self.cultural_budget:
+        cultural=[];retrieval=[];scope='';culture_scope=None
+        if self.culture and self.cultural_budget and (self.retrieval is None or self.retrieval.mode!='off'):
             import hashlib,re
             scope=hashlib.sha256((event.viewer+'|'+event.thread+'|'+str(event.private)).encode()).hexdigest()
             context=' '.join(t['text'] for t in self.store.conversation(event.viewer,event.thread,not event.private) if t['role']=='viewer' and t['speaker']==event.viewer and t['event']!=event.id)[-2000:]
+            culture_scope=dict(query=event.text,context=context,communities=self.cultural_communities,
+                               topics=self.cultural_topics)
             result=self.culture.search(event.text,context=context,communities=self.cultural_communities,topics=self.cultural_topics)
             cultural=self.culture.snippets(result);retrieval.append(result)
             from src.culture.schema import normalize
@@ -92,7 +95,29 @@ class Runtime:
             if not cultural and self.cultural_creative:
                 result=self.culture.creative(topics=[*self.cultural_topics,state.topic,event.text],interests=self.profile.interests,intention=state.intention,communities=self.cultural_communities,serious=serious,scope=scope)
                 cultural=self.culture.snippets(result);retrieval.append(result)
-        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget,pragmatics=self.pragmatics,frame=self.frame);self.last_context=ir
+        recalled=None
+        character=()
+        if self.retrieval is not None:
+            reactive=next((r for r in retrieval if r['mode']=='reactive'),{'hits':[],'decisions':[]})
+            lexical_culture={hit['id'] for hit in reactive['hits']}
+            result=await self.retrieval.retrieve(
+                event,culture_ids=[hit['id'] for hit in reactive['hits']],
+                culture_excluded={item['id'] for item in reactive['decisions']
+                                  if item['id'] not in lexical_culture},
+                culture_scope=culture_scope,
+            )
+            if self.store.state().revision!=state.revision:
+                raise Conflict('state_changed_during_retrieval')
+            recalled,character=result.memories,result.character
+            if result.culture is not None:
+                cultural=self.culture.snippets({'hits':[{'record':r} for r in result.culture],
+                                                'decisions':[],'mode':'reactive'}) if self.culture else []
+        ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,
+                 cultural=cultural,cultural_budget=self.cultural_budget,pragmatics=self.pragmatics,frame=self.frame,
+                 retrieved_memories=recalled,character_knowledge=character)
+        self.last_context=ir
+        if self.retrieval is not None:
+            ir['retrieval']=dict(self.retrieval.last)
         ir['build_seconds']=time.monotonic()-context_started
         ir['cultural_retrieval']=[{'mode':r['mode'],'hits':[{k:h[k] for k in ('id','matched_alias','match','score')} for h in r['hits']],'decisions':r['decisions']} for r in retrieval]
         if event.kind=='idle':

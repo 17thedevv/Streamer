@@ -314,8 +314,9 @@ class Store:
         self.db.execute('INSERT INTO memories VALUES(?,?,?)',(memory.id,memory.viewer,memory.model_dump_json()))
         return memory
 
-    def retrieve(self,viewer,query,public=False,limit=8,*,previous=''):
+    def retrieve(self,viewer,query,public=False,limit=8,*,previous='',grounded=None):
         from .memory import grounded_relevance
+        grounded=self.grounded_memory if grounded is None else grounded
         words=set(re.findall(r'\w+',query.casefold()))
         now=time.time()
         ranked=[]
@@ -323,12 +324,12 @@ class Store:
             if not memory.consent or memory.confidence<.8 or public and memory.visibility!='public':
                 continue
             due=memory.kind=='prospective' and memory.due is not None and memory.due<=now
-            tier,overlap=(grounded_relevance(memory.fact,query,previous) if self.grounded_memory
+            tier,overlap=(grounded_relevance(memory.fact,query,previous) if grounded
                           else (0,len(words & set(re.findall(r'\w+',memory.fact.casefold())))))
             if due or overlap:
                 ranked.append(((due,tier,overlap,memory.importance,memory.at),memory))
         ranked.sort(key=lambda item:item[0],reverse=True)
-        if self.grounded_memory and any(rank[1]>=2 for rank,_ in ranked):
+        if grounded and any(rank[1]>=2 for rank,_ in ranked):
             ranked=[(rank,memory) for rank,memory in ranked if rank[0] or rank[1]>=2]
         return [memory for _,memory in ranked[:limit]]
 
