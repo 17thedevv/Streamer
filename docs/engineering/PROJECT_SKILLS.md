@@ -30,6 +30,7 @@ the project documents that already own them. [AGENTS.md discovery](https://learn
 | [`cognitive-engineering`](../../.agents/skills/cognitive-engineering/SKILL.md) | Change or diagnose how a turn is queued, contextualized, reasoned, validated, committed or presented. |
 | [`character-intelligence`](../../.agents/skills/character-intelligence/SKILL.md) | Diagnose or improve what Nguyệt says, how she says it, or whether her speech fits the viewer and situation. |
 | [`memory-engineering`](../../.agents/skills/memory-engineering/SKILL.md) | Determine what persists, who can recall it, where the fact came from, or how correction and deletion propagate. |
+| [`retrieval-engineering`](../../.agents/skills/retrieval-engineering/SKILL.md) | Change or benchmark local embedding, ranking, vector persistence or recall through the compiler. |
 | [`conversation-evaluation`](../../.agents/skills/conversation-evaluation/SKILL.md) | Design or review a comparison, interpret transcripts, protect the holdout or collect blinded human judgments. |
 | [`inference-budget`](../../.agents/skills/inference-budget/SKILL.md) | Prepare an authorized run or examine provider plumbing, usage, settlement, estimates or cost. |
 | [`livestream-engineering`](../../.agents/skills/livestream-engineering/SKILL.md) | Prepare voice or broadcast requirements and acceptance checks within the approved scope. |
@@ -42,7 +43,7 @@ stored fact and character intelligence if the evidence arrived and the speech
 still mishandled it. The [validation report](SKILL_VALIDATION.md) walks through
 eight representative tasks and the applicable checks.
 
-The eight names correspond to separate decisions in the repository. Project
+The skills correspond to separate decisions in the repository. Project
 orientation resolves what and where to work. The project workflow closes a
 milestone. Character intelligence diagnoses speech, cognitive engineering
 traces the software path and conversation evaluation defines the evidence that
@@ -72,3 +73,7 @@ and procedures.
    and preparation when live work is outside scope. Record validation results
    and residual owner gates with the skills change. Preserve the benchmark
    holdout and keep private approval, usage and transcript artifacts out of Git.
+
+On 2026-12-23, the four skills changed for local retrieval passed the
+manifest validator and local reference checks. The Codex App Server listed
+all nine repository skills from the project root and from `src/cognitive`.

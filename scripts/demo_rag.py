@@ -61,12 +61,19 @@ def demo(work, model_dir):
     [(new_identity, fact, new_version, new_vector)] = state(work)
     assert new_identity == identity and fact == NEW and new_version != version and new_vector != vector
     outputs = launch(work, model_dir, ['/viewer an', '/forget an', '/rag rebuild',
-                                       'Liverpool pressing làm mình mê ghê.', '/context'])
+                                       'Liverpool pressing làm mình mê ghê.', '/context',
+                                       'Nguyệt thích trò chơi chữ với một từ có hai nghĩa không?', '/context',
+                                       'Đang chờ xe buýt ở đây.', '/context',
+                                       'Trong game, xuất hiện trở lại sau khi nhân vật bị hạ gọi như thế nào, '
+                                       'thuật ngữ đó là gì?', '/context'])
     assert not state(work) and not contains(outputs[1], identity)
+    assert any(item['id'] == 'character:wordplay' for item in outputs[2]['included'])
+    assert not any('knowledge' in item['layer'] for item in outputs[3]['included'])
+    assert any(item['id'] == 'culture:vi-ceb602d0b40533cb' for item in outputs[4]['included'])
     with closing(sqlite3.connect((work / 'session/cognitive.sqlite').as_uri() + '?mode=ro', uri=True)) as db:
         assert not db.execute("SELECT 1 FROM retrieval_vectors WHERE domain='memory'").fetchone()
     print('VERIFIED: synthetic admission, real encoding, restart, indirect recall, context assembly, '
-          'viewer and public isolation, correction, re-encoding and forget through the mock CLI.')
+          'viewer and public isolation, correction, re-encoding, forget and attributed knowledge through the mock CLI.')
 
 
 def main():

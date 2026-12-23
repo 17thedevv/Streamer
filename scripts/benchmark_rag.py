@@ -18,6 +18,7 @@ import tokenizers
 from scripts.evaluate_rag import admit
 from src.cognitive.context import build, compile_messages
 from src.cognitive.contracts import Event
+from src.cognitive.estimation import OfflineEstimator
 from src.cognitive.nguyet import configuration
 from src.cognitive.store import Store
 from src.retrieval.embedding import DEFAULT_DIRECTORY, E5Embedding
@@ -48,6 +49,28 @@ def sample(operation, n):
         operation()
         values.append(ms(started))
     return report(values)
+
+
+def compiler_replay(profile, guidance, frame):
+    # Subclassing forces the full serializer while using identical estimates.
+    class FullSerializer(OfflineEstimator):
+        pass
+
+    store = Store(':memory:', profile)
+    with closing(store.db):
+        for number in range(80):
+            store.observe(Event(viewer='an', text=f'Hôm nay mình xem bản đồ ga tàu lần {number}.', at=number + 1))
+        event = Event(viewer='an', text='Chuyến tàu khuya mấy giờ chạy?', at=81)
+
+        def compile_context(estimator):
+            return build(profile, store, event, estimator=estimator, pragmatics=guidance, frame=frame)
+
+        full, additive = FullSerializer(), OfflineEstimator()
+        left, right = compile_context(full), compile_context(additive)
+        assert left['included'] == right['included'] and left['used'] == right['used']
+        return {'input_turns': 80, 'selected_items': len(right['included']), 'estimated_tokens': right['used'],
+                'additive': sample(lambda: compile_context(additive), 30),
+                'full_serializer': sample(lambda: compile_context(full), 30)}
 
 
 def scale(path, profile, size):
@@ -175,6 +198,7 @@ def benchmark(directory, model_dir):
     memory = process.memory_info()
     stats['rss_after_real_path_bytes'] = memory.rss
     stats['peak_working_set_after_real_path_bytes'] = getattr(memory, 'peak_wset', None)
+    stats['compiler_replay'] = compiler_replay(profile, guidance, frame)
     stats['synthetic_scale'] = [scale(directory / f'scale-{size}.sqlite', profile, size) for size in SIZES]
     memory = process.memory_info()
     stats['peak_working_set_after_scale_bytes'] = getattr(memory, 'peak_wset', None)

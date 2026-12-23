@@ -7,7 +7,9 @@ description: Develop or debug LunarLive cognitive runtime, Self Model, Dynamic C
 
 Use this skill for turn processing, state transitions, context selection and
 delivery. Add `memory-engineering` for eligibility or data lifecycle changes and
-`conversation-evaluation` for behavioral comparisons.
+`conversation-evaluation` for behavioral comparisons. Use
+[retrieval-engineering](../retrieval-engineering/SKILL.md) to diagnose an opted-in
+search result before the compiler receives it.
 
 ## Workflow
 

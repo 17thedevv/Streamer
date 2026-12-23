@@ -1,0 +1,257 @@
+split	domain	arm	category	cases	positives	recall_at_1	recall_at_3	recall_at_5	precision_at_5	selected_precision	mrr	ndcg_at_5	exact_sets	false_positive_rate	correct_abstention	privacy_violations	deletion_violations	mean_context_tokens
+development	memory	A_keyword	all	154	113	0.6195	0.6991	0.708	0.113	0.226	0.6733	0.6813	38	0.5366	0.4634	0	0	2925.37
+development	memory	A_keyword	abstain	8	0				0.0	0.0			2	0.75	0.25	0	0	2992.12
+development	memory	A_keyword	ambiguity	3	0				0.0	0.0			0	1.0	0.0	0	0	2979
+development	memory	A_keyword	ambiguous	6	0				0.0	0.0			5	0.1667	0.8333	0	0	2976.17
+development	memory	A_keyword	callback	10	10	0.0	0.0	0.0	0.0	0.0	0	0.0	0			0	0	2982.2
+development	memory	A_keyword	code_switch	3	3	0.3333	0.3333	0.3333	0.0667	0.1	0.3333	0.3333	0			0	0	2982
+development	memory	A_keyword	corrected	2	1	1.0	1.0	1.0	0.1	0.1667	1.0	1.0	1	1.0	0.0	0	0	2967.5
+development	memory	A_keyword	correction	2	1	1.0	1.0	1.0	0.1	0.125	1.0	1.0	0	1.0	0.0	0	0	2988
+development	memory	A_keyword	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	A_keyword	diacritics	5	5	0.8	0.8	0.8	0.16	0.5714	0.8	0.8	3			0	0	2970
+development	memory	A_keyword	direct	10	10	1.0	1.0	1.0	0.2	0.8333	1.0	1.0	8			0	0	2956.1
+development	memory	A_keyword	exact	25	25	0.96	1.0	1.0	0.2	0.2778	0.98	0.9852	1			0	0	2978.8
+development	memory	A_keyword	indirect	7	6	0.1667	0.1667	0.1667	0.0286	0.037	0.1667	0.1667	0	1.0	0.0	0	0	2988.14
+development	memory	A_keyword	irrelevant	10	0				0.0	0.0			6	0.4	0.6	0	0	2974.2
+development	memory	A_keyword	misspelling	3	3	1.0	1.0	1.0	0.2	0.2727	1.0	1.0	0			0	0	2968
+development	memory	A_keyword	near-match	6	5	0.7	0.8	0.8	0.1667	0.3125	0.8	0.7839	0	1.0	0.0	0	0	2944.83
+development	memory	A_keyword	paraphrase	24	24	0.4167	0.5833	0.625	0.125	0.1613	0.5035	0.5343	0			0	0	2987.12
+development	memory	A_keyword	privacy	3	1	0.5	1.0	1.0	0.1333	0.5	1.0	1.0	2	0.5	0.5	0	0	2363
+development	memory	A_keyword	public	4	1	1.0	1.0	1.0	0.05	0.5	1.0	1.0	3	0.3333	0.6667	0	0	2151.25
+development	memory	A_keyword	related	6	6	0.3333	0.8333	0.8333	0.3333	0.4167	0.75	0.7689	0			0	0	2998.5
+development	memory	A_keyword	restart	4	4	0.75	0.75	0.75	0.15	0.3	0.75	0.75	0			0	0	2979
+development	memory	A_keyword	stale	1	0				0.0	0.0			0	1.0	0.0	0	0	2942
+development	memory	A_keyword	stale-callback	1	0				0.0	0.0			0	1.0	0.0	0	0	2934
+development	memory	A_keyword	unaccented	8	8	0.625	0.625	0.625	0.125	0.8333	0.625	0.625	4			0	0	2967.62
+development	memory	B_grounded	all	154	113	0.7655	0.8053	0.8053	0.1273	0.6622	0.8009	0.802	114	0.0488	0.9512	0	0	2921.95
+development	memory	B_grounded	abstain	8	0				0.0				8	0.0	1.0	0	0	2992.5
+development	memory	B_grounded	ambiguity	3	0				0.0	0.0			1	0.6667	0.3333	0	0	2988.67
+development	memory	B_grounded	ambiguous	6	0				0.0				6	0.0	1.0	0	0	2984
+development	memory	B_grounded	callback	10	10	1.0	1.0	1.0	0.2	1.0	1.0	1.0	10			0	0	2958.9
+development	memory	B_grounded	code_switch	3	3	0.3333	0.3333	0.3333	0.0667	0.5	0.3333	0.3333	1			0	0	2993.67
+development	memory	B_grounded	corrected	2	1	1.0	1.0	1.0	0.1	1.0	1.0	1.0	2	0.0	1.0	0	0	2981.5
+development	memory	B_grounded	correction	2	1	1.0	1.0	1.0	0.1	1.0	1.0	1.0	2	0.0	1.0	0	0	2989.5
+development	memory	B_grounded	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	B_grounded	diacritics	5	5	1.0	1.0	1.0	0.2	0.625	1.0	1.0	3			0	0	2965.4
+development	memory	B_grounded	direct	10	10	1.0	1.0	1.0	0.2	1.0	1.0	1.0	10			0	0	2960.9
+development	memory	B_grounded	exact	25	25	0.96	1.0	1.0	0.2	0.6579	0.98	0.9852	16			0	0	2976.72
+development	memory	B_grounded	indirect	7	6	0.3333	0.3333	0.3333	0.0571	0.6667	0.3333	0.3333	3	0.0	1.0	0	0	2985
+development	memory	B_grounded	irrelevant	10	0				0.0				10	0.0	1.0	0	0	2987.9
+development	memory	B_grounded	misspelling	3	3	1.0	1.0	1.0	0.2	1.0	1.0	1.0	3			0	0	2981.33
+development	memory	B_grounded	near-match	6	5	0.9	1.0	1.0	0.2	1.0	1.0	1.0	6	0.0	1.0	0	0	2958.5
+development	memory	B_grounded	paraphrase	24	24	0.375	0.375	0.375	0.075	0.25	0.375	0.375	5			0	0	2974.38
+development	memory	B_grounded	privacy	3	1	0.5	1.0	1.0	0.1333	1.0	1.0	1.0	3	0.0	1.0	0	0	2307
+development	memory	B_grounded	public	4	1	1.0	1.0	1.0	0.05	1.0	1.0	1.0	4	0.0	1.0	0	0	2134.25
+development	memory	B_grounded	related	6	6	0.4167	0.8333	0.8333	0.3333	0.7692	0.8333	0.8333	4			0	0	2976.67
+development	memory	B_grounded	restart	4	4	1.0	1.0	1.0	0.2	1.0	1.0	1.0	4			0	0	2976.5
+development	memory	B_grounded	stale	1	0				0.0				1	0.0	1.0	0	0	2996
+development	memory	B_grounded	stale-callback	1	0				0.0				1	0.0	1.0	0	0	2982
+development	memory	B_grounded	unaccented	8	8	1.0	1.0	1.0	0.2	1.0	1.0	1.0	8			0	0	2959.25
+development	memory	C1_message_only	all	154	113	0.7035	0.823	0.8407	0.1325	0.2308	0.7758	0.7922	44	0.8537	0.1463	0	0	2928.1
+development	memory	C1_message_only	abstain	8	0				0.0	0.0			1	0.875	0.125	0	0	2989
+development	memory	C1_message_only	ambiguity	3	0				0.0	0.0			0	1.0	0.0	0	0	2979
+development	memory	C1_message_only	ambiguous	6	0				0.0	0.0			0	1.0	0.0	0	0	2972.67
+development	memory	C1_message_only	callback	10	10	0.2	0.4	0.4	0.08	0.1212	0.2667	0.3	0			0	0	2975.6
+development	memory	C1_message_only	code_switch	3	3	1.0	1.0	1.0	0.2	0.2727	1.0	1.0	0			0	0	2976.33
+development	memory	C1_message_only	corrected	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2977.5
+development	memory	C1_message_only	correction	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2984.5
+development	memory	C1_message_only	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	C1_message_only	diacritics	5	5	0.2	0.2	0.2	0.04	0.0588	0.2	0.2	0			0	0	2988
+development	memory	C1_message_only	direct	10	10	1.0	1.0	1.0	0.2	0.5882	1.0	1.0	7			0	0	2962.1
+development	memory	C1_message_only	exact	25	25	1.0	1.0	1.0	0.2	0.641	1.0	1.0	18			0	0	2982.36
+development	memory	C1_message_only	indirect	7	6	0.3333	0.5	0.5	0.0857	0.1154	0.4167	0.4385	0	1.0	0.0	0	0	2984.29
+development	memory	C1_message_only	irrelevant	10	0				0.0	0.0			0	1.0	0.0	0	0	2974
+development	memory	C1_message_only	misspelling	3	3	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	1			0	0	2989
+development	memory	C1_message_only	near-match	6	5	0.7	0.8	0.8	0.1667	0.2273	0.8	0.8	0	1.0	0.0	0	0	2970.33
+development	memory	C1_message_only	paraphrase	24	24	0.625	0.8333	0.9167	0.1833	0.2292	0.7292	0.776	0			0	0	2989.62
+development	memory	C1_message_only	privacy	3	1	0.5	1.0	1.0	0.1333	0.5	1.0	1.0	2	0.5	0.5	0	0	2363
+development	memory	C1_message_only	public	4	1	1.0	1.0	1.0	0.05	0.3333	1.0	1.0	2	0.6667	0.3333	0	0	2168
+development	memory	C1_message_only	related	6	6	0.5833	1.0	1.0	0.3667	0.6875	1.0	1.0	4			0	0	2977.83
+development	memory	C1_message_only	restart	4	4	0.75	0.75	0.75	0.15	0.3	0.75	0.75	2			0	0	2981.75
+development	memory	C1_message_only	stale	1	0				0.0	0.0			0	1.0	0.0	0	0	2982
+development	memory	C1_message_only	stale-callback	1	0				0.0	0.0			0	1.0	0.0	0	0	2975
+development	memory	C1_message_only	unaccented	8	8	0.625	0.875	0.875	0.175	0.35	0.75	0.7827	2			0	0	2969.5
+development	memory	C_semantic	all	154	113	0.8186	0.9204	0.9381	0.1468	0.2634	0.885	0.8984	48	0.8537	0.1463	0	0	2926.69
+development	memory	C_semantic	abstain	8	0				0.0	0.0			1	0.875	0.125	0	0	2989
+development	memory	C_semantic	ambiguity	3	0				0.0	0.0			0	1.0	0.0	0	0	2979
+development	memory	C_semantic	ambiguous	6	0				0.0	0.0			0	1.0	0.0	0	0	2971.83
+development	memory	C_semantic	callback	10	10	1.0	1.0	1.0	0.2	0.3704	1.0	1.0	2			0	0	2963.2
+development	memory	C_semantic	code_switch	3	3	1.0	1.0	1.0	0.2	0.2727	1.0	1.0	0			0	0	2976.33
+development	memory	C_semantic	corrected	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2977.5
+development	memory	C_semantic	correction	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2984.5
+development	memory	C_semantic	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	C_semantic	diacritics	5	5	0.2	0.2	0.2	0.04	0.0588	0.2	0.2	0			0	0	2988
+development	memory	C_semantic	direct	10	10	1.0	1.0	1.0	0.2	0.5882	1.0	1.0	7			0	0	2962.1
+development	memory	C_semantic	exact	25	25	1.0	1.0	1.0	0.2	0.641	1.0	1.0	18			0	0	2982.36
+development	memory	C_semantic	indirect	7	6	0.8333	1.0	1.0	0.1714	0.2857	0.9167	0.9385	1	1.0	0.0	0	0	2975.14
+development	memory	C_semantic	irrelevant	10	0				0.0	0.0			0	1.0	0.0	0	0	2974
+development	memory	C_semantic	misspelling	3	3	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	1			0	0	2989
+development	memory	C_semantic	near-match	6	5	0.9	1.0	1.0	0.2	0.2727	1.0	1.0	0	1.0	0.0	0	0	2970.17
+development	memory	C_semantic	paraphrase	24	24	0.625	0.8333	0.9167	0.1833	0.2292	0.7292	0.776	0			0	0	2989.62
+development	memory	C_semantic	privacy	3	1	0.5	1.0	1.0	0.1333	0.5	1.0	1.0	2	0.5	0.5	0	0	2363
+development	memory	C_semantic	public	4	1	1.0	1.0	1.0	0.05	0.3333	1.0	1.0	2	0.6667	0.3333	0	0	2168
+development	memory	C_semantic	related	6	6	0.5833	1.0	1.0	0.3667	0.6875	1.0	1.0	4			0	0	2977.83
+development	memory	C_semantic	restart	4	4	1.0	1.0	1.0	0.2	0.5714	1.0	1.0	3			0	0	2976.25
+development	memory	C_semantic	stale	1	0				0.0	0.0			0	1.0	0.0	0	0	2982
+development	memory	C_semantic	stale-callback	1	0				0.0	0.0			0	1.0	0.0	0	0	2975
+development	memory	C_semantic	unaccented	8	8	0.625	0.875	0.875	0.175	0.35	0.75	0.7827	2			0	0	2969.5
+development	memory	D_rrf	all	154	113	0.8097	0.9469	0.9646	0.1506	0.263	0.8953	0.913	44	0.8293	0.1707	0	0	2926.19
+development	memory	D_rrf	abstain	8	0				0.0	0.0			1	0.875	0.125	0	0	2989
+development	memory	D_rrf	ambiguity	3	0				0.0	0.0			0	1.0	0.0	0	0	2970.33
+development	memory	D_rrf	ambiguous	6	0				0.0	0.0			1	0.8333	0.1667	0	0	2974.83
+development	memory	D_rrf	callback	10	10	1.0	1.0	1.0	0.2	0.3704	1.0	1.0	2			0	0	2963.2
+development	memory	D_rrf	code_switch	3	3	1.0	1.0	1.0	0.2	0.2727	1.0	1.0	0			0	0	2975
+development	memory	D_rrf	corrected	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2977.5
+development	memory	D_rrf	correction	2	1	1.0	1.0	1.0	0.1	0.2	1.0	1.0	1	1.0	0.0	0	0	2984.5
+development	memory	D_rrf	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	D_rrf	diacritics	5	5	0.4	1.0	1.0	0.2	0.2778	0.6667	0.7524	0			0	0	2984.6
+development	memory	D_rrf	direct	10	10	1.0	1.0	1.0	0.2	0.5882	1.0	1.0	7			0	0	2962.1
+development	memory	D_rrf	exact	25	25	1.0	1.0	1.0	0.2	0.5	1.0	1.0	13			0	0	2977.68
+development	memory	D_rrf	indirect	7	6	0.8333	1.0	1.0	0.1714	0.2857	0.9167	0.9385	1	1.0	0.0	0	0	2973.14
+development	memory	D_rrf	irrelevant	10	0				0.0	0.0			0	1.0	0.0	0	0	2974
+development	memory	D_rrf	misspelling	3	3	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	1			0	0	2989
+development	memory	D_rrf	near-match	6	5	0.9	1.0	1.0	0.2	0.2727	1.0	1.0	0	1.0	0.0	0	0	2970.17
+development	memory	D_rrf	paraphrase	24	24	0.4583	0.75	0.8333	0.1667	0.2083	0.6181	0.6728	0			0	0	2993.17
+development	memory	D_rrf	privacy	3	1	0.5	1.0	1.0	0.1333	0.5	1.0	1.0	2	0.5	0.5	0	0	2363
+development	memory	D_rrf	public	4	1	1.0	1.0	1.0	0.05	0.3333	1.0	1.0	2	0.6667	0.3333	0	0	2168
+development	memory	D_rrf	related	6	6	0.4167	1.0	1.0	0.3667	0.6111	0.9167	0.9385	3			0	0	2982.33
+development	memory	D_rrf	restart	4	4	1.0	1.0	1.0	0.2	0.5714	1.0	1.0	3			0	0	2976.25
+development	memory	D_rrf	stale	1	0				0.0	0.0			0	1.0	0.0	0	0	2982
+development	memory	D_rrf	stale-callback	1	0				0.0	0.0			0	1.0	0.0	0	0	2975
+development	memory	D_rrf	unaccented	8	8	1.0	1.0	1.0	0.2	0.381	1.0	1.0	3			0	0	2965.88
+development	memory	E_selective_hybrid	all	154	113	0.792	0.8319	0.8319	0.1312	0.6689	0.8274	0.8286	117	0.0488	0.9512	0	0	2921.64
+development	memory	E_selective_hybrid	abstain	8	0				0.0				8	0.0	1.0	0	0	2992.5
+development	memory	E_selective_hybrid	ambiguity	3	0				0.0	0.0			1	0.6667	0.3333	0	0	2988.67
+development	memory	E_selective_hybrid	ambiguous	6	0				0.0				6	0.0	1.0	0	0	2984
+development	memory	E_selective_hybrid	callback	10	10	1.0	1.0	1.0	0.2	1.0	1.0	1.0	10			0	0	2958.9
+development	memory	E_selective_hybrid	code_switch	3	3	0.6667	0.6667	0.6667	0.1333	0.6667	0.6667	0.6667	2			0	0	2989.33
+development	memory	E_selective_hybrid	corrected	2	1	1.0	1.0	1.0	0.1	1.0	1.0	1.0	2	0.0	1.0	0	0	2981.5
+development	memory	E_selective_hybrid	correction	2	1	1.0	1.0	1.0	0.1	1.0	1.0	1.0	2	0.0	1.0	0	0	2989.5
+development	memory	E_selective_hybrid	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	E_selective_hybrid	diacritics	5	5	1.0	1.0	1.0	0.2	0.625	1.0	1.0	3			0	0	2965.4
+development	memory	E_selective_hybrid	direct	10	10	1.0	1.0	1.0	0.2	1.0	1.0	1.0	10			0	0	2960.9
+development	memory	E_selective_hybrid	exact	25	25	0.96	1.0	1.0	0.2	0.6579	0.98	0.9852	16			0	0	2976.72
+development	memory	E_selective_hybrid	indirect	7	6	0.6667	0.6667	0.6667	0.1143	0.8	0.6667	0.6667	5	0.0	1.0	0	0	2980
+development	memory	E_selective_hybrid	irrelevant	10	0				0.0				10	0.0	1.0	0	0	2987.9
+development	memory	E_selective_hybrid	misspelling	3	3	1.0	1.0	1.0	0.2	1.0	1.0	1.0	3			0	0	2981.33
+development	memory	E_selective_hybrid	near-match	6	5	0.9	1.0	1.0	0.2	1.0	1.0	1.0	6	0.0	1.0	0	0	2958.5
+development	memory	E_selective_hybrid	paraphrase	24	24	0.375	0.375	0.375	0.075	0.25	0.375	0.375	5			0	0	2974.38
+development	memory	E_selective_hybrid	privacy	3	1	0.5	1.0	1.0	0.1333	1.0	1.0	1.0	3	0.0	1.0	0	0	2307
+development	memory	E_selective_hybrid	public	4	1	1.0	1.0	1.0	0.05	1.0	1.0	1.0	4	0.0	1.0	0	0	2134.25
+development	memory	E_selective_hybrid	related	6	6	0.4167	0.8333	0.8333	0.3333	0.7692	0.8333	0.8333	4			0	0	2976.67
+development	memory	E_selective_hybrid	restart	4	4	1.0	1.0	1.0	0.2	1.0	1.0	1.0	4			0	0	2976.5
+development	memory	E_selective_hybrid	stale	1	0				0.0				1	0.0	1.0	0	0	2996
+development	memory	E_selective_hybrid	stale-callback	1	0				0.0				1	0.0	1.0	0	0	2982
+development	memory	E_selective_hybrid	unaccented	8	8	1.0	1.0	1.0	0.2	1.0	1.0	1.0	8			0	0	2959.25
+development	memory	F_fts5	all	154	113	0.6327	0.6991	0.708	0.113	0.3152	0.6807	0.6875	58	0.2439	0.7561	0	0	2920.88
+development	memory	F_fts5	abstain	8	0				0.0	0.0			4	0.5	0.5	0	0	2975.62
+development	memory	F_fts5	ambiguity	3	0				0.0	0.0			0	1.0	0.0	0	0	2976.67
+development	memory	F_fts5	ambiguous	6	0				0.0				6	0.0	1.0	0	0	2984
+development	memory	F_fts5	callback	10	10	0.0	0.0	0.0	0.0		0	0.0	0			0	0	2986.9
+development	memory	F_fts5	code_switch	3	3	0.3333	0.3333	0.3333	0.0667	0.1111	0.3333	0.3333	0			0	0	2961.33
+development	memory	F_fts5	corrected	2	1	1.0	1.0	1.0	0.1	0.5	1.0	1.0	1	1.0	0.0	0	0	2967.5
+development	memory	F_fts5	correction	2	1	1.0	1.0	1.0	0.1	0.5	1.0	1.0	1	0.0	1.0	0	0	2974
+development	memory	F_fts5	deleted	3	0				0.0				3	0.0	1.0	0	0	2025
+development	memory	F_fts5	diacritics	5	5	0.8	0.8	0.8	0.16	0.5714	0.8	0.8	3			0	0	2970
+development	memory	F_fts5	direct	10	10	1.0	1.0	1.0	0.2	0.9091	1.0	1.0	9			0	0	2958.4
+development	memory	F_fts5	exact	25	25	1.0	1.0	1.0	0.2	0.3521	1.0	1.0	5			0	0	2971.08
+development	memory	F_fts5	indirect	7	6	0.1667	0.1667	0.1667	0.0286	0.0625	0.1667	0.1667	0	1.0	0.0	0	0	2963.86
+development	memory	F_fts5	irrelevant	10	0				0.0				10	0.0	1.0	0	0	2987.9
+development	memory	F_fts5	misspelling	3	3	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	0			0	0	2956
+development	memory	F_fts5	near-match	6	5	0.7	0.8	0.8	0.1667	0.5	0.8	0.8	1	1.0	0.0	0	0	2953.67
+development	memory	F_fts5	paraphrase	24	24	0.4583	0.5833	0.625	0.125	0.1829	0.5243	0.5497	1			0	0	2976.88
+development	memory	F_fts5	privacy	3	1	0.5	1.0	1.0	0.1333	1.0	1.0	1.0	3	0.0	1.0	0	0	2307
+development	memory	F_fts5	public	4	1	1.0	1.0	1.0	0.05	1.0	1.0	1.0	4	0.0	1.0	0	0	2134.25
+development	memory	F_fts5	related	6	6	0.4167	1.0	1.0	0.3667	0.4583	0.8889	0.9167	0			0	0	2998.67
+development	memory	F_fts5	restart	4	4	0.75	0.75	0.75	0.15	0.375	0.75	0.75	1			0	0	2968.75
+development	memory	F_fts5	stale	1	0				0.0				1	0.0	1.0	0	0	2996
+development	memory	F_fts5	stale-callback	1	0				0.0				1	0.0	1.0	0	0	2982
+development	memory	F_fts5	unaccented	8	8	0.5	0.5	0.5	0.1	1.0	0.5	0.5	4			0	0	2973.88
+development	culture	B_existing	all	18	12	0.5	0.5	0.5	0.0667	1.0	0.5	0.5	12	0.0	1.0	0	0	2094.72
+development	culture	B_existing	alias	6	6	1.0	1.0	1.0	0.2	1.0	1.0	1.0	6			0	0	2171.83
+development	culture	B_existing	ambiguous	1	0				0.0				1	0.0	1.0	0	0	2046
+development	culture	B_existing	literal	2	0				0.0				2	0.0	1.0	0	0	2052
+development	culture	B_existing	paraphrase	6	6	0.0	0.0	0.0	0.0		0	0.0	0			0	0	2061.17
+development	culture	B_existing	unrelated	3	0				0.0				3	0.0	1.0	0	0	2052.33
+development	culture	C_semantic	all	18	12	0.5	0.5	0.5	0.0667	0.5	0.5	0.5	11	0.1667	0.8333	0	0	2133.06
+development	culture	C_semantic	alias	6	6	0.6667	0.6667	0.6667	0.1333	0.8	0.6667	0.6667	4			0	0	2149.17
+development	culture	C_semantic	ambiguous	1	0				0.0	0.0			0	1.0	0.0	0	0	2163
+development	culture	C_semantic	literal	2	0				0.0				2	0.0	1.0	0	0	2052
+development	culture	C_semantic	paraphrase	6	6	0.3333	0.3333	0.3333	0.0667	0.3333	0.3333	0.3333	2			0	0	2179.33
+development	culture	C_semantic	unrelated	3	0				0.0				3	0.0	1.0	0	0	2052.33
+development	culture	E_selective_hybrid	all	18	12	0.5833	0.5833	0.5833	0.0778	1.0	0.5833	0.5833	13	0.0	1.0	0	0	2101.17
+development	culture	E_selective_hybrid	alias	6	6	1.0	1.0	1.0	0.2	1.0	1.0	1.0	6			0	0	2171.83
+development	culture	E_selective_hybrid	ambiguous	1	0				0.0				1	0.0	1.0	0	0	2046
+development	culture	E_selective_hybrid	literal	2	0				0.0				2	0.0	1.0	0	0	2052
+development	culture	E_selective_hybrid	paraphrase	6	6	0.1667	0.1667	0.1667	0.0333	1.0	0.1667	0.1667	1			0	0	2080.5
+development	culture	E_selective_hybrid	unrelated	3	0				0.0				3	0.0	1.0	0	0	2052.33
+independent	memory	A_keyword	all	28	21	0.4286	0.6667	0.6667	0.1143	0.16	0.5635	0.5901	0	1.0	0.0	0	0	2948.29
+independent	memory	A_keyword	abstain	5	0				0.0	0.0			0	1.0	0.0	0	0	2959.2
+independent	memory	A_keyword	code_switch	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2936
+independent	memory	A_keyword	diacritics	1	1	0.0	0.0	0.0	0.0		0	0.0	0			0	0	2925
+independent	memory	A_keyword	exact	2	2	0.5	1.0	1.0	0.4	0.5	1.0	1.0	0			0	0	2938
+independent	memory	A_keyword	indirect	2	2	0.0	1.0	1.0	0.2	0.2857	0.4167	0.5655	0			0	0	2942.5
+independent	memory	A_keyword	negative_topic	2	0				0.0	0.0			0	1.0	0.0	0	0	2939.5
+independent	memory	A_keyword	paraphrase	13	13	0.3846	0.5385	0.5385	0.1077	0.1429	0.4615	0.4817	0			0	0	2951.46
+independent	memory	A_keyword	related	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2942
+independent	memory	A_keyword	rule	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2944
+independent	memory	B_grounded	all	28	21	0.5	0.6667	0.6667	0.1071	0.3571	0.5873	0.6077	10	0.2857	0.7143	0	0	2967.54
+independent	memory	B_grounded	abstain	5	0				0.0	0.0			4	0.2	0.8	0	0	2937.6
+independent	memory	B_grounded	code_switch	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2999
+independent	memory	B_grounded	diacritics	1	1	1.0	1.0	1.0	0.2	0.5	1.0	1.0	0			0	0	2983
+independent	memory	B_grounded	exact	2	2	0.25	0.5	0.5	0.2	1.0	0.5	0.5	1			0	0	2957.5
+independent	memory	B_grounded	indirect	2	2	0.5	0.5	0.5	0.1	0.5	0.5	0.5	0			0	0	2951.5
+independent	memory	B_grounded	negative_topic	2	0				0.0	0.0			1	0.5	0.5	0	0	2960
+independent	memory	B_grounded	paraphrase	13	13	0.3846	0.6154	0.6154	0.1231	0.2963	0.4872	0.5201	2			0	0	2977.85
+independent	memory	B_grounded	related	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2993
+independent	memory	B_grounded	rule	1	1	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	0			0	0	2978
+independent	memory	C1_message_only	all	28	21	0.7619	0.9524	0.9524	0.1571	0.2222	0.881	0.8958	3	0.8571	0.1429	0	0	2943.57
+independent	memory	C1_message_only	abstain	5	0				0.0	0.0			0	1.0	0.0	0	0	2939.4
+independent	memory	C1_message_only	code_switch	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2930
+independent	memory	C1_message_only	diacritics	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2989
+independent	memory	C1_message_only	exact	2	2	0.5	1.0	1.0	0.4	0.6667	1.0	0.9599	1			0	0	2961
+independent	memory	C1_message_only	indirect	2	2	0.5	0.5	0.5	0.1	0.125	0.5	0.5	0			0	0	2925.5
+independent	memory	C1_message_only	negative_topic	2	0				0.0	0.0			1	0.5	0.5	0	0	2933
+independent	memory	C1_message_only	paraphrase	13	13	0.7692	1.0	1.0	0.2	0.26	0.8846	0.9148	0			0	0	2945.46
+independent	memory	C1_message_only	related	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2929
+independent	memory	C1_message_only	rule	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2945
+independent	memory	C_semantic	all	28	21	0.7619	0.9524	0.9524	0.1571	0.2222	0.881	0.8958	3	0.8571	0.1429	0	0	2943.54
+independent	memory	C_semantic	abstain	5	0				0.0	0.0			0	1.0	0.0	0	0	2939.4
+independent	memory	C_semantic	code_switch	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2930
+independent	memory	C_semantic	diacritics	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2989
+independent	memory	C_semantic	exact	2	2	0.5	1.0	1.0	0.4	0.6667	1.0	0.9599	1			0	0	2961
+independent	memory	C_semantic	indirect	2	2	0.5	0.5	0.5	0.1	0.125	0.5	0.5	0			0	0	2925
+independent	memory	C_semantic	negative_topic	2	0				0.0	0.0			1	0.5	0.5	0	0	2933
+independent	memory	C_semantic	paraphrase	13	13	0.7692	1.0	1.0	0.2	0.26	0.8846	0.9148	0			0	0	2945.46
+independent	memory	C_semantic	related	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2929
+independent	memory	C_semantic	rule	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2945
+independent	memory	D_rrf	all	28	21	0.7143	0.9524	0.9524	0.1571	0.2115	0.8413	0.8658	1	1.0	0.0	0	0	2944
+independent	memory	D_rrf	abstain	5	0				0.0	0.0			0	1.0	0.0	0	0	2939.4
+independent	memory	D_rrf	code_switch	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2930
+independent	memory	D_rrf	diacritics	1	1	1.0	1.0	1.0	0.2	0.5	1.0	1.0	0			0	0	2983
+independent	memory	D_rrf	exact	2	2	0.5	1.0	1.0	0.4	0.6667	1.0	0.9599	1			0	0	2961
+independent	memory	D_rrf	indirect	2	2	0.5	0.5	0.5	0.1	0.125	0.5	0.5	0			0	0	2926
+independent	memory	D_rrf	negative_topic	2	0				0.0	0.0			0	1.0	0.0	0	0	2963.5
+independent	memory	D_rrf	paraphrase	13	13	0.6923	1.0	1.0	0.2	0.25	0.8205	0.8663	0			0	0	2941.69
+independent	memory	D_rrf	related	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2929
+independent	memory	D_rrf	rule	1	1	1.0	1.0	1.0	0.2	0.25	1.0	1.0	0			0	0	2950
+independent	memory	E_selective_hybrid	all	28	21	0.5	0.6667	0.6667	0.1071	0.3571	0.5873	0.6077	10	0.2857	0.7143	0	0	2967.54
+independent	memory	E_selective_hybrid	abstain	5	0				0.0	0.0			4	0.2	0.8	0	0	2937.6
+independent	memory	E_selective_hybrid	code_switch	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2999
+independent	memory	E_selective_hybrid	diacritics	1	1	1.0	1.0	1.0	0.2	0.5	1.0	1.0	0			0	0	2983
+independent	memory	E_selective_hybrid	exact	2	2	0.25	0.5	0.5	0.2	1.0	0.5	0.5	1			0	0	2957.5
+independent	memory	E_selective_hybrid	indirect	2	2	0.5	0.5	0.5	0.1	0.5	0.5	0.5	0			0	0	2951.5
+independent	memory	E_selective_hybrid	negative_topic	2	0				0.0	0.0			1	0.5	0.5	0	0	2960
+independent	memory	E_selective_hybrid	paraphrase	13	13	0.3846	0.6154	0.6154	0.1231	0.2963	0.4872	0.5201	2			0	0	2977.85
+independent	memory	E_selective_hybrid	related	1	1	1.0	1.0	1.0	0.2	1.0	1.0	1.0	1			0	0	2993
+independent	memory	E_selective_hybrid	rule	1	1	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	0			0	0	2978
+independent	memory	F_fts5	all	28	21	0.4762	0.7143	0.7143	0.1214	0.2394	0.6111	0.6378	4	0.7143	0.2857	0	0	2964.39
+independent	memory	F_fts5	abstain	5	0				0.0	0.0			2	0.6	0.4	0	0	2964.8
+independent	memory	F_fts5	code_switch	1	1	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	0			0	0	2961
+independent	memory	F_fts5	diacritics	1	1	0.0	0.0	0.0	0.0		0	0.0	0			0	0	2925
+independent	memory	F_fts5	exact	2	2	0.5	1.0	1.0	0.4	1.0	1.0	1.0	2			0	0	2987.5
+independent	memory	F_fts5	indirect	2	2	0.0	0.5	0.5	0.1	0.25	0.25	0.3155	0			0	0	2975
+independent	memory	F_fts5	negative_topic	2	0				0.0	0.0			0	1.0	0.0	0	0	2964
+independent	memory	F_fts5	paraphrase	13	13	0.4615	0.6923	0.6923	0.1385	0.2045	0.5641	0.5971	0			0	0	2960.38
+independent	memory	F_fts5	related	1	1	1.0	1.0	1.0	0.2	0.5	1.0	1.0	0			0	0	2988
+independent	memory	F_fts5	rule	1	1	1.0	1.0	1.0	0.2	0.3333	1.0	1.0	0			0	0	2967

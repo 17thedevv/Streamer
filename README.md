@@ -27,6 +27,10 @@ experiment tests callback retrieval. Use `--character path/to/profile.yaml`
 with mock and a fresh session to load an alternative profile.
 [Deep engineering evidence](docs/engineering/DEEP_MARATHON_STATUS.md)
 
+Nguyệt's mock terminal also offers opt-in CPU embedding retrieval with
+`--retrieval hybrid` or `--retrieval semantic`. See the
+[installation, local demo and benchmarks](docs/retrieval/INTEGRATION_GUIDE.md).
+
 Phase 0.4 now provides a local Cognitive Lab (mock by default):
 
 ```powershell

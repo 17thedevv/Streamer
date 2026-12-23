@@ -254,3 +254,29 @@ def test_index_write_failure_keeps_valid_rows_and_recovers(tmp_path):
             await LocalRetrieval(store, profile, None, 'hybrid', provider=upgraded).retrieve(event)
             assert store.db.execute('SELECT DISTINCT model FROM retrieval_vectors').fetchall() == [('upgraded',)]
     asyncio.run(exercise())
+
+
+def test_encoder_memory_error_preserves_lexical_memory_and_retries():
+    async def exercise():
+        class ExhaustedEncoder(Encoder):
+            exhausted = True
+
+            def encode(self, texts, *, query):
+                if query and self.exhausted:
+                    raise MemoryError
+                return super().encode(texts, query=query)
+
+        profile, _, _ = configuration()
+        store = Store(':memory:', profile)
+        with closing(store.db):
+            memory = observe(store, 'an', 'Mình thích trà sen')
+            provider = ExhaustedEncoder()
+            engine = LocalRetrieval(store, profile, None, 'hybrid', provider=provider)
+            event = Event(viewer='an', text='Trà sen?', private=True)
+            assert (await engine.retrieve(event)).memories == (memory,)
+            assert engine.last['status'] == 'MemoryError'
+            assert engine.last['active'] == 'existing' and engine.index.count() == 0
+            provider.exhausted = False
+            assert (await engine.retrieve(event)).memories == (memory,)
+            assert engine.last['active'] == 'hybrid' and engine.index.count() == 1
+    asyncio.run(exercise())
