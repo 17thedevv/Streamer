@@ -5,11 +5,13 @@ natural conversation, continuity, well-judged initiative and low latency within
 the operating budget. Find the current milestone and acceptance gates in the
 [product roadmap](docs/roadmap/ROADMAP_V2.md).
 
-## Phase boundary
+## Development scope
 
-Work on research, costs, character prompts, offline benchmarks, headless simulation,
-and the Phase 0.4 local cognitive architecture and terminal lab authorized by the owner.
-No production UI, avatars, payments or livestream platform integration.
+Work within the owner-approved task and the roadmap's acceptance gates. The
+local product assignment covers the Text MVP, character and memory continuity,
+simulated audience and autonomy, reliability, and offline voice integration.
+Production integrations, public broadcasts and monetization require separate
+owner authorization.
 
 ## Engineering and skills
 
@@ -28,6 +30,9 @@ See the [activation and maintenance guide](docs/engineering/PROJECT_SKILLS.md).
 Paid spending defaults to zero. Do not make live inference calls without the
 owner's explicit authorization and a bounded run/day/month configuration.
 The operating plan and development capacity are separate from session approval.
+Get separate owner authorization for provider credential access, paid TTS,
+restricted token-count calls, financial capacity or settlement changes, paid
+resources and external publishing. Preserve historical liabilities.
 Do not commit keys, local ledgers, raw live responses or unblinding maps.
 
 ## Verification and reporting
