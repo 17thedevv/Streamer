@@ -34,9 +34,13 @@ class Store:
         self.db.execute('INSERT OR IGNORE INTO state VALUES(1,?,?)',(fingerprint,State().model_dump_json()))
         self.db.execute("UPDATE utterances SET status='interrupted' WHERE status IN ('generating','presenting')")
         self.db.execute('DELETE FROM candidates')
+        self.prune_utterances()
         # Legacy viewer rows can be ordered by journal sequence. Historical speech
         # lacking a presentation sequence is excluded rather than inventing chronology.
-        for identity,value in self.db.execute('SELECT id,value FROM events ORDER BY rowid').fetchall():
+        for identity,value in self.db.execute("""SELECT id,value FROM events
+            WHERE json_extract(value,'$.kind')='message' AND COALESCE(json_extract(value,'$.origin'),'viewer')='viewer'
+              AND NOT EXISTS (SELECT 1 FROM timeline WHERE ref='event:' || events.id)
+            ORDER BY rowid""").fetchall():
             event=Event.model_validate_json(value)
             if event.kind=='message':self.db.execute("INSERT OR IGNORE INTO timeline(ref,event,role,at) VALUES(?,?,'viewer',?)",('event:'+identity,identity,event.at))
 
@@ -67,25 +71,23 @@ class Store:
             if inserted:
                 if safe.origin=='viewer' and safe.kind=='message':self.db.execute("INSERT INTO timeline(ref,event,role,at) VALUES(?,?,'viewer',?)",('event:'+safe.id,safe.id,safe.at))
                 self.db.execute("INSERT INTO viewers VALUES(?,?,'No closeness inferred') ON CONFLICT(id) DO UPDATE SET name=excluded.name",(safe.viewer,safe.display_name))
-                self.db.execute('DELETE FROM utterances WHERE rowid NOT IN (SELECT rowid FROM utterances ORDER BY rowid DESC LIMIT 200)')
-                self.db.execute("DELETE FROM events WHERE rowid NOT IN (SELECT rowid FROM events ORDER BY rowid DESC LIMIT 200) AND id NOT IN (SELECT json_extract(value,'$.evidence') FROM memories) AND id NOT IN (SELECT event FROM utterances)")
-                self.db.execute("DELETE FROM timeline WHERE event NOT IN (SELECT id FROM events) OR (role='character' AND ref NOT IN (SELECT id FROM utterances))")
-                self.db.execute("DELETE FROM dependencies WHERE kind='utterance' AND record NOT IN (SELECT id FROM utterances)")
+                self.prune_events()
         return bool(inserted),safe
 
     def conversation(self,viewer,thread,public=False):
-        rows=self.db.execute('SELECT t.seq,t.ref,t.event,t.role,t.at,e.value FROM timeline t JOIN events e ON e.id=t.event ORDER BY t.seq').fetchall()
+        rows=self.db.execute("""SELECT t.seq,t.ref,t.event,t.role,t.at,e.value,u.presented,u.status
+            FROM timeline t JOIN events e ON e.id=t.event
+            LEFT JOIN utterances u ON t.role='character' AND u.id=t.ref
+            WHERE COALESCE(json_extract(e.value,'$.thread'),'main')=?
+              AND ((? AND COALESCE(json_extract(e.value,'$.private'),0)=0) OR (NOT ? AND e.viewer=?))
+              AND (t.role='viewer' OR u.presented!='')
+            ORDER BY t.seq DESC LIMIT 80""",(thread,public,public,viewer)).fetchall()
         turns=[]
-        for seq,ref,identity,role,at,value in rows:
+        for seq,ref,identity,role,at,value,presented,status in reversed(rows):
             event=Event.model_validate_json(value)
-            if event.thread!=thread or (public and event.private) or (not public and event.viewer!=viewer):continue
-            text=event.text;complete=True
-            if role=='character':
-                row=self.db.execute('SELECT presented,status FROM utterances WHERE id=?',(ref,)).fetchone()
-                if not row or not row[0]:continue
-                text,complete=row[0],row[1]=='presented'
-            turns.append({'id':ref,'event':identity,'speaker':event.viewer if role=='viewer' else self.character_id,'display_name':event.display_name if role=='viewer' else self.character_name,'role':role,'thread':thread,'sequence':seq,'timestamp':at,'visibility':'private' if event.private else 'public','text':text,'complete':complete})
-        return turns[-80:]
+            character=role=='character'
+            turns.append({'id':ref,'event':identity,'speaker':self.character_id if character else event.viewer,'display_name':self.character_name if character else event.display_name,'role':role,'thread':thread,'sequence':seq,'timestamp':at,'visibility':'private' if event.private else 'public','text':presented if character else event.text,'complete':status=='presented' if character else True})
+        return turns
 
     def acknowledge(self,identity,presented,status):
         with self.transaction():
@@ -101,7 +103,10 @@ class Store:
             if owner:expanded.add('owner:'+owner[0])
             # Carry owner lineage forward even after bounded history prunes the
             # intermediate utterance/event. No source text is retained here.
-            expanded.update(row[0] for row in self.db.execute("SELECT d.source FROM dependencies d JOIN utterances u ON u.id=d.record WHERE d.kind='utterance' AND u.event=? AND (d.source LIKE 'owner:%' OR d.source='*')",(source,)))
+            expanded.update(row[0] for row in self.db.execute("""SELECT d.source FROM dependencies d
+                WHERE ((d.kind='utterance' AND d.record IN (SELECT id FROM utterances WHERE event=?))
+                       OR (d.kind='event' AND d.record=?))
+                  AND (d.source LIKE 'owner:%' OR d.source='*')""",(source,source)))
         for source in expanded:self.db.execute('INSERT OR IGNORE INTO dependencies VALUES(?,?,?)',(kind,record,source))
 
     def propose_memory(self,proposal,event):
@@ -160,6 +165,24 @@ class Store:
         rows=self.db.execute('SELECT value FROM memories'+(' WHERE viewer=?' if viewer is not None else ''),() if viewer is None else (viewer,))
         return [Memory.model_validate_json(r[0]) for r in rows]
 
+    def remember_preference(self,viewer,fact):
+        """Admit an already disclosed preference with explicit operator consent."""
+        from .memory import eligible_preference, safe_fact
+        if not 0<len(fact)<=500 or not safe_fact(fact):
+            raise ValueError('Unsupported preference')
+        with self.transaction():
+            if any(m.fact.casefold()==fact.casefold() and m.consent for m in self.memories(viewer)):
+                return False
+            rows=self.db.execute('SELECT value FROM events WHERE viewer=? ORDER BY rowid DESC',(viewer,))
+            for (value,) in rows:
+                event=Event.model_validate_json(value)
+                if (event.kind=='message' and event.origin=='viewer' and fact in event.text
+                        and eligible_preference(event.text,fact)):
+                    self.admit(Memory(viewer=viewer,kind='semantic',fact=fact,evidence=event.id,
+                                      provenance='viewer_claim',confidence=.95,consent=True,visibility='private'))
+                    return True
+            raise ValueError('Missing viewer evidence')
+
     def social(self,viewer,public=False):
         row=self.db.execute('SELECT name,summary FROM viewers WHERE id=?',(viewer,)).fetchone()
         policy=self.db.execute('SELECT visibility,sources FROM summary_policy WHERE viewer=?',(viewer,)).fetchone()
@@ -201,7 +224,30 @@ class Store:
 
     def utterance(self,event,text,sources=()):
         identity=uid();self.db.execute("INSERT INTO utterances VALUES(?,?,?,?,'','generating')",(identity,event.id,event.viewer,redact(text)))
-        self.depend('utterance',identity,set(sources)|{event.id});return identity
+        self.depend('utterance',identity,set(sources)|{event.id})
+        self.prune_utterances()
+        return identity
+
+    def prune_utterances(self):
+        # The original event can outlive its speech when it anchors durable memory.
+        self.db.execute("""INSERT OR IGNORE INTO dependencies
+            SELECT 'event',u.event,d.source FROM utterances u
+            JOIN dependencies d ON d.kind='utterance' AND d.record=u.id
+            WHERE u.id IN (SELECT id FROM utterances ORDER BY rowid DESC LIMIT -1 OFFSET 200)
+              AND (d.source LIKE 'owner:%' OR d.source='*')""")
+        removed=self.db.execute('DELETE FROM utterances WHERE rowid NOT IN (SELECT rowid FROM utterances ORDER BY rowid DESC LIMIT 200)')
+        if removed.rowcount:
+            self.prune_events()
+
+    def prune_events(self):
+        self.db.execute("DELETE FROM events WHERE rowid NOT IN (SELECT rowid FROM events ORDER BY rowid DESC LIMIT 200) AND id NOT IN (SELECT json_extract(value,'$.evidence') FROM memories) AND id NOT IN (SELECT event FROM utterances)")
+        self.db.execute("DELETE FROM timeline WHERE event NOT IN (SELECT id FROM events) OR (role='character' AND ref NOT IN (SELECT id FROM utterances))")
+        self.prune_dependencies()
+
+    def prune_dependencies(self):
+        self.db.execute("""DELETE FROM dependencies
+            WHERE (kind='utterance' AND record NOT IN (SELECT id FROM utterances))
+               OR (kind='event' AND record NOT IN (SELECT id FROM events))""")
 
     def trace(self,viewer,data):
         self.db.execute('INSERT INTO traces VALUES(?,?,?)',(uid(),viewer,json.dumps(data,ensure_ascii=False)))
@@ -218,7 +264,9 @@ class Store:
                 changed=False
                 for kind,record,source in self.db.execute('SELECT kind,record,source FROM dependencies').fetchall():
                     if source not in tainted:continue
-                    if kind=='utterance':
+                    if kind=='event' and record not in tainted:
+                        tainted.add(record);changed=True
+                    elif kind=='utterance':
                         row=self.db.execute('SELECT event FROM utterances WHERE id=?',(record,)).fetchone()
                         if row and row[0] not in tainted:tainted.add(row[0]);changed=True
             # Conservative closure also removes partner turns whose derived replies
@@ -231,7 +279,7 @@ class Store:
                 self.db.execute('DELETE FROM events WHERE id=?',(source,))
             for table in ('utterances','events','memories','traces'): self.db.execute(f'DELETE FROM {table} WHERE viewer=?',(viewer,))
             self.db.execute('DELETE FROM candidates WHERE viewer=?',(viewer,))
-            self.db.execute("DELETE FROM dependencies WHERE kind='utterance' AND record NOT IN (SELECT id FROM utterances)")
+            self.prune_dependencies()
             self.db.execute("UPDATE viewers SET summary='Summary invalidated after privacy deletion'")
             self.db.execute('DELETE FROM viewers WHERE id=?',(viewer,))
             self.db.execute('DELETE FROM summary_policy WHERE viewer=?',(viewer,))

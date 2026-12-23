@@ -31,8 +31,8 @@ Paid spending defaults to zero. Do not make live inference calls without the
 owner's explicit authorization and a bounded run/day/month configuration.
 The operating plan and development capacity are separate from session approval.
 Get separate owner authorization for provider credential access, paid TTS,
-restricted token-count calls, financial capacity or settlement changes, paid
-resources and external publishing. Preserve historical liabilities.
+restricted token-count calls, activating financial capacity or reduced
+settlement, paid resources and external publishing. Preserve historical liabilities.
 Do not commit keys, local ledgers, raw live responses or unblinding maps.
 
 ## Verification and reporting

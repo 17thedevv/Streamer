@@ -121,17 +121,18 @@ def check(context):
             'messages_sha256': hashlib.sha256(canonical(context['messages']).encode()).hexdigest()}
 
 
-def source_hashes():
+def source_hashes(*, current=False):
     # This frozen manifest explicitly excludes the sealed held-out dataset.
     baseline = load(ROOT / 'docs/phase-0.5.2/evaluation-preparation/plan.json')['source_hashes']
-    for name, expected in baseline.items():
+    for name in baseline:
         assert 'heldout' not in name and 'benchmarks/datasets' not in name
-        if digest(ROOT / name) != expected:
-            raise ValueError('Frozen baseline changed: ' + name)
+    observed = {name: digest(ROOT / name) for name in baseline}
+    if not current and observed != baseline:
+        raise ValueError('Frozen baseline changed; use the historical checkout')
     paths = [CONFIG, SCENARIOS, Path(__file__), ROOT / 'tests/test_livestream_grounding.py',
              ROOT / 'src/evaluation/cold_start_pilot.py']
     paths += [ROOT / 'docs/phase-0.5.2' / name for name in DOCS]
-    return {**baseline, **{p.relative_to(ROOT).as_posix(): digest(p) for p in paths}}
+    return {**observed, **{p.relative_to(ROOT).as_posix(): digest(p) for p in paths}}
 
 
 def budget_proposal():
@@ -156,8 +157,10 @@ def budget_proposal():
                 'combined_vnd': str(prior + 9 * allowance), 'status': 'BLOCKED: unfunded design only'}}
 
 
-def prepare(destination=OUTPUT):
-    hashes = source_hashes()
+def prepare(destination=OUTPUT, *, current=False):
+    if current and Path(destination).resolve().is_relative_to(OUTPUT.parent):
+        raise ValueError('Current evidence requires a separate output directory')
+    hashes = source_hashes(current=current)
     cfg, generation, profile, guidance = settings()
     assert not cfg['owner_authorized'] and cfg['max_live_requests'] == 0
     assert set(cfg['limits_usd'].values()) == {0} and not generation['live_authorized']
@@ -185,6 +188,8 @@ def prepare(destination=OUTPUT):
                     'Role and segment are semantic description text, not typed validated role fields',
                     'Token counts are offline estimates, not provider counts or financial bounds',
                     'Separate mock continuity regression drops oldest viewer turn at turn three; not intelligence evidence']}
+    if current:
+        manifest['source_mode'] = 'current_checkout_offline'
     manifest['fingerprint'] = hashlib.sha256(canonical(manifest).encode()).hexdigest()
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
@@ -201,7 +206,8 @@ def prepare(destination=OUTPUT):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()  # No dispatch, key or authorization flags.
-    manifest = prepare()
+    parser.add_argument('--current-output', type=Path, help='Prepare current-source offline evidence in a separate directory')
+    args = parser.parse_args()
+    manifest = prepare(args.current_output, current=True) if args.current_output else prepare()
     print(json.dumps({'status': manifest['status'], 'fingerprint': manifest['fingerprint'],
                       'contexts': len(manifest['scenario_gate_checks']), 'inference_calls': 0, 'credential_reads': 0}))

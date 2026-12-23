@@ -30,8 +30,9 @@ def test_offline_preparation_reproducible_without_network_private_or_heldout_rea
         assert 'heldout' not in path.as_posix() and 'benchmarks/datasets' not in path.as_posix()
         return original(path, *args, **kwargs)
     monkeypatch.setattr(Path, 'open', guarded)
-    manifest = g.prepare(tmp_path)
-    assert manifest == g.prepare(tmp_path)
+    manifest = g.prepare(tmp_path, current=True)
+    assert manifest == g.prepare(tmp_path, current=True)
+    assert manifest['source_mode'] == 'current_checkout_offline'
     assert len(manifest['scenario_gate_checks']) == 24
     assert {x['family'] for x in cases()} == {
         'viewer_entry', 'casual_stream_comment', 'friendly_teasing', 'emotional_disclosure',

@@ -5,15 +5,18 @@ from .context import build, compile_messages
 from .store import Conflict
 
 class Runtime:
-    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None):
+    def __init__(self,profile,store,gateway,sink,queue_capacity=32,variant='D',on_error=None,expression_chunk_size=32,culture=None,cultural_budget=200,cultural_creative=False,cultural_communities=(),cultural_topics=(),pragmatics=None,frame=None,clock=None,segment_speech=None,expression_timeout=10):
         self.profile,self.store,self.gateway,self.sink=profile,store,gateway,sink
         self.queue=asyncio.Queue(maxsize=queue_capacity)
-        self.inference=None;self.closed=False;self.last_spoke=0.;self.last_activity=time.monotonic()
+        self.clock=time.monotonic if clock is None else clock
+        self.inference=None;self.closed=False;self.last_spoke=float('-inf');self.last_activity=self.clock()
         self.last_context=None;self.last_text='';self.active_event=None
         self.variant=variant
         self.on_error=on_error
         self.participant=None
         self.expression_chunk_size=expression_chunk_size
+        self.segment_speech=segment_speech
+        self.expression_timeout=expression_timeout
         self.idle_epoch=-1
         self.viewer_epoch=0
         self.culture=culture;self.cultural_budget=cultural_budget;self.cultural_creative=cultural_creative
@@ -21,27 +24,32 @@ class Runtime:
         self.pragmatics=pragmatics;self.frame=frame
         self.mutation=asyncio.Lock()
         self.ready=asyncio.Event()
+        self.available=asyncio.Event()
         if not store.state().paused:self.ready.set()
+
+    def enqueue(self,event):
+        self.queue.put_nowait(event)
+        self.available.set()
 
     async def submit(self,event):
         # Receivable during inference; queue overflow rejects without partially journaling.
-        if self.closed: raise RuntimeError('Runtime closed')
-        if self.queue.full(): return False
         async with self.mutation:
+            if self.closed: raise RuntimeError('Runtime closed')
+            if self.queue.full(): return False
             inserted,safe=self.store.observe(event)
             if not inserted:return False
-            self.queue.put_nowait(safe)
+            self.enqueue(safe)
             if safe.origin=='viewer' and safe.kind=='message':
                 self.participant=safe;self.viewer_epoch+=1
-            self.last_activity=time.monotonic()
+            self.last_activity=self.clock()
         if event.kind=='interrupt' and self.inference:self.inference.cancel()
         return True
 
     async def heartbeat(self):
         # Heartbeat only schedules a stimulus under explicit policy. Usually no inference.
-        if self.store.state().paused or not self.profile.autonomy or self.inference or not self.queue.empty(): return False
+        if self.closed or self.store.state().paused or not self.profile.autonomy or self.inference or not self.queue.empty(): return False
         if self.idle_epoch==self.viewer_epoch:return False
-        if time.monotonic()-self.last_activity<self.profile.idle_seconds:return False
+        if self.clock()-self.last_activity<self.profile.idle_seconds:return False
         active=self.participant
         if active is None:return False
         self.idle_epoch=self.viewer_epoch
@@ -65,7 +73,7 @@ class Runtime:
         if event.kind in ('join','donation','interrupt'):return
         state=self.store.state()
         if state.paused:return
-        if event.kind=='idle' and time.monotonic()-self.last_spoke<self.profile.cooldown:return
+        if event.kind=='idle' and self.clock()-self.last_spoke<self.profile.cooldown:return
         cultural=[];retrieval=[];scope=''
         if self.culture and self.cultural_budget:
             import hashlib,re
@@ -80,7 +88,11 @@ class Runtime:
                 cultural=self.culture.snippets(result);retrieval.append(result)
         ir=build(self.profile,self.store,event,variant=self.variant,estimator=self.gateway.estimator,cultural=cultural,cultural_budget=self.cultural_budget,pragmatics=self.pragmatics,frame=self.frame);self.last_context=ir
         ir['cultural_retrieval']=[{'mode':r['mode'],'hits':[{k:h[k] for k in ('id','matched_alias','match','score')} for h in r['hits']],'decisions':r['decisions']} for r in retrieval]
-        if event.kind=='idle' and (self.participant is None or event.viewer!=self.participant.viewer or not self.queue.empty()):return
+        if event.kind=='idle':
+            active=self.participant
+            if (active is None or self.queue.qsize()
+                    or (event.viewer,event.thread,event.private)!=(active.viewer,active.thread,active.private)):
+                return
         decision=await self.gateway.reason(compile_messages(ir),metadata={'trigger':event.kind,'origin':event.origin,'purpose':'idle_continuation' if event.kind=='idle' else 'conversation','variant':self.variant,'expected_revision':state.revision,'context_selected':len(ir['included']),'context_omitted':len(ir['omitted'])})
         self.gateway.annotate(cultural_items=sum(i['layer']=='cultural_knowledge' for i in ir['included']),cultural_estimated_tokens=ir['cultural_used_tokens'])
         if self.culture:self.culture.expose([i['id'].removeprefix('culture:') for i in ir['included'] if i['layer']=='cultural_knowledge'],scope)
@@ -105,15 +117,17 @@ class Runtime:
                 self.store.trace(event.viewer,{'event':event.id,'outcome':'repeat_suppressed'});return
         presented='';first_presented=None
         try:
-            for offset in range(0,len(decision.speech),self.expression_chunk_size):
-                chunk=decision.speech[offset:offset+self.expression_chunk_size]
+            chunks=(self.segment_speech(decision.speech) if self.segment_speech else
+                    (decision.speech[offset:offset+self.expression_chunk_size]
+                     for offset in range(0,len(decision.speech),self.expression_chunk_size)))
+            for chunk in chunks:
                 # Sink returns only after acknowledging presentation.
-                await asyncio.wait_for(self.sink(chunk),timeout=10)
+                await asyncio.wait_for(self.sink(chunk),timeout=self.expression_timeout)
                 presented+=chunk
                 if first_presented is None:first_presented=time.monotonic()-started
                 self.store.acknowledge(utterance,presented,'presenting')
             self.store.acknowledge(utterance,presented,'presented')
-            self.last_text=decision.speech;self.last_spoke=time.monotonic()
+            self.last_text=decision.speech;self.last_spoke=self.clock()
         except BaseException:
             self.store.acknowledge(utterance,presented,'interrupted');raise
         finally:
@@ -123,10 +137,15 @@ class Runtime:
     async def worker(self):
         while not self.closed:
             await self.ready.wait()
-            event=await self.queue.get()
+            await self.available.wait()
+            if self.closed:return
             if self.store.state().paused:
-                self.queue.task_done();self.queue.put_nowait(event)
                 continue
+            if self.queue.empty():
+                self.available.clear()
+                continue
+            event=self.queue.get_nowait()
+            if self.queue.empty():self.available.clear()
             self.active_event=event
             try:
                 self.inference=asyncio.create_task(self.cycle(event))
@@ -156,11 +175,12 @@ class Runtime:
             while not self.queue.empty():
                 event=self.queue.get_nowait();self.queue.task_done()
                 if event.viewer!=viewer:retained.append(event)
+            self.available.clear()
             tainted=self.store.forget(viewer);self.last_context=None;self.last_text=''
             self.gateway.last_decision=None
             if self.culture:self.culture.clear()
             for event in retained:
-                if event.id not in tainted:self.queue.put_nowait(event)
+                if event.id not in tainted:self.enqueue(event)
             self.participant=None
             state=self.store.state();self.store.mutate(state.revision,paused=was_paused)
             if not was_paused:self.ready.set()
@@ -173,4 +193,7 @@ class Runtime:
         if paused:await self.stop_active()
 
     async def close(self):
-        self.closed=True;await self.stop_active()
+        self.closed=True
+        self.ready.set()
+        self.available.set()
+        await self.stop_active()

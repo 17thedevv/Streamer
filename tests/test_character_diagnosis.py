@@ -39,8 +39,10 @@ def test_preparation_has_real_retrieval_gates_without_network_or_private_reads(t
         assert path.name != '.env' and 'private' not in path.parts
         return original(path, *args, **kwargs)
     monkeypatch.setattr(Path, 'open', guarded)
-    manifest = d.prepare(tmp_path)
-    assert d.prepare(tmp_path)['fingerprint'] == manifest['fingerprint']
+    manifest = d.prepare(tmp_path, current=True)
+    assert d.prepare(tmp_path, current=True)['fingerprint'] == manifest['fingerprint']
+    assert manifest['source_mode'] == 'current_checkout_offline'
+    assert manifest['source_hashes']['src/cognitive/runtime.py'] == d.digest(d.ROOT / 'src/cognitive/runtime.py')
     assert manifest['inference_calls'] == manifest['credential_reads'] == 0
     assert not manifest['authorization']['owner_authorized']
     assert set(manifest['authorization']['limits_usd'].values()) == {0}

@@ -1,0 +1,16 @@
+/viewer an
+Mình thích đàn ukulele
+/remember Mình thích đàn ukulele
+/memory
+/say binh Chào Nguyệt, mình cũng muốn nói chuyện nhạc.
+/public on
+Hôm nay mình đang nói về đàn và nhạc.
+/say binh Xin vía may mắn nghĩa là gì?
+/context
+/public off
+Mình nói lúc nãy về đàn gì nhỉ?
+/forget an
+/memory
+/status
+/cost
+/exit

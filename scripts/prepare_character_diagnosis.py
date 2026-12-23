@@ -43,18 +43,18 @@ def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
 
-def sources():
+def sources(*, current=False):
     baseline = json.loads((ROOT / 'docs/phase-0.5.2/evaluation-preparation/plan.json').read_text(encoding='utf-8'))
-    for name, expected in baseline['source_hashes'].items():
-        if digest(ROOT / name) != expected:
-            raise ValueError('Frozen baseline changed: ' + name)
+    observed = {name: digest(ROOT / name) for name in baseline['source_hashes']}
+    if not current and observed != baseline['source_hashes']:
+        raise ValueError('Frozen baseline changed; use the historical checkout')
     diagnostic_files = [Path(__file__), SCENARIOS,
                         ROOT / 'configs/evaluation/phase0525a-scorecard.example.json']
     diagnostic_files += [ROOT / 'docs/phase-0.5.2' / name for name in (
         'ASSISTANT_STYLE_DIAGNOSIS.md', 'COLD_START_STATE_ABLATION.md',
         'STRUCTURED_OUTPUT_HYPOTHESIS.md', 'CHARACTER_DIAGNOSTIC_SCENARIOS.md',
         'DIAGNOSTIC_EXECUTION_PLAN.md', 'STAGE1_REVIEW_ANALYSIS.md')]
-    return {**baseline['source_hashes'], **{
+    return {**observed, **{
         path.relative_to(ROOT).as_posix(): digest(path) for path in diagnostic_files}}
 
 
@@ -118,8 +118,10 @@ def validate_speech_only(text, profile, store, event, expected_revision):
     return runtime.validate(decision, event, expected_revision)
 
 
-def prepare(destination=OUTPUT):
-    source_hashes = sources()
+def prepare(destination=OUTPUT, *, current=False):
+    if current and Path(destination).resolve().is_relative_to(OUTPUT.parent):
+        raise ValueError('Current evidence requires a separate output directory')
+    source_hashes = sources(current=current)
     dataset = json.loads(SCENARIOS.read_text(encoding='utf-8'))
     cases = {c['id']: c for c in dataset['cases']}
     assert len(cases) == 9 and dataset['split'] == 'dev_only'
@@ -183,6 +185,8 @@ def prepare(destination=OUTPUT):
                 'credential_reads': 0, 'inference_calls': 0,
                 'limitations': ['No live backend behavior demonstrated', 'Only first-turn contexts compiled for multi-turn cases',
                                 'No independent current-interest field', 'No live diagnostic dispatcher implemented']}
+    if current:
+        manifest['source_mode'] = 'current_checkout_offline'
     manifest['fingerprint'] = hashlib.sha256(canonical(manifest).encode()).hexdigest()
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
@@ -204,7 +208,8 @@ def prepare(destination=OUTPUT):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()  # No --execute or credential options exist.
-    result = prepare()
+    parser.add_argument('--current-output', type=Path, help='Prepare current-source offline evidence in a separate directory')
+    args = parser.parse_args()
+    result = prepare(args.current_output, current=True) if args.current_output else prepare()
     print(json.dumps({'status': result['status'], 'fingerprint': result['fingerprint'],
                       'inference_calls': 0, 'credential_reads': 0, 'cases': 9}))
