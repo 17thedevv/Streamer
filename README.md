@@ -9,6 +9,18 @@ python -m src.cognitive.nguyet --ephemeral
 Use `/help` for context, cost and session controls. See [Nguyệt's local MVP](docs/phase-0.5.2/NGUYET_MVP.md).
 Run the two-viewer rehearsal with `python -m src.cognitive.nguyet --ephemeral --script configs/cognitive/nguyet-demo.txt`.
 
+Run the integrated local rehearsal with memory, shared chat and cultural
+reference using the local preset.
+
+```powershell
+python -m src.cognitive.nguyet --ephemeral --local-config configs/cognitive/nguyet-local.yaml --script configs/cognitive/nguyet-local-demo.txt
+```
+
+The same launcher supports `--autonomy` for mock idle initiative and
+`--voice windows-vi` for playback using an installed Vietnamese Windows voice.
+`--voice mock` exercises that playback boundary with a synthetic cue. All are
+opt-in mock modes. [Local features, readiness and acceptance](docs/engineering/MARATHON_STATUS.md)
+
 Phase 0.4 now provides a local Cognitive Lab (mock by default):
 
 ```powershell

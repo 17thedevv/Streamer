@@ -29,3 +29,9 @@ python -m src.cognitive.nguyet --ephemeral --script configs/cognitive/nguyet-dem
 ```
 
 The offline rehearsal was rerun with zero API requests and zero reservations. Use it to learn the command sequence. It supplies no live provider evidence.
+
+The [integrated local rehearsal](../engineering/MARATHON_STATUS.md) separately
+exercises persistent memory, mock public routing, pause/resume and playback.
+For the approved Scope B or C launch, use the default text path and the existing
+scope procedure. Local presets, simulated public mode, culture, voice and
+idle autonomy are available only in mock mode.

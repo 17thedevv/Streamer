@@ -13,7 +13,7 @@ Use this skill for memory admission, retrieval, storage and deletion. Start with
 ## Current implementation
 
 - Working context uses recent observed turns and acknowledged speech. Bounded candidates are cleared on restart and excluded from retrieval.
-- Local SQLite persists eligible evidence-bound memories. Episodic, semantic, social and prospective records share the same store. Retrieval filters by owner, consent, confidence and visibility, then ranks by due status, lexical overlap, importance and time. Social context also reads operator-managed relationship summaries. Remember and forget controls are available in the lab. Check the target launcher's actual commands before adding an operator workflow.
+- Local SQLite persists eligible evidence-bound memories. Episodic, semantic, social and prospective records share the same store. Retrieval filters by owner, consent, confidence and visibility, then ranks by due status, lexical overlap, importance and time. Social context also reads operator-managed relationship summaries. Nguyệt's local launcher exposes `/remember`, `/memory` and `/forget` for private consented preferences and viewer deletion. Check the target launcher's actual commands before adding an operator workflow.
 - Automatic long-horizon consolidation, semantic indexing and production identity resolution are future capabilities. Treat contract kinds as record labels. Verify whether the requested continuity is already available when the same local store and viewer ID are reopened.
 
 ## Workflow

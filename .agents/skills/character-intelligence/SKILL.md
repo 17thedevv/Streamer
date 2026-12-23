@@ -20,7 +20,9 @@ and scoring, and `cognitive-engineering` if the expected context never arrives.
 ## Validate and complete
 
 Use the [offline diagnostic preparer](../../../scripts/prepare_character_diagnosis.py)
-and relevant [pragmatics](../../../tests/test_pragmatics.py),
+with `--current-output` for a new fingerprint on the active checkout.
+Use the historical checkout for the frozen experiment.
+Check the relevant [pragmatics](../../../tests/test_pragmatics.py),
 [culture](../../../tests/test_culture.py) or
 [grounding](../../../tests/test_livestream_grounding.py) tests. Run AGENTS.md
 checks after changes. Report the observable symptom, supporting turn or
