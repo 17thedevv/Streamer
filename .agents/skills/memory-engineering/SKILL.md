@@ -14,12 +14,13 @@ Use this skill for memory admission, retrieval, storage and deletion. Start with
 
 - Working context uses recent observed turns and acknowledged speech. Bounded candidates are cleared on restart and excluded from retrieval.
 - Local SQLite persists eligible evidence-bound memories. Episodic, semantic, social and prospective records share the same store. Retrieval filters by owner, consent, confidence and visibility, then ranks by due status, lexical overlap, importance and time. Social context also reads operator-managed relationship summaries. Nguyệt's local launcher exposes `/remember`, `/memory` and `/forget` for private consented preferences and viewer deletion. Check the target launcher's actual commands before adding an operator workflow.
+- Nguyệt can `/correct` a quoted preference using newer evidence from the selected viewer. A correction retires old source events and potentially derived speech. The optional grounded retrieval uses direct anchors and recent same-scope viewer text for explicit callbacks. Use the [development replay](../../../scripts/evaluate_deep_memory.py) to measure irrelevant retrieval independently from visibility violations.
 - Automatic long-horizon consolidation, semantic indexing and production identity resolution are future capabilities. Treat contract kinds as record labels. Verify whether the requested continuity is already available when the same local store and viewer ID are reopened.
 
 ## Workflow
 
 1. Specify who may admit, read, correct and delete the fact, its source event and claim status, and the expected behavior across restart, viewer switch, scope change and missing evidence.
-2. Follow the existing admission boundary. Same-inference model proposals are optional, must quote eligible low-risk information from the current viewer event and require local consent. Operator admission also requires ownership, evidence and permission. Keep generated speech and model inference out of durable factual recall. Surface uncertainty or missing recall when evidence is absent.
+2. Follow the existing admission boundary. Same-inference model proposals are optional and must quote the complete eligible preference in the local consent clause. Check unrelated consent phrases and truncated quotes as negative cases. Operator admission also requires ownership, evidence and permission. Keep generated speech and model inference out of durable factual recall. Surface uncertainty or missing recall when evidence is absent.
 3. Preserve private/public visibility, stable viewer identity and thread attribution for conversation. Remember that memory retrieval itself is viewer-scoped. Carry source and owner lineage through derived records so forget invalidates dependent speech, summaries, traces, queued work and cached context. If authorized consolidation is required, preserve evidence, consent and deletion reachability through the derived records.
 
 ## Validate and complete

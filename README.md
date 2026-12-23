@@ -21,6 +21,12 @@ The same launcher supports `--autonomy` for mock idle initiative and
 `--voice mock` exercises that playback boundary with a synthetic cue. All are
 opt-in mock modes. [Local features, readiness and acceptance](docs/engineering/MARATHON_STATUS.md)
 
+Use `/state` to inspect the active scope and `/correct ID <new preference>`
+after a viewer provides a new consented statement. The `--grounded-memory`
+experiment tests callback retrieval. Use `--character path/to/profile.yaml`
+with mock and a fresh session to load an alternative profile.
+[Deep engineering evidence](docs/engineering/DEEP_MARATHON_STATUS.md)
+
 Phase 0.4 now provides a local Cognitive Lab (mock by default):
 
 ```powershell
