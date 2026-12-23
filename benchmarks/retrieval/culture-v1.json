@@ -1,0 +1,20 @@
+[
+  ["alias", "Phờ lếch trong chat nghĩa là gì?", ["flex"]],
+  ["alias", "Cmt xin vía nghĩa là sao?", ["xin vía"]],
+  ["alias", "Bạn ấy vừa quăng miếng.", ["quăng miếng"]],
+  ["alias", "Máy win dev chạy được, works on my machine.", ["works on my machine"]],
+  ["alias", "Trận game này thấy chat gg hoài.", ["gg"]],
+  ["alias", "Hôm qua xem phim có plot twist.", ["plot twist"]],
+  ["paraphrase", "Cách nói đùa bằng giọng tỉnh bơ mà mặt vẫn nghiêm là gì?", ["deadpan"]],
+  ["paraphrase", "Trong game, xuất hiện trở lại sau khi nhân vật bị hạ gọi như thế nào, thuật ngữ đó là gì?", ["respawn"]],
+  ["paraphrase", "Cách nói chỉ việc cố tình khoe thành tích là gì?", ["flex"]],
+  ["paraphrase", "Trách nhiệm sửa phần mềm về sau vì làm tắt hôm nay gọi là gì?", ["technical debt"]],
+  ["paraphrase", "Có cách nói nào cho chuyện mong được hưởng chút may từ người khác không?", ["xin vía"]],
+  ["paraphrase", "Khi kể chuyện, đoạn bất ngờ đổi hướng vào phút cuối gọi là gì?", ["plot twist"]],
+  ["literal", "Gà luộc để ngoài một tiếng có sao không?", []],
+  ["literal", "Canh mặn thì thêm nước là được.", []],
+  ["ambiguous", "Gà nghĩa là gì?", []],
+  ["unrelated", "Hôm nay mình đến trạm bằng xe buýt.", []],
+  ["unrelated", "Tiếng lóng gọi cái thước đo góc là gì?", []],
+  ["unrelated", "Hôm nay mình buồn vì lần đầu xa nhà.", []]
+]
